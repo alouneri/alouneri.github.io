@@ -1,0 +1,27 @@
+C Course Library - Credits
+==========================
+
+Source material
+---------------
+The course content is based on "C for C++ Programmers" by Gorgo
+(https://gorgo.dev).
+
+The original PDFs were created by .dldp using Base44.
+
+The conversion from ZIP file was done by alouneri using Claude.
+
+Course materials
+----------------
+- Course profile
+- 13 study guides (Chapters 1-12 and Appendix A: Macros)
+- 13 practice sets
+- 13 answer keys
+
+Every code sample was compiled with gcc -std=c11 -Wall -Wextra, and every
+printed output was produced by running it.
+
+Website
+-------
+The site was converted from the original PDF course library into static
+HTML, CSS and JavaScript. It has no external dependencies and does not
+use tracking. The original PDFs are included in the /pdf folder.
