@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Answer Key 07: Functions · C Course Library</title>
+<link rel="stylesheet" href="assets/style.css">
+
+</head>
+<body>
+<header class="topbar">
+  <button class="menu-btn" type="button" aria-controls="sidebar" aria-expanded="false" aria-label="Open course menu">&#9776;</button>
+  <a class="brand" href="index.html"><span class="logo">C</span> Course Library</a>
+  <div class="search"><input id="q" type="search" placeholder="Search the course…" autocomplete="off" aria-label="Search the course"><div id="results" class="results" hidden></div></div>
+</header>
+<div class="layout has-toc">
+<nav class="sidebar" id="sidebar" aria-label="Course"><ul><li><a href="index.html">Home</a></li><li><a href="profile.html">Course profile</a></li><li class="ch"><span class="chn">1</span><div><span class="cht">Introduction</span><span class="chlinks"><a href="ch01-guide.html">Guide</a><a href="ch01-practice.html">Practice</a><a href="ch01-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">2</span><div><span class="cht">Variables</span><span class="chlinks"><a href="ch02-guide.html">Guide</a><a href="ch02-practice.html">Practice</a><a href="ch02-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">3</span><div><span class="cht">Strings</span><span class="chlinks"><a href="ch03-guide.html">Guide</a><a href="ch03-practice.html">Practice</a><a href="ch03-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">4</span><div><span class="cht">Expressions</span><span class="chlinks"><a href="ch04-guide.html">Guide</a><a href="ch04-practice.html">Practice</a><a href="ch04-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">5</span><div><span class="cht">Control Flow</span><span class="chlinks"><a href="ch05-guide.html">Guide</a><a href="ch05-practice.html">Practice</a><a href="ch05-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">6</span><div><span class="cht">Pointers</span><span class="chlinks"><a href="ch06-guide.html">Guide</a><a href="ch06-practice.html">Practice</a><a href="ch06-answers.html">Key</a></span></div></li><li class="ch open"><span class="chn">7</span><div><span class="cht">Functions</span><span class="chlinks"><a href="ch07-guide.html">Guide</a><a href="ch07-practice.html">Practice</a><a href="ch07-answers.html" aria-current=page>Key</a></span></div></li><li class="ch"><span class="chn">8</span><div><span class="cht">Allocating Memory</span><span class="chlinks"><a href="ch08-guide.html">Guide</a><a href="ch08-practice.html">Practice</a><a href="ch08-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">9</span><div><span class="cht">Numbers and Casting</span><span class="chlinks"><a href="ch09-guide.html">Guide</a><a href="ch09-practice.html">Practice</a><a href="ch09-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">10</span><div><span class="cht">Standard I/O</span><span class="chlinks"><a href="ch10-guide.html">Guide</a><a href="ch10-practice.html">Practice</a><a href="ch10-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">11</span><div><span class="cht">Low-Level I/O</span><span class="chlinks"><a href="ch11-guide.html">Guide</a><a href="ch11-practice.html">Practice</a><a href="ch11-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">12</span><div><span class="cht">Odds and Ends</span><span class="chlinks"><a href="ch12-guide.html">Guide</a><a href="ch12-practice.html">Practice</a><a href="ch12-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">A</span><div><span class="cht">Macros (Appendix A)</span><span class="chlinks"><a href="ch13-guide.html">Guide</a><a href="ch13-practice.html">Practice</a><a href="ch13-answers.html">Key</a></span></div></li></ul></nav>
+<main id="main">
+<header class="doc-head"><p class="kicker">Chapter 7 · Answer key</p><h1>Answer Key 07: Functions</h1><p class="subtitle">C for C++ Programmers · Chapter 7 · worked answers, traces and diagnostics</p><div class="doc-actions"><nav class="tabs" aria-label="Chapter materials"><a href="ch07-guide.html">Guide</a><a href="ch07-practice.html">Practice set</a><a href="ch07-answers.html" aria-current=page>Answer key</a></nav><a class="pdf-link" href="pdf/PS_C07_Functions_Key.pdf" download>Download PDF</a></div></header>
+<p>Every printed answer below was produced by compiling the program with <code>gcc -std=c11 -Wall -</code> <code>Wextra</code> and running it. For the bug problem the key quotes the diagnostic and the wrong output that were actually observed. The level 5 reference solution was compiled and run against the stated input, and its output is the expected-output block printed in the problem.</p>
+<h2 id="answers"><a class="anchor" href="#answers" aria-hidden="true">#</a>Answers</h2>
+<h4 id="problem-1"><a class="anchor" href="#problem-1" aria-hidden="true">#</a>Problem 1: One function changes its copy, the other changes the caller</h4>
+<p class="muted">Level 1 · What does this print?</p>
+<h4 id="answer"><a class="anchor" href="#answer" aria-hidden="true">#</a>Answer</h4>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>chill sees 190
+after chill: 200
+chill_ptr sees 190
+after chill_ptr: 190</code></pre></div>
+<p><code>chill</code> gets a copy, so its subtraction disappears when it returns and <code>oven</code> is still 200. <code>chill_ptr</code> gets a copy of the address, and the copy points at the same <code>int</code>, so the subtraction lands on <code>main</code>&#x27;s variable.</p>
+<h4 id="trace"><a class="anchor" href="#trace" aria-hidden="true">#</a>Trace</h4>
+<div class="table-wrap"><table><thead><tr><th>Step</th><th>What happens</th><th>Value / effect</th></tr></thead><tbody><tr><td>1</td><td><code>oven = 200</code> in main</td><td>one int object, address <code>&amp;oven</code></td></tr><tr><td>2</td><td><code>chill(oven)</code></td><td>200 is copied into the parameter <code>temp</code>; <code>oven</code> is untouched</td></tr><tr><td>3</td><td>inside <code>chill</code></td><td><code>temp = 190</code>, prints <code>chill sees 190</code></td></tr><tr><td>4</td><td><code>chill</code> returns</td><td><code>temp</code> is destroyed, <code>oven</code> is still 200: <code>after chill: 200</code></td></tr><tr><td>5</td><td><code>chill_ptr(&amp;oven)</code></td><td>the address is copied into <code>temp</code>; it points at <code>oven</code></td></tr><tr><td>6</td><td>inside <code>chill_ptr</code></td><td><code>*temp = 190</code> writes through the address, prints <code>chill_ptr</code> <code>sees 190</code></td></tr><tr><td>7</td><td><code>chill_ptr</code> returns</td><td><code>oven</code> now holds 190: <code>after chill_ptr: 190</code></td></tr></tbody></table></div>
+<h4 id="why"><a class="anchor" href="#why" aria-hidden="true">#</a>Why</h4>
+<p>All C parameters are pass by value. That is not a rule about <code>int</code>; it is a rule about every type, including pointers. The only question is what gets copied. In <code>chill</code> the copied thing is the number 200, so the function edits a private variable. In <code>chill_ptr</code> the copied thing is an address, and an address is a reference to storage that outlives the call, so <code>*temp</code> reaches <code>main</code>&#x27;s <code>oven</code>. Nothing about the parameter is shared; only the pointee is.</p>
+<h4 id="common-wrong-answer"><a class="anchor" href="#common-wrong-answer" aria-hidden="true">#</a>Common wrong answer</h4>
+<aside class="callout trap"><p><strong>TRAP.</strong> <code>after chill: 190</code>, from believing the parameter is an alias. Another common answer is <code>chill_ptr sees 190</code> followed by <code>after chill_ptr: 200</code>, from thinking the pointer parameter needs its own <code>&amp;</code> inside the function, or that <code>*temp</code> copies the value back only if the function returns it.</p>
+</aside>
+<h4 id="problem-2"><a class="anchor" href="#problem-2" aria-hidden="true">#</a>Problem 2: Two return channels, one of them conditional <span class="meta">Level 2 · Calculation</span></h4>
+<h4 id="answer-2"><a class="anchor" href="#answer-2" aria-hidden="true">#</a>Answer</h4>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>q=3 r=2
+q=-1 r=2</code></pre></div>
+<p>The first call stores 2 through the pointer and returns 3. The second call returns before it reaches the store, so <code>r</code> keeps the 2 it already had: the output is <code>q=3 r=2</code> then <code>q=-1 r=2</code>.</p>
+<h4 id="trace-2"><a class="anchor" href="#trace-2" aria-hidden="true">#</a>Trace</h4>
+<div class="table-wrap"><table><thead><tr><th>Step</th><th>What happens</th><th>Value / effect</th></tr></thead><tbody><tr><td>1</td><td>before any call</td><td><code>r = -1</code>, <code>q</code> is uninitialised and not read yet</td></tr><tr><td>2</td><td><code>divide(17, 5, &amp;r)</code></td><td><code>b != 0</code>, so <code>*rem = 17 % 5 = 2</code></td></tr><tr><td>3</td><td>return value</td><td><code>17 / 5 = 3</code>, stored in <code>q</code></td></tr><tr><td>4</td><td>first printf</td><td><code>q=3 r=2</code></td></tr><tr><td>5</td><td><code>divide(17, 0, &amp;r)</code></td><td><code>b == 0</code>, returns -1 immediately</td></tr><tr><td>6</td><td>the store is skipped</td><td><code>*rem</code> is never executed, so <code>r</code> is still 2</td></tr><tr><td>7</td><td>second printf</td><td><code>q=-1 r=2</code></td></tr></tbody></table></div>
+<h4 id="why-2"><a class="anchor" href="#why-2" aria-hidden="true">#</a>Why</h4>
+<p>A C function has one return value, so extra results travel through pointers. That makes the output parameter an ordinary variable of the caller: the function can write it, write it twice, or never write it at all. The error path here never writes, which is deliberate but easy to miss when reading a call site. The caller cannot tell from <code>divide(17, 0, &amp;r)</code> that <code>r</code> will be left alone; only the contract documented by the function tells you. Real code either initialises output parameters at the top of the function or documents that they are untouched on failure.</p>
+<h4 id="common-wrong-answer-2"><a class="anchor" href="#common-wrong-answer-2" aria-hidden="true">#</a>Common wrong answer</h4>
+<aside class="callout trap"><p><strong>TRAP.</strong> <code>q=-1 r=0</code>, assuming the failed call zeroes the output. <code>q=-1 r=-1</code>, assuming <code>r</code> is reset to its initialiser. Also common: claiming the program crashes or prints garbage because <code>q</code> was never initialised, when in fact the first assignment to <code>q</code> happens before any read.</p>
+</aside>
+<h4 id="problem-3"><a class="anchor" href="#problem-3" aria-hidden="true">#</a>Problem 3: The increment that went to the pointer <span class="meta">Level 3 · Where is the bug?</span></h4>
+<h4 id="answer-3"><a class="anchor" href="#answer-3" aria-hidden="true">#</a>Answer</h4>
+<p><code>*score++</code> is parsed as <code>*(score++)</code>. The postfix <code>++</code> binds tighter than unary <code>*</code>, so the statement advances the local pointer and throws away the dereferenced value. gcc warns <code>value computed</code> <code>is not used</code>. The score gets the bonus only: 50, not 51. Write <code>(*score)++</code>.</p>
+<p><strong>Observed compiler output</strong> (gcc -std=c11 -Wall -Wextra):</p>
+<div class="code code-bad"><button class="copy" type="button" aria-label="Copy buggy code">Copy</button><pre><code>t.c: In function ‘settle’:
+t.c:5:5: warning: value computed is not used [-Wunused-value]
+    5 |     *score++;
+      |     ^~~~~~~~</code></pre></div>
+<p><strong>Observed program output</strong> (the build succeeded and ran):</p>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>score = 50</code></pre></div>
+<h4 id="trace-3"><a class="anchor" href="#trace-3" aria-hidden="true">#</a>Trace</h4>
+<div class="table-wrap"><table><thead><tr><th>Step</th><th>What happens</th><th>Value / effect</th></tr></thead><tbody><tr><td>1</td><td><code>score = 40</code> in main</td><td><code>&amp;score</code> is passed</td></tr><tr><td>2</td><td><code>*score += bonus</code></td><td>correct: writes 50 through the pointer</td></tr><tr><td>3</td><td><code>*score++</code> parsed</td><td>postfix <code>++</code> wins: <code>*(score++)</code></td></tr><tr><td>4</td><td><code>score++</code> evaluates</td><td>yields the old pointer, then advances the local copy by one <code>int</code></td></tr><tr><td>5</td><td>the <code>*</code> applies</td><td>reads 50 from the old address and discards the value, hence the warning</td></tr><tr><td>6</td><td>main prints</td><td><code>score = 50</code>, one short of the intended 51</td></tr></tbody></table></div>
+<h4 id="why-3"><a class="anchor" href="#why-3" aria-hidden="true">#</a>Why</h4>
+<p>Two things are being combined on one line: a dereference and an increment. C&#x27;s precedence table decides which happens first, and postfix <code>++</code> sits above unary <code>*</code>. So the pointer moves and the value is read but not used. The compiler sees that the read has no effect and says so: <code>value</code> <code>computed is not used</code> is exactly the sentence &quot;you dereferenced something and did nothing with it&quot;. Because the parameter is a copy of the address, even the pointer advance is invisible to the caller. <code>(*score)++</code> forces the increment to apply to the <code>int</code>; <code>*score += 1</code> is the same thing and easier to read. Note that <code>*score++</code> in a loop is a real idiom for walking an array, which is why the compiler only warns instead of refusing.</p>
+<h4 id="common-wrong-answer-3"><a class="anchor" href="#common-wrong-answer-3" aria-hidden="true">#</a>Common wrong answer</h4>
+<aside class="callout trap"><p><strong>TRAP.</strong> <code>score = 51</code>, reading the line as &quot;increment the score&quot;. Also common: <code>score = 40</code>, believing the whole function failed, when the first statement succeeded. Some answer <code>score</code> <code>= 50</code> but explain it as &quot;the increment is lost because the function returns&quot;, which misses the precedence rule and would not explain why gcc warns on that line.</p>
+</aside>
+<h4 id="problem-4"><a class="anchor" href="#problem-4" aria-hidden="true">#</a>Problem 4: A recursive chain with a function pointer <span class="meta">Level 4 · What does this print?</span></h4>
+<h4 id="answer-4"><a class="anchor" href="#answer-4" aria-hidden="true">#</a>Answer</h4>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>level 1: 1 -&gt; 4
+level 2: 4 -&gt; 7
+level 3: 7 -&gt; 10
+total=10</code></pre></div>
+<p>The base case returns 1 without printing. Each level then applies <code>add_three</code> to what came back from the level below, so the printed lines run 1 -&gt; 4, 4 -&gt; 7, 7 -&gt; 10 in ascending level order, and <code>total</code> is 10.</p>
+<h4 id="trace-4"><a class="anchor" href="#trace-4" aria-hidden="true">#</a>Trace</h4>
+<div class="table-wrap"><table><thead><tr><th>Step</th><th>What happens</th><th>Value / effect</th></tr></thead><tbody><tr><td>1</td><td><code>chain(3, add_three)</code></td><td>n is 3, not the base case, so it recurses first</td></tr><tr><td>2</td><td><code>chain(2)</code> then <code>chain(1)</code></td><td>still recursing; nothing printed yet</td></tr><tr><td>3</td><td><code>chain(0)</code></td><td>base case: returns 1, no printf</td></tr><tr><td>4</td><td>level 1</td><td>inner = 1, out = 1 + 3 = 4, prints <code>level 1: 1 -&gt; 4</code></td></tr><tr><td>5</td><td>level 2</td><td>inner = 4, out = 7, prints <code>level 2: 4 -&gt; 7</code></td></tr><tr><td>6</td><td>level 3</td><td>inner = 7, out = 10, prints <code>level 3: 7 -&gt; 10</code></td></tr><tr><td>7</td><td>return to main</td><td>the outermost call returns 10, so <code>total=10</code></td></tr></tbody></table></div>
+<h4 id="why-4"><a class="anchor" href="#why-4" aria-hidden="true">#</a>Why</h4>
+<p>The base case is checked before the recursive call, and it returns instead of recursing, which is what makes the recursion finite. The order of the output is decided by where the <code>printf</code> sits: it is after <code>chain(n - 1, op)</code>, so the deepest call finishes first and the lines come out on the way back up, from level 1 to level 3. Put the <code>printf</code> before the recursive call and the same three numbers appear in the opposite order. The function pointer changes nothing about that: <code>op</code> is an ordinary parameter holding the address of <code>add_three</code>, and <code>op(inner)</code> is a call through that address. Passing <code>add_three</code> by name is already the address, with no <code>&amp;</code> needed.</p>
+<h4 id="common-wrong-answer-4"><a class="anchor" href="#common-wrong-answer-4" aria-hidden="true">#</a>Common wrong answer</h4>
+<aside class="callout trap"><p><strong>TRAP.</strong> Three lines in descending order, from assuming the print happens on the way down. <code>total=6</code>, from summing 1 + 2 + 3. <code>level 1: 1 -&gt; 4</code> then <code>level 2: 1 -&gt; 4</code>, from reusing the base case value instead of the value returned by the level below. Some also expect a compile error for passing a function name, thinking it needs <code>&amp;add_three</code>.</p>
+</aside>
+<h4 id="problem-5"><a class="anchor" href="#problem-5" aria-hidden="true">#</a>Problem 5: Map and report through pointers <span class="meta">Level 5 · Write the program</span></h4>
+<h4 id="answer-5"><a class="anchor" href="#answer-5" aria-hidden="true">#</a>Answer</h4>
+<p><code>map_in_place</code> takes a plain <code>int *</code> because it writes the array, and <code>minmax</code> takes <code>const int *</code> because it only reads it. The function pointer type is a <code>typedef</code>, and a function name already converts to its address, so the call passes <code>triple</code> with no <code>&amp;</code>. The expected block above was generated by running this exact solution on the stated input.</p>
+<p><strong>Reference solution</strong> (compiles clean, run on the stated input):</p>
+<div class="code code"><button class="copy" type="button" aria-label="Copy c source">Copy</button><pre><code>#include &lt;stdio.h&gt;
+
+typedef int (*map_fn)(int);
+
+void map_in_place(int *a, int n, map_fn fn) {
+    for (int i = 0; i &lt; n; i++) a[i] = fn(a[i]);
+}
+
+void minmax(const int *a, int n, int *lo, int *hi) {
+    *lo = *hi = a[0];
+    for (int i = 1; i &lt; n; i++) {
+        if (a[i] &lt; *lo) *lo = a[i];
+        if (a[i] &gt; *hi) *hi = a[i];
+    }
+}
+
+int triple(int x) { return 3 * x; }
+
+int main(void) {
+    int n, a[20], sum = 0, lo, hi;
+    if (scanf(&quot;%d&quot;, &amp;n) != 1 || n &lt; 1 || n &gt; 20) return 1;
+    for (int i = 0; i &lt; n; i++)
+        if (scanf(&quot;%d&quot;, &amp;a[i]) != 1) return 1;
+    map_in_place(a, n, triple);
+    printf(&quot;Mapped:&quot;);
+    for (int i = 0; i &lt; n; i++) printf(&quot; %d&quot;, a[i]);
+    minmax(a, n, &amp;lo, &amp;hi);
+    for (int i = 0; i &lt; n; i++) sum += a[i];
+    printf(&quot;\nSum: %d\nMin: %d\nMax: %d\n&quot;, sum, lo, hi);
+    return 0;
+}</code></pre></div>
+<p><strong>Program output</strong> (this is the expected-output block in the problem):</p>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>Mapped: 6 -9 12 0 3
+Sum: 12
+Min: -9
+Max: 12</code></pre></div>
+<h4 id="trace-5"><a class="anchor" href="#trace-5" aria-hidden="true">#</a>Trace</h4>
+<div class="table-wrap"><table><thead><tr><th>Step</th><th>What happens</th><th>Value / effect</th></tr></thead><tbody><tr><td>1</td><td>input</td><td><code>n = 5</code>, <code>a = {2, -3, 4, 0, 1}</code></td></tr><tr><td>2</td><td><code>map_in_place(a, 5, triple)</code></td><td><code>a</code> becomes <code>{6, -9, 12, 0, 3}</code></td></tr><tr><td>3</td><td>print loop</td><td><code>Mapped: 6 -9 12 0 3</code></td></tr><tr><td>4</td><td><code>minmax(a, 5, &amp;lo, &amp;hi)</code></td><td>starts both at 6, ends with <code>lo = -9</code>, <code>hi = 12</code></td></tr><tr><td>5</td><td>sum loop</td><td>6 - 9 + 12 + 0 + 3 = 12</td></tr><tr><td>6</td><td>final printf</td><td><code>Sum: 12</code>, <code>Min: -9</code>, <code>Max: 12</code></td></tr></tbody></table></div>
+<h4 id="why-5"><a class="anchor" href="#why-5" aria-hidden="true">#</a>Why</h4>
+<p>The two functions show the two jobs a pointer parameter can do. In <code>map_in_place</code> the pointer is the array being modified, so it is plain <code>int *</code>. In <code>minmax</code> the array pointer is only read, so it is <code>const int *</code>: the compiler would reject <code>a[i] = ...</code> inside that function, which is exactly the promise the signature makes. The other two parameters of <code>minmax</code> are non-const because they are the outputs, and they must both be initialised from <code>a[0]</code> before the loop; starting them at 0 would break on an all-negative array. The order of operations matters: the statistics are taken after the map, so the sum is 12 and not 4. <code>triple</code> is passed by name because a function designator converts to a pointer to the function; writing <code>&amp;triple</code> is also correct, and <code>*triple</code> would be too.</p>
+<h4 id="common-wrong-answer-5"><a class="anchor" href="#common-wrong-answer-5" aria-hidden="true">#</a>Common wrong answer</h4>
+<aside class="callout trap"><p><strong>TRAP.</strong> Reporting the original numbers (<code>Sum: 4</code>, <code>Min: -3</code>, <code>Max: 4</code>) by computing the statistics before the map. Declaring <code>minmax(int *a, ...)</code> without <code>const</code>, which still works but drops the promise the problem asked for. Leaving <code>lo</code> and <code>hi</code> uninitialised or starting them at 0. Writing <code>for (int i = 0; i &lt;= n; i++)</code>, which reads one element past the array. Printing a trailing space after the last mapped number, or a missing leading space on the first, which fails an exact diff. Declaring the parameter as <code>int (*fn)(int, int)</code>, which then refuses <code>triple</code> with an incompatible-pointer diagnostic.</p>
+</aside>
+<h2 id="verification-log"><a class="anchor" href="#verification-log" aria-hidden="true">#</a>Verification log</h2>
+<p>What the compiler and the program actually did on this machine. &quot;clean&quot; means no diagnostic at all under <code>-Wall -Wextra</code>.</p>
+<div class="table-wrap"><table><thead><tr><th>#</th><th>Type</th><th>Compiler / runtime</th><th>First line of verified output</th></tr></thead><tbody><tr><td>1</td><td>What does this print?</td><td>clean</td><td><code>chill sees 190</code></td></tr><tr><td>2</td><td>Calculation</td><td>clean</td><td><code>q=3 r=2</code></td></tr><tr><td>3</td><td>Where is the bug?</td><td>warning, wrong output</td><td><code>score = 50</code></td></tr><tr><td>4</td><td>What does this print?</td><td>clean</td><td><code>level 1: 1 -&gt; 4</code></td></tr><tr><td>5</td><td>Write the program</td><td>clean</td><td><code>Mapped: 6 -9 12 0 3</code></td></tr></tbody></table></div>
+<nav class="prevnext"><a class="prev" href="ch06-answers.html"><small>Previous chapter</small>6. Pointers</a><a class="next" href="ch08-answers.html"><small>Next chapter</small>8. Allocating Memory</a></nav>
+</main>
+<aside class="toc" aria-label="On this page"><div class="toc-inner"><p class="toc-h">On this page</p><ul><li class="l2"><a href="#answers">Answers</a></li><li class="l3"><a href="#problem-1">Problem 1: One function changes its copy, the other changes the caller</a></li><li class="l3"><a href="#problem-2">Problem 2: Two return channels, one of them conditional</a></li><li class="l3"><a href="#problem-3">Problem 3: The increment that went to the pointer</a></li><li class="l3"><a href="#problem-4">Problem 4: A recursive chain with a function pointer</a></li><li class="l3"><a href="#problem-5">Problem 5: Map and report through pointers</a></li><li class="l2"><a href="#verification-log">Verification log</a></li></ul></div></aside>
+</div>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

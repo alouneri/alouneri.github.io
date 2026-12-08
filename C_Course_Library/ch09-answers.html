@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Answer Key PS_C09 · C Course Library</title>
+<link rel="stylesheet" href="assets/style.css">
+
+</head>
+<body>
+<header class="topbar">
+  <button class="menu-btn" type="button" aria-controls="sidebar" aria-expanded="false" aria-label="Open course menu">&#9776;</button>
+  <a class="brand" href="index.html"><span class="logo">C</span> Course Library</a>
+  <div class="search"><input id="q" type="search" placeholder="Search the course…" autocomplete="off" aria-label="Search the course"><div id="results" class="results" hidden></div></div>
+</header>
+<div class="layout has-toc">
+<nav class="sidebar" id="sidebar" aria-label="Course"><ul><li><a href="index.html">Home</a></li><li><a href="profile.html">Course profile</a></li><li class="ch"><span class="chn">1</span><div><span class="cht">Introduction</span><span class="chlinks"><a href="ch01-guide.html">Guide</a><a href="ch01-practice.html">Practice</a><a href="ch01-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">2</span><div><span class="cht">Variables</span><span class="chlinks"><a href="ch02-guide.html">Guide</a><a href="ch02-practice.html">Practice</a><a href="ch02-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">3</span><div><span class="cht">Strings</span><span class="chlinks"><a href="ch03-guide.html">Guide</a><a href="ch03-practice.html">Practice</a><a href="ch03-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">4</span><div><span class="cht">Expressions</span><span class="chlinks"><a href="ch04-guide.html">Guide</a><a href="ch04-practice.html">Practice</a><a href="ch04-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">5</span><div><span class="cht">Control Flow</span><span class="chlinks"><a href="ch05-guide.html">Guide</a><a href="ch05-practice.html">Practice</a><a href="ch05-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">6</span><div><span class="cht">Pointers</span><span class="chlinks"><a href="ch06-guide.html">Guide</a><a href="ch06-practice.html">Practice</a><a href="ch06-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">7</span><div><span class="cht">Functions</span><span class="chlinks"><a href="ch07-guide.html">Guide</a><a href="ch07-practice.html">Practice</a><a href="ch07-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">8</span><div><span class="cht">Allocating Memory</span><span class="chlinks"><a href="ch08-guide.html">Guide</a><a href="ch08-practice.html">Practice</a><a href="ch08-answers.html">Key</a></span></div></li><li class="ch open"><span class="chn">9</span><div><span class="cht">Numbers and Casting</span><span class="chlinks"><a href="ch09-guide.html">Guide</a><a href="ch09-practice.html">Practice</a><a href="ch09-answers.html" aria-current=page>Key</a></span></div></li><li class="ch"><span class="chn">10</span><div><span class="cht">Standard I/O</span><span class="chlinks"><a href="ch10-guide.html">Guide</a><a href="ch10-practice.html">Practice</a><a href="ch10-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">11</span><div><span class="cht">Low-Level I/O</span><span class="chlinks"><a href="ch11-guide.html">Guide</a><a href="ch11-practice.html">Practice</a><a href="ch11-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">12</span><div><span class="cht">Odds and Ends</span><span class="chlinks"><a href="ch12-guide.html">Guide</a><a href="ch12-practice.html">Practice</a><a href="ch12-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">A</span><div><span class="cht">Macros (Appendix A)</span><span class="chlinks"><a href="ch13-guide.html">Guide</a><a href="ch13-practice.html">Practice</a><a href="ch13-answers.html">Key</a></span></div></li></ul></nav>
+<main id="main">
+<header class="doc-head"><p class="kicker">Chapter 9 · Answer key</p><h1>Answer Key PS_C09</h1><p class="subtitle">Numbers and Casting | Chapter 9 | answers, traces, reference program</p><div class="doc-actions"><nav class="tabs" aria-label="Chapter materials"><a href="ch09-guide.html">Guide</a><a href="ch09-practice.html">Practice set</a><a href="ch09-answers.html" aria-current=page>Answer key</a></nav><a class="pdf-link" href="pdf/PS_C09_Numbers_Casting_Key.pdf" download>Download PDF</a></div></header>
+<aside class="callout note"><p><strong>Remember: How to mark this set.</strong> One point per correct output line, two for a correct trace, and full marks on the last problem only for a program that compiles without warnings and reproduces the stated output exactly. The answer blocks below are pasted from real runs on this machine, not written by hand.</p>
+</aside>
+<h2 id="worked-answers"><a class="anchor" href="#worked-answers" aria-hidden="true">#</a>Worked answers</h2>
+<h4 id="problem-1"><a class="anchor" href="#problem-1" aria-hidden="true">#</a>Problem 1: What does this print? <span class="meta">Level 1 | 6 pts</span></h4>
+<h4 id="answer"><a class="anchor" href="#answer" aria-hidden="true">#</a>Answer</h4>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>c 65
+25 a</code></pre></div>
+<p><strong>Trace.</strong> &#x27;a&#x27; is 97, so letter + 2 is 99, and 99 is the code for &#x27;c&#x27;. code - 32 is 97 - 32 = 65, printed with %d as the number 65. On the second line &#x27;z&#x27; - &#x27;a&#x27; is 122 - 97 = 25, and &#x27;z&#x27; - 25 is 97, which %c prints as &#x27;a&#x27;.</p>
+<p><strong>Why.</strong> %c prints the character whose code is the value; %d prints the value itself. Integer promotion converts each char to int before the arithmetic, so the expression has type int and nothing wraps at 8 bits.</p>
+<aside class="callout trap"><p><strong>TRAP.</strong> Common wrong answer: Printing &#x27;a&#x27; + 2 as the two characters a2, or claiming the result stays a char and overflows past &#x27;z&#x27;.</p>
+</aside>
+<h4 id="problem-2"><a class="anchor" href="#problem-2" aria-hidden="true">#</a>Problem 2: Calculation <span class="meta">Level 2 | 7 pts</span></h4>
+<h4 id="answer-2"><a class="anchor" href="#answer-2" aria-hidden="true">#</a>Answer</h4>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>300 44
+4 1 8</code></pre></div>
+<p><strong>Trace.</strong> a and b are promoted to int, so a + b is 300 and fits in an int: wide is 300. Assigning 300 to an unsigned char keeps the low 8 bits: 300 - 256 = 44. sizeof(a + b) is sizeof(int) = 4 because the addition is done in int, sizeof(narrow) is 1 because narrow is an unsigned char object, and sizeof(1L) is 8 because the literal has type long.</p>
+<p><strong>Why.</strong> Arithmetic on types narrower than int happens in int. Narrowing only happens at the assignment, and for an unsigned type the result is defined to wrap modulo 256. gcc -Wall - Wextra says nothing about this, which is why it bites.</p>
+<aside class="callout trap"><p><strong>TRAP.</strong> Common wrong answer: Expecting narrow to be 300, or expecting sizeof(a + b) to be 1 because both operands are unsigned char.</p>
+</aside>
+<h4 id="problem-3"><a class="anchor" href="#problem-3" aria-hidden="true">#</a>Problem 3: Where is the bug? <span class="meta">Level 3 | 8 pts</span></h4>
+<h4 id="answer-3"><a class="anchor" href="#answer-3" aria-hidden="true">#</a>Answer</h4>
+<h4 id="gcc-std-c11-wall-wextra-reports"><a class="anchor" href="#gcc-std-c11-wall-wextra-reports" aria-hidden="true">#</a>gcc -std=c11 -Wall -Wextra reports</h4>
+<div class="code code-bad"><button class="copy" type="button" aria-label="Copy buggy code">Copy</button><pre><code>ps.c:6:25: warning: format ‘%d’ expects argument of type ‘int’, but argument 2 has type ‘long
+int’ [-Wformat=]</code></pre></div>
+<h4 id="what-the-program-printed-before-it-stopped"><a class="anchor" href="#what-the-program-printed-before-it-stopped" aria-hidden="true">#</a>What the program printed before it stopped</h4>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>listeners: 48213</code></pre></div>
+<p><strong>Trace.</strong> gcc reports that the format expects an int but the argument is a long. At run time on x86-64 the low 32 bits of the long happen to hold 48213, so the line looks right. Nothing in the program checks the size of the argument.</p>
+<p><strong>Why.</strong> %d consumes one int-sized piece of the variadic argument list. A long is 8 bytes, so the conversion reads only half of it. That is undefined behavior: it looks correct for small values and prints nonsense above 2^31. The fix is %ld.</p>
+<aside class="callout trap"><p><strong>TRAP.</strong> Common wrong answer: Concluding that the code is fine because the output matched. A correct looking run is not evidence when the argument type is wrong.</p>
+</aside>
+<h4 id="problem-4"><a class="anchor" href="#problem-4" aria-hidden="true">#</a>Problem 4: What does this print? <span class="meta">Level 4 | 9 pts</span></h4>
+<h4 id="answer-4"><a class="anchor" href="#answer-4" aria-hidden="true">#</a>Answer</h4>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>19 99.0000
+2 -2
+0.30000000000000004</code></pre></div>
+<p><strong>Trace.</strong> 19.99 truncates to 19, so the fraction is 0.9900000000000002 (19.99 is not exact in binary), and times 100 that is 99.0000 at four decimals. The casts of 2.9 and -2.9 give 2 and -2 because a floating to integer cast throws the fraction away toward zero. 0.1 + 0.2 in double is 0.30000000000000004.</p>
+<p><strong>Why.</strong> A cast to int truncates, it does not round and it does not floor, so -2.9 becomes -2. Binary floating point cannot store 0.1, 0.2 or 19.99 exactly, which is why the recovered cents are not exactly 99 and why money is counted in integer cents instead.</p>
+<aside class="callout trap"><p><strong>TRAP.</strong> Common wrong answer: Casting -2.9 to -3 (floor), or expecting 0.1 + 0.2 to print 0.30000000000000000.</p>
+</aside>
+<h4 id="problem-5"><a class="anchor" href="#problem-5" aria-hidden="true">#</a>Problem 5: Write the program <span class="meta">Level 5 | 10 pts</span></h4>
+<h4 id="answer-5"><a class="anchor" href="#answer-5" aria-hidden="true">#</a>Answer</h4>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>R=255 G=128 B=0
+avg=127
+total=5.00</code></pre></div>
+<p><strong>Trace.</strong> scanf reads FF8000 as a word and 4 as an int. strtol with base 16 turns FF8000 into 16744448. Shifting right 16 and masking with 0xFF gives 255, shifting right 8 and masking gives 128, masking the low byte gives 0. The average is 383 / 3 = 127 in integer division. 4 * 1.25 is 5.00.</p>
+<p><strong>Why.</strong> Base 16 parsing needs strtol, not a cast: a cast of the pointer would give an address. Masking after the shift keeps one byte, so the cast to int is safe because the value is 0 to 255. The second test shows the same code with a different colour and quantity.</p>
+<aside class="callout trap"><p><strong>TRAP.</strong> Common wrong answer: Using atoi, which stops at the first non-digit and returns 0 for FF8000, or forgetting the mask so that green also contains the high bytes.</p>
+</aside>
+<p><strong>Reference solution</strong> (compiled with gcc -std=c11 -Wall -Wextra, no warnings)</p>
+<div class="code code"><button class="copy" type="button" aria-label="Copy c source">Copy</button><pre><code>#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+
+int main(void) {
+    char hex[16];
+    int qty;
+
+    if (scanf(&quot;%15s %d&quot;, hex, &amp;qty) != 2) {
+        fprintf(stderr, &quot;bad input\n&quot;);
+        return 1;
+    }
+
+    long color = strtol(hex, NULL, 16);
+    int r = (int)((color &gt;&gt; 16) &amp; 0xFF);
+    int g = (int)((color &gt;&gt; 8) &amp; 0xFF);
+    int b = (int)(color &amp; 0xFF);
+
+    printf(&quot;R=%d G=%d B=%d\n&quot;, r, g, b);
+    printf(&quot;avg=%d\n&quot;, (r + g + b) / 3);
+    printf(&quot;total=%.2f\n&quot;, qty * 1.25);
+    return 0;
+}</code></pre></div>
+<h4 id="verified-run"><a class="anchor" href="#verified-run" aria-hidden="true">#</a>Verified run</h4>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>R=255 G=128 B=0
+avg=127
+total=5.00</code></pre></div>
+<p>Command: 00FF40 3</p>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>R=0 G=255 B=64
+avg=106
+total=3.75</code></pre></div>
+<aside class="callout tip"><p><strong>TIP.</strong> The reference solution also ran clean under -fsanitize=address,undefined.</p>
+</aside>
+<nav class="prevnext"><a class="prev" href="ch08-answers.html"><small>Previous chapter</small>8. Allocating Memory</a><a class="next" href="ch10-answers.html"><small>Next chapter</small>10. Standard I/O</a></nav>
+</main>
+<aside class="toc" aria-label="On this page"><div class="toc-inner"><p class="toc-h">On this page</p><ul><li class="l2"><a href="#worked-answers">Worked answers</a></li><li class="l3"><a href="#problem-1">Problem 1: What does this print?</a></li><li class="l3"><a href="#problem-2">Problem 2: Calculation</a></li><li class="l3"><a href="#problem-3">Problem 3: Where is the bug?</a></li><li class="l3"><a href="#problem-4">Problem 4: What does this print?</a></li><li class="l3"><a href="#problem-5">Problem 5: Write the program</a></li></ul></div></aside>
+</div>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

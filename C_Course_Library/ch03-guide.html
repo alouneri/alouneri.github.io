@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 3 · Strings · C Course Library</title>
+<link rel="stylesheet" href="assets/style.css">
+
+</head>
+<body>
+<header class="topbar">
+  <button class="menu-btn" type="button" aria-controls="sidebar" aria-expanded="false" aria-label="Open course menu">&#9776;</button>
+  <a class="brand" href="index.html"><span class="logo">C</span> Course Library</a>
+  <div class="search"><input id="q" type="search" placeholder="Search the course…" autocomplete="off" aria-label="Search the course"><div id="results" class="results" hidden></div></div>
+</header>
+<div class="layout has-toc">
+<nav class="sidebar" id="sidebar" aria-label="Course"><ul><li><a href="index.html">Home</a></li><li><a href="profile.html">Course profile</a></li><li class="ch"><span class="chn">1</span><div><span class="cht">Introduction</span><span class="chlinks"><a href="ch01-guide.html">Guide</a><a href="ch01-practice.html">Practice</a><a href="ch01-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">2</span><div><span class="cht">Variables</span><span class="chlinks"><a href="ch02-guide.html">Guide</a><a href="ch02-practice.html">Practice</a><a href="ch02-answers.html">Key</a></span></div></li><li class="ch open"><span class="chn">3</span><div><span class="cht">Strings</span><span class="chlinks"><a href="ch03-guide.html" aria-current=page>Guide</a><a href="ch03-practice.html">Practice</a><a href="ch03-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">4</span><div><span class="cht">Expressions</span><span class="chlinks"><a href="ch04-guide.html">Guide</a><a href="ch04-practice.html">Practice</a><a href="ch04-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">5</span><div><span class="cht">Control Flow</span><span class="chlinks"><a href="ch05-guide.html">Guide</a><a href="ch05-practice.html">Practice</a><a href="ch05-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">6</span><div><span class="cht">Pointers</span><span class="chlinks"><a href="ch06-guide.html">Guide</a><a href="ch06-practice.html">Practice</a><a href="ch06-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">7</span><div><span class="cht">Functions</span><span class="chlinks"><a href="ch07-guide.html">Guide</a><a href="ch07-practice.html">Practice</a><a href="ch07-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">8</span><div><span class="cht">Allocating Memory</span><span class="chlinks"><a href="ch08-guide.html">Guide</a><a href="ch08-practice.html">Practice</a><a href="ch08-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">9</span><div><span class="cht">Numbers and Casting</span><span class="chlinks"><a href="ch09-guide.html">Guide</a><a href="ch09-practice.html">Practice</a><a href="ch09-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">10</span><div><span class="cht">Standard I/O</span><span class="chlinks"><a href="ch10-guide.html">Guide</a><a href="ch10-practice.html">Practice</a><a href="ch10-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">11</span><div><span class="cht">Low-Level I/O</span><span class="chlinks"><a href="ch11-guide.html">Guide</a><a href="ch11-practice.html">Practice</a><a href="ch11-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">12</span><div><span class="cht">Odds and Ends</span><span class="chlinks"><a href="ch12-guide.html">Guide</a><a href="ch12-practice.html">Practice</a><a href="ch12-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">A</span><div><span class="cht">Macros (Appendix A)</span><span class="chlinks"><a href="ch13-guide.html">Guide</a><a href="ch13-practice.html">Practice</a><a href="ch13-answers.html">Key</a></span></div></li></ul></nav>
+<main id="main">
+<header class="doc-head"><p class="kicker">Chapter 3 · Guide</p><h1>Chapter 3 · Strings</h1><p class="subtitle">Study guide for <em>C for C++ Programmers</em>. Every program below was compiled with <code>gcc -std=c11</code> <code>-Wall -Wextra</code> and run; every output box is real output from this machine.</p><div class="doc-actions"><nav class="tabs" aria-label="Chapter materials"><a href="ch03-guide.html" aria-current=page>Guide</a><a href="ch03-practice.html">Practice set</a><a href="ch03-answers.html">Answer key</a></nav><a class="pdf-link" href="pdf/C_G03_Strings.pdf" download>Download PDF</a></div></header>
+<h2 id="what-this-chapter-teaches-and-why-it-matters"><a class="anchor" href="#what-this-chapter-teaches-and-why-it-matters" aria-hidden="true">#</a>What this chapter teaches, and why it matters</h2>
+<p>In C++ a string is a class: it owns a buffer, grows itself, knows its own length, and compares with <code>==</code>. In C there is no string type at all. A string is a <code>char</code> array whose last used byte is <code>&#x27;\0&#x27;</code>, and every string function finds the end by walking bytes until it meets that zero. Nothing stores the length, nothing resizes the buffer, and nothing stops you writing past it.</p>
+<p>That one decision explains the chapter. The terminator is a convention, not a field, so you must count it when you size a buffer and keep it when you truncate. The array is just bytes, so <code>==</code> compares addresses and <code>strcat</code> cannot know how much room is left.</p>
+<aside class="callout note"><p><strong>Remember:</strong> A C string is <strong>bytes plus a terminator</strong>. <code>&quot;hello&quot;</code> occupies 6 bytes, not 5. <code>strlen</code> counts the bytes before the <code>&#x27;\0&#x27;</code>; <code>sizeof</code> reports the whole array. The two agree only by accident.</p>
+</aside>
+<div class="table-wrap"><table><thead><tr><th>C++</th><th>C, this chapter</th><th>What bites</th></tr></thead><tbody><tr><td><code>std::string s = &quot;x&quot;;</code></td><td><code>char s[] = &quot;x&quot;;</code></td><td>you size the buffer, terminator included</td></tr><tr><td><code>a == b</code></td><td><code>strcmp(a, b) == 0</code></td><td><code>==</code> compares pointers, and returns 0 for equal strings</td></tr><tr><td><code>a + b</code>, <code>s += t</code></td><td><code>strcat</code>/<code>strncat</code></td><td>no bound check; overflow is silent</td></tr><tr><td><code>s.substr(i, n)</code></td><td><code>strncpy</code>, <code>strncat</code></td><td><code>strncpy</code> may not terminate</td></tr><tr><td><code>s.find(t)</code></td><td><code>strstr</code>/<code>strchr</code></td><td>returns <code>NULL</code>, never throws</td></tr></tbody></table></div>
+<h2 id="1-a-string-is-a-char-array-with-a-nul-at-the-end"><a class="anchor" href="#1-a-string-is-a-char-array-with-a-nul-at-the-end" aria-hidden="true">#</a>1. A string is a char array with a NUL at the end</h2>
+<p>Three ways to declare one. The first lets the compiler size the array from the text, adding the terminator; the second fixes the buffer and leaves the spare bytes zeroed; the third is a buffer holding only the terminator.</p>
+<div class="table-wrap"><table><thead><tr><th>Declaration</th><th>Bytes</th><th>Contents</th></tr></thead><tbody><tr><td><code>char greeting[] = &quot;Hola, mundo&quot;;</code></td><td>12</td><td>11 letters plus <code>&#x27;\0&#x27;</code></td></tr><tr><td><code>char band[20] = &quot;Depeche Mode&quot;;</code></td><td>20</td><td>12 letters, <code>&#x27;\0&#x27;</code>, 7 unused zero bytes</td></tr><tr><td><code>char empty[10] = &quot;&quot;;</code></td><td>10</td><td><code>&#x27;\0&#x27;</code> then 9 unused bytes</td></tr></tbody></table></div>
+<p>Here is <code>&quot;Take On Me&quot;</code> in memory. Ten characters, eleven bytes, and index 10 is the terminator:</p>
+<div class="table-wrap"><table><tbody><tr><td><strong>index</strong></td><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td></tr><tr><td><strong>byte</strong></td><td>T</td><td>a</td><td>k</td><td>e</td><td></td><td>O</td><td>n</td><td></td><td>M</td><td>e</td><td><code>\0</code></td></tr></tbody></table></div>
+<div class="code code"><button class="copy" type="button" aria-label="Copy c source">Copy</button><pre><code>#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+
+int main(void) {
+    char song[] = &quot;Take On Me&quot;;        /* compiler sizes it: 11 bytes */
+    char buf[20] = &quot;Hola&quot;;             /* 20-byte buffer, 5 used */
+
+    printf(&quot;strlen(song) = %zu\n&quot;, strlen(song));
+    printf(&quot;sizeof(song) = %zu\n&quot;, sizeof(song));
+    printf(&quot;sizeof(buf)  = %zu, strlen(buf) = %zu\n&quot;, sizeof buf, strlen(buf));
+
+    printf(&quot;bytes:&quot;);
+    for (size_t i = 0; i &lt;= strlen(song); i++) printf(&quot; %d&quot;, song[i]);
+    printf(&quot;   &lt;- last one is the terminator\n&quot;);
+    return 0;
+}</code></pre></div>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>strlen(song) = 10
+sizeof(song) = 11
+sizeof(buf)  = 20, strlen(buf) = 4
+bytes: 84 97 107 101 32 79 110 32 77 101 0   &lt;- last one is the terminator</code></pre></div>
+<aside class="callout trap"><p><strong>TRAP.</strong> Count the terminator when you size a buffer. <code>char buf[5] = &quot;hello&quot;;</code> does not fit: five letters plus <code>&#x27;\0&#x27;</code> need six bytes. gcc accepts it and drops the terminator, so <code>strlen(buf)</code> then runs off the end looking for a zero.</p>
+</aside>
+<h2 id="2-literals-live-in-read-only-memory"><a class="anchor" href="#2-literals-live-in-read-only-memory" aria-hidden="true">#</a>2. Literals live in read-only memory</h2>
+<p><code>char arr[]</code> asks for a local array and copies the characters in, so <code>arr</code> is writable. The literal itself sits in read-only memory, shared by every use of the same text, so a pointer to it must be <code>const char *</code>.</p>
+<div class="code code"><button class="copy" type="button" aria-label="Copy c source">Copy</button><pre><code>#include &lt;stdio.h&gt;
+
+int main(void) {
+    char arr[] = &quot;I Can&#x27;t Drive 55&quot;;        /* modifiable stack copy */
+    const char *ptr = &quot;I Can&#x27;t Drive 55&quot;;   /* points to read-only memory */
+
+    arr[0] = &#x27;i&#x27;;                           /* fine: our own bytes */
+    printf(&quot;arr = %s\n&quot;, arr);
+    printf(&quot;ptr = %s\n&quot;, ptr);
+    return 0;
+}</code></pre></div>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>arr = i Can&#x27;t Drive 55
+ptr = I Can&#x27;t Drive 55</code></pre></div>
+<p>Drop the <code>const</code> and the compiler stops protecting you. The program compiles, usually crashes on the write, and on some platforms appears to work until the literal is shared with another string or the optimizer moves it.</p>
+<div class="code code"><button class="copy" type="button" aria-label="Copy c source">Copy</button><pre><code>#include &lt;stdio.h&gt;
+
+int main(void) {
+    char *bad = &quot;I Can&#x27;t Drive 55&quot;;   /* no const: compiles, dangerous */
+    bad[0] = &#x27;i&#x27;;                     /* UNDEFINED BEHAVIOR */
+    printf(&quot;%s\n&quot;, bad);
+    return 0;
+}</code></pre></div>
+<div class="code code-bad"><button class="copy" type="button" aria-label="Copy buggy code">Copy</button><pre><code>[exit status -11, no output]
+(segmentation fault)</code></pre></div>
+<aside class="callout trap"><p><strong>TRAP.</strong> Modifying a string literal is the mistake C++ programmers make most often. With <code>-</code> <code>Wall -Wextra</code> gcc says nothing; add <code>-Wwrite-strings</code> and it warns <em>initialization discards const qualifier from pointer target type [-Wdiscarded-qualifiers]</em>. Use <code>const char *</code> for every literal pointer, and <code>char arr[]</code> when you need to edit the text.</p>
+</aside>
+<h2 id="3-copying-and-comparing"><a class="anchor" href="#3-copying-and-comparing" aria-hidden="true">#</a>3. Copying and comparing</h2>
+<p><code>strcpy(dest, src)</code> copies bytes until the terminator, which it also copies, and returns <code>dest</code>. <code>strncpy(dest, src, n)</code> copies at most <code>n</code> bytes and stops early only at a terminator. <code>strcmp</code> compares byte by byte and returns zero when the strings are equal, a negative number when the first sorts before the second, positive when it sorts after. <code>strncmp</code> compares at most <code>n</code> bytes, which is how you test a prefix.</p>
+<div class="code code"><button class="copy" type="button" aria-label="Copy c source">Copy</button><pre><code>#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+
+int main(void) {
+    char src[] = &quot;Tainted Love&quot;;
+    char dest[20];
+    strcpy(dest, src);                  /* 13 bytes: 12 chars + &#x27;\0&#x27; */
+    printf(&quot;strcpy  -&gt; &#x27;%s&#x27; (%zu bytes)\n&quot;, dest, strlen(dest) + 1);
+
+    char small[10];
+    strncpy(small, &quot;Enjoy the Silence&quot;, 9);
+    small[9] = &#x27;\0&#x27;;                    /* strncpy may not terminate */
+    printf(&quot;strncpy -&gt; &#x27;%s&#x27; (%zu bytes)\n&quot;, small, strlen(small));
+
+    char a[] = &quot;Rush&quot;, b[] = &quot;Rush&quot;;
+    printf(&quot;strcmp(a, b)   = %d\n&quot;, strcmp(a, b));
+    printf(&quot;strcmp(\&quot;A\&quot;,\&quot;B\&quot;) = %d\n&quot;, strcmp(&quot;A&quot;, &quot;B&quot;));
+    printf(&quot;strncmp(\&quot;Final Countdown\&quot;, \&quot;Final Fantasy\&quot;, 5) = %d\n&quot;,
+           strncmp(&quot;Final Countdown&quot;, &quot;Final Fantasy&quot;, 5));
+    return 0;
+}</code></pre></div>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>strcpy  -&gt; &#x27;Tainted Love&#x27; (13 bytes)
+strncpy -&gt; &#x27;Enjoy the&#x27; (9 bytes)
+strcmp(a, b)   = 0
+strcmp(&quot;A&quot;,&quot;B&quot;) = -1
+strncmp(&quot;Final Countdown&quot;, &quot;Final Fantasy&quot;, 5) = 0</code></pre></div>
+<aside class="callout wut"><p><strong>WUT.</strong> <code>strncpy</code> does not null-terminate when the source is at least <code>n</code> bytes long. It fills all <code>n</code> bytes and leaves no room for the terminator, so the destination is not a string. Always finish with <code>dest[sizeof dest - 1] = &#x27;\0&#x27;;</code>.</p>
+</aside>
+<aside class="callout trap"><p><strong>TRAP.</strong> <code>strcmp</code> returns <strong>0</strong> for equal strings, because it reports the difference and zero means no difference. Writing <code>if (strcmp(a, b))</code> runs when they differ, the opposite of what you meant. And <code>a == b</code> on two arrays compares addresses, never content.</p>
+</aside>
+<h2 id="4-searching-and-joining"><a class="anchor" href="#4-searching-and-joining" aria-hidden="true">#</a>4. Searching and joining</h2>
+<p><code>strchr</code> returns a pointer to the first occurrence of a character, <code>strrchr</code> the last, <code>strstr</code> the first occurrence of a substring; all return <code>NULL</code> when absent. <code>strcat</code> appends at the existing terminator; <code>strncat</code> takes the number of bytes it may append and always terminates, so the limit counts real characters and leaves one byte for the zero.</p>
+<div class="code code"><button class="copy" type="button" aria-label="Copy c source">Copy</button><pre><code>#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+
+int main(void) {
+    char lyric[] = &quot;Don&#x27;t You Forget About Me&quot;;
+    char *first_o = strchr(lyric, &#x27;o&#x27;);
+    char *last_o  = strrchr(lyric, &#x27;o&#x27;);
+    printf(&quot;first &#x27;o&#x27; at %td, last &#x27;o&#x27; at %td\n&quot;, first_o - lyric, last_o - lyric);
+
+    char title[] = &quot;Blade Runner 1982&quot;;
+    char *found = strstr(title, &quot;Runner&quot;);
+    if (found) printf(&quot;strstr -&gt; &#x27;%s&#x27;\n&quot;, found);
+
+    char message[50] = &quot;I&#x27;ll be &quot;;
+    strcat(message, &quot;back&quot;);
+    printf(&quot;strcat  -&gt; &#x27;%s&#x27;\n&quot;, message);
+
+    char buf[20] = &quot;Hello&quot;;
+    strncat(buf, &quot;, World!&quot;, sizeof buf - strlen(buf) - 1);
+    printf(&quot;strncat -&gt; &#x27;%s&#x27; (%zu of %zu bytes used)\n&quot;,
+           buf, strlen(buf) + 1, sizeof buf);
+    return 0;
+}</code></pre></div>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>first &#x27;o&#x27; at 1, last &#x27;o&#x27; at 19
+strstr -&gt; &#x27;Runner 1982&#x27;
+strcat  -&gt; &#x27;I&#x27;ll be back&#x27;
+strncat -&gt; &#x27;Hello, World!&#x27; (14 of 20 bytes used)</code></pre></div>
+<aside class="callout trap"><p><strong>TRAP.</strong> <code>strcat</code> is the most dangerous function in the chapter: it has no idea how large the destination is, so it appends bytes until the source ends and writes past the buffer if they do not fit. Use <code>strncat(dest, src, sizeof dest - strlen(dest) - 1)</code>. The <code>- 1</code> is the byte the terminator needs.</p>
+</aside>
+<p>The book&#x27;s example, run for real. <code>&quot;Buenas &quot;</code> is seven characters and a terminator, leaving four bytes in a 12-byte buffer; <code>&quot;noches&quot;</code> needs seven. Compiled normally it prints the right text and exits 0, which is exactly why this bug ships. Under AddressSanitizer the same program names the overflow:</p>
+<div class="code code"><button class="copy" type="button" aria-label="Copy c source">Copy</button><pre><code>#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+
+int main(void) {
+    char buf[12] = &quot;Buenas &quot;;          /* 7 chars + &#x27;\0&#x27;: 4 bytes left */
+    strcat(buf, &quot;noches&quot;);             /* 6 chars: does not fit */
+    printf(&quot;%s\n&quot;, buf);
+    return 0;
+}</code></pre></div>
+<div class="code code-bad"><button class="copy" type="button" aria-label="Copy buggy code">Copy</button><pre><code>=================================================================
+==24463==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7fd53388272c at pc
+0x2b6bbd850061 bp 0x7fd5338826f0 sp 0x7fd533881ea0
+WRITE of size 7 at 0x7fd53388272c thread T0
+    #0 0x2b6bbd850060 in __interceptor_memcpy
+../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:827
+    #1 0x556799014349 in main t.c:6
+    #2 0x2b6bbe5e1249  (/lib/x86_64-linux-gnu/libc.so.6+0x27249)
+    #3 0x2b6bbe5e1304 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x27304)
+    #4 in _start
+Address 0x7fd53388272c is located in stack of thread T0 at offset 44 in frame
+    #0 0x5567990141e8 in main t.c:4
+  This frame has 1 object(s):
+    [32, 44) &#x27;buf&#x27; (line 5) &lt;== Memory access at offset 44 overflows this variable
+[exit status 1]</code></pre></div>
+<aside class="callout wut"><p><strong>WUT.</strong> A silent overflow is worse than a crash. The write lands in whatever follows the buffer: another local variable, a saved pointer, a return address. That is a corrupted variable today and a security exploit tomorrow, and the program keeps running either way.</p>
+</aside>
+<h2 id="5-strdup-and-strtok"><a class="anchor" href="#5-strdup-and-strtok" aria-hidden="true">#</a>5. strdup and strtok</h2>
+<p><code>strdup</code> measures the string, <code>malloc</code> s that many bytes, copies, and returns the new pointer. It is POSIX rather than C11, so under <code>-std=c11</code> you must ask for it with <code>-D_POSIX_C_SOURCE=200809L</code> or gcc reports an implicit declaration. <code>strtok</code> splits in place by overwriting each delimiter with <code>&#x27;\0&#x27;</code>: the first call takes the string, later calls take <code>NULL</code>, and it returns <code>NULL</code> when no tokens remain.</p>
+<div class="code code"><button class="copy" type="button" aria-label="Copy c source">Copy</button><pre><code>#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+#include &lt;stdlib.h&gt;
+
+int main(void) {
+    char *copy = strdup(&quot;Video Killed the Radio Star&quot;);
+    printf(&quot;strdup -&gt; &#x27;%s&#x27; (%zu bytes on the heap)\n&quot;, copy, strlen(copy) + 1);
+    free(copy);                        /* every strdup needs a free */
+
+    char line[] = &quot;Girls Just Want to Have Fun&quot;;
+    char *saveptr = NULL;
+    char *tok = strtok_r(line, &quot; &quot;, &amp;saveptr);
+    while (tok != NULL) {
+        printf(&quot;[%s]&quot;, tok);
+        tok = strtok_r(NULL, &quot; &quot;, &amp;saveptr);
+    }
+    printf(&quot;\nafter tokenizing, line[] holds &#x27;%s&#x27; only\n&quot;, line);
+    return 0;
+}</code></pre></div>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>strdup -&gt; &#x27;Video Killed the Radio Star&#x27; (28 bytes on the heap)
+[Girls][Just][Want][to][Have][Fun]
+after tokenizing, line[] holds &#x27;Girls&#x27; only</code></pre></div>
+<aside class="callout tip"><p><strong>TIP.</strong> <code>strdup</code> calls <code>malloc</code>, so every call needs a matching <code>free</code> or you have a leak. It is POSIX, not standard C before C23, which is why the compile line above passes <code>-</code> <code>D_POSIX_C_SOURCE=200809L</code>.</p>
+</aside>
+<aside class="callout tip"><p><strong>TIP.</strong> <code>strtok</code> destroys the input and keeps its position in a hidden static variable, so it is not thread-safe and cannot tokenize two strings at once. Use <code>strtok_r(line, delim, &amp;saveptr)</code>, the version shown above, which takes the state as a parameter.</p>
+</aside>
+<h2 id="6-ctype-classifying-characters"><a class="anchor" href="#6-ctype-classifying-characters" aria-hidden="true">#</a>6. ctype: classifying characters</h2>
+<p><code>&lt;ctype.h&gt;</code> answers questions about one character and converts case. Each test returns non-zero for true and <strong>zero</strong> for false, not <code>1</code>, so compare with <code>!= 0</code> or use it directly as a condition.</p>
+<div class="table-wrap"><table><thead><tr><th>Function</th><th>Non-zero when</th><th>Function</th><th>Non-zero when</th></tr></thead><tbody><tr><td><code>isalpha(c)</code></td><td>a letter</td><td><code>isspace(c)</code></td><td>space, tab, newline</td></tr><tr><td><code>isdigit(c)</code></td><td><code>0</code> to <code>9</code></td><td><code>isupper(c)</code></td><td>uppercase letter</td></tr><tr><td><code>isalnum(c)</code></td><td>letter or digit</td><td><code>islower(c)</code></td><td>lowercase letter</td></tr><tr><td><code>toupper(c)</code></td><td>returns the upper form</td><td><code>tolower(c)</code></td><td>returns the lower form</td></tr></tbody></table></div>
+<div class="code code"><button class="copy" type="button" aria-label="Copy c source">Copy</button><pre><code>#include &lt;stdio.h&gt;
+#include &lt;ctype.h&gt;
+
+int main(void) {
+    char title[] = &quot;hysteria 1984!&quot;;
+    for (size_t i = 0; title[i] != &#x27;\0&#x27;; i++)
+        title[i] = (char)toupper((unsigned char)title[i]);
+    printf(&quot;%s\n&quot;, title);
+
+    const char *code = &quot;007&quot;;
+    int all_digits = 1;
+    for (const char *p = code; *p; p++)
+        if (!isdigit((unsigned char)*p)) all_digits = 0;
+    printf(&quot;all digits? %d\n&quot;, all_digits);
+
+    printf(&quot;isdigit(&#x27;7&#x27;)=%d isalpha(&#x27;7&#x27;)=%d isalnum(&#x27;7&#x27;)=%d\n&quot;,
+           isdigit((unsigned char)&#x27;7&#x27;) != 0,
+           isalpha((unsigned char)&#x27;7&#x27;) != 0,
+           isalnum((unsigned char)&#x27;7&#x27;) != 0);
+    return 0;
+}</code></pre></div>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>HYSTERIA 1984!
+all digits? 1
+isdigit(&#x27;7&#x27;)=1 isalpha(&#x27;7&#x27;)=0 isalnum(&#x27;7&#x27;)=1</code></pre></div>
+<aside class="callout wut"><p><strong>WUT.</strong> The <code>&lt;ctype.h&gt;</code> functions take an <code>int</code>, and passing a negative value is undefined behavior. Where <code>char</code> is signed, any byte above 127 arrives negative, so cast first: <code>toupper((unsigned char)c)</code>. The cast is not decoration.</p>
+</aside>
+<h2 id="7-snprintf-and-sscanf-formatting-into-a-string"><a class="anchor" href="#7-snprintf-and-sscanf-formatting-into-a-string" aria-hidden="true">#</a>7. snprintf and sscanf: formatting into a string</h2>
+<p><code>sprintf</code> writes formatted output into a buffer and has no idea how big it is; <code>snprintf</code> takes the size and truncates safely, returning the number of characters it <em>wanted</em> to write, so a return value larger than the buffer means the text was cut. <code>sscanf</code> is the reverse: parse fields out of a string. Both are covered properly in chapter 10.</p>
+<p>gcc can often prove the truncation at compile time. This program is safe, but the second call is provably short by nine bytes, and <code>-Wall</code> says so:</p>
+<div class="code code"><button class="copy" type="button" aria-label="Copy c source">Copy</button><pre><code>#include &lt;stdio.h&gt;
+
+int main(void) {
+    char result[50];
+    snprintf(result, sizeof result, &quot;The year is %d. Que bueno!&quot;, 1985);
+    printf(&quot;snprintf -&gt; &#x27;%s&#x27;\n&quot;, result);
+
+    char tiny[8];
+    int wanted = snprintf(tiny, sizeof tiny, &quot;The year is %d&quot;, 2112);
+    printf(&quot;tiny -&gt; &#x27;%s&#x27;  (wanted %d bytes, kept %zu)\n&quot;,
+           tiny, wanted, sizeof tiny - 1);
+
+    int year;
+    char word[10];
+    sscanf(result, &quot;The year is %d. Que %9s!&quot;, &amp;year, word);
+    printf(&quot;sscanf -&gt; year=%d word=%s\n&quot;, year, word);
+    return 0;
+}</code></pre></div>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>snprintf -&gt; &#x27;The year is 1985. Que bueno!&#x27;
+tiny -&gt; &#x27;The yea&#x27;  (wanted 16 bytes, kept 7)
+sscanf -&gt; year=1985 word=bueno!</code></pre></div>
+<div class="code code-bad"><button class="copy" type="button" aria-label="Copy buggy code">Copy</button><pre><code>gcc -Wall says:
+t.c: In function ‘main’:
+t.c:9:55: warning: ‘The year is ’ directive output truncated writing 12 bytes into a region of
+size 8 [-Wformat-truncation=]
+    9 |     int wanted = snprintf(tiny, sizeof tiny, &quot;The year is %d&quot;, 2112);
+      |                                               ~~~~~~~~^~~~
+t.c:9:18: note: ‘snprintf’ output 17 bytes into a destination of size 8
+    9 |     int wanted = snprintf(tiny, sizeof tiny, &quot;The year is %d&quot;, 2112);
+      |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~</code></pre></div>
+<h2 id="full-compiled-reference-the-book-s-string-starter"><a class="anchor" href="#full-compiled-reference-the-book-s-string-starter" aria-hidden="true">#</a>Full compiled reference: the book&#x27;s String Starter</h2>
+<p>One program using every function in the chapter. The only additions to the book&#x27;s listing are the return-value checks and the <code>-D_POSIX_C_SOURCE=200809L</code> flag that makes <code>strdup</code> visible under <code>-</code> <code>std=c11</code>.</p>
+<div class="code code"><button class="copy" type="button" aria-label="Copy c source">Copy</button><pre><code>#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+#include &lt;stdlib.h&gt;
+
+int main(void) {
+    char song[] = &quot;Sweet Dreams&quot;;
+    printf(&quot;Song: &#x27;%s&#x27; (%zu chars)\n&quot;, song, strlen(song));
+
+    char copy[20];
+    strcpy(copy, song);
+    printf(&quot;Copy: &#x27;%s&#x27;\n&quot;, copy);
+    printf(&quot;Compare: %d, and &#x27;A&#x27; vs &#x27;B&#x27;: %d\n&quot;, strcmp(song, copy), strcmp(&quot;A&quot;, &quot;B&quot;));
+
+    char greeting[30] = &quot;Buenos &quot;;
+    strcat(greeting, &quot;dias&quot;);
+    printf(&quot;Greeting: &#x27;%s&#x27;\n&quot;, greeting);
+
+    char *ch = strchr(song, &#x27;D&#x27;);
+    if (ch) printf(&quot;Found &#x27;D&#x27; at position %td\n&quot;, ch - song);
+    char *sub = strstr(song, &quot;Dreams&quot;);
+    if (sub) printf(&quot;Found substring: &#x27;%s&#x27;\n&quot;, sub);
+
+    char *dup = strdup(&quot;Never Gonna Give You Up&quot;);
+    printf(&quot;Duplicate: &#x27;%s&#x27;\n&quot;, dup);
+    free(dup);
+    return 0;
+}</code></pre></div>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>Song: &#x27;Sweet Dreams&#x27; (12 chars)
+Copy: &#x27;Sweet Dreams&#x27;
+Compare: 0, and &#x27;A&#x27; vs &#x27;B&#x27;: -1
+Greeting: &#x27;Buenos dias&#x27;
+Found &#x27;D&#x27; at position 6
+Found substring: &#x27;Dreams&#x27;
+Duplicate: &#x27;Never Gonna Give You Up&#x27;</code></pre></div>
+<h2 id="common-errors"><a class="anchor" href="#common-errors" aria-hidden="true">#</a>Common errors</h2>
+<div class="table-wrap"><table><thead><tr><th>What you wrote</th><th>What happens</th><th>Fix</th></tr></thead><tbody><tr><td><code>char b[5] = &quot;hello&quot;;</code></td><td>no room for the terminator, <code>strlen</code> runs past the array</td><td><code>char b[6]</code>, or <code>b[]</code></td></tr><tr><td><code>char *p = &quot;text&quot;; p[0] =</code><br><code>&#x27;T&#x27;;</code></td><td>write to read-only memory, segfault</td><td><code>char p[] = &quot;text&quot;;</code></td></tr><tr><td><code>if (a == b)</code> on two strings</td><td>compares addresses, always false for separate arrays</td><td><code>strcmp(a, b) == 0</code></td></tr><tr><td><code>if (strcmp(a, b))</code></td><td>true when they are <strong>different</strong></td><td><code>strcmp(a, b) != 0</code> for differ</td></tr><tr><td><code>strncpy(d, s, n)</code> with <code>strlen(s) &gt;= n</code></td><td>no terminator, garbage after the text</td><td><code>d[sizeof d - 1] = &#x27;\0&#x27;;</code></td></tr><tr><td><code>strcat</code> into a fixed buffer</td><td>silent stack overflow</td><td><code>strncat(d, s, sizeof d -</code><br><code>strlen(d) - 1)</code></td></tr></tbody></table></div>
+<h2 id="night-before-card"><a class="anchor" href="#night-before-card" aria-hidden="true">#</a>Night-before card</h2>
+<aside class="callout note"><p><strong>Remember: Chapter 3 in six lines.</strong> A C string is a <code>char</code> array ending in <code>&#x27;\0&#x27;</code>, and the terminator needs a byte. <code>char a[] = &quot;x&quot;</code> is a writable copy; <code>const char *p = &quot;x&quot;</code> points at read-only memory. <code>strlen</code> counts characters, <code>sizeof</code> counts the buffer. Compare with <code>strcmp</code>, never <code>==</code>; <code>strcmp</code> returns 0 for equal. <code>strcpy</code> and <code>strcat</code> do not check bounds, so prefer <code>strncpy</code> (then terminate yourself) and <code>strncat</code>. <code>strdup</code> mallocs, so free it; <code>strtok</code> edits its input and is not reentrant, so use <code>strtok_r</code>.</p>
+</aside>
+<ul><li><strong>Signatures:</strong> <code>size_t strlen(const char*)</code>, <code>char *strcpy(char*, const char*)</code>, <code>char</code> <code>*strncpy(char*, const char*, size_t)</code>, <code>int strcmp(const char*, const char*)</code>, <code>int</code> <code>strncmp(const char*, const char*, size_t)</code>, <code>char *strchr(const char*, int)</code>, <code>char</code> <code>*strstr(const char*, const char*)</code>, <code>char *strcat(char*, const char*)</code>, <code>char *strncat(char*,</code> <code>const char*, size_t)</code>, <code>char *strdup(const char*)</code>, <code>char *strtok(char*, const char*)</code>, <code>int</code> <code>snprintf(char*, size_t, const char*, ...)</code>.</li><li><strong>Returns:</strong> <code>strlen</code> = byte count, the copy and search functions return a pointer or <code>NULL</code>, <code>strcmp</code> = 0 when equal, <code>snprintf</code> = length wanted. <code>toupper</code>/<code>tolower</code> return <code>int</code>, so cast back to <code>char</code>.</li></ul>
+<nav class="prevnext"><a class="prev" href="ch02-guide.html"><small>Previous chapter</small>2. Variables</a><a class="next" href="ch04-guide.html"><small>Next chapter</small>4. Expressions</a></nav>
+</main>
+<aside class="toc" aria-label="On this page"><div class="toc-inner"><p class="toc-h">On this page</p><ul><li class="l2"><a href="#what-this-chapter-teaches-and-why-it-matters">What this chapter teaches, and why it matters</a></li><li class="l2"><a href="#1-a-string-is-a-char-array-with-a-nul-at-the-end">1. A string is a char array with a NUL at the end</a></li><li class="l2"><a href="#2-literals-live-in-read-only-memory">2. Literals live in read-only memory</a></li><li class="l2"><a href="#3-copying-and-comparing">3. Copying and comparing</a></li><li class="l2"><a href="#4-searching-and-joining">4. Searching and joining</a></li><li class="l2"><a href="#5-strdup-and-strtok">5. strdup and strtok</a></li><li class="l2"><a href="#6-ctype-classifying-characters">6. ctype: classifying characters</a></li><li class="l2"><a href="#7-snprintf-and-sscanf-formatting-into-a-string">7. snprintf and sscanf: formatting into a string</a></li><li class="l2"><a href="#full-compiled-reference-the-book-s-string-starter">Full compiled reference: the book&#x27;s String Starter</a></li><li class="l2"><a href="#common-errors">Common errors</a></li><li class="l2"><a href="#night-before-card">Night-before card</a></li></ul></div></aside>
+</div>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

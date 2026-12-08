@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Answer Key C03: Strings · C Course Library</title>
+<link rel="stylesheet" href="assets/style.css">
+
+</head>
+<body>
+<header class="topbar">
+  <button class="menu-btn" type="button" aria-controls="sidebar" aria-expanded="false" aria-label="Open course menu">&#9776;</button>
+  <a class="brand" href="index.html"><span class="logo">C</span> Course Library</a>
+  <div class="search"><input id="q" type="search" placeholder="Search the course…" autocomplete="off" aria-label="Search the course"><div id="results" class="results" hidden></div></div>
+</header>
+<div class="layout has-toc">
+<nav class="sidebar" id="sidebar" aria-label="Course"><ul><li><a href="index.html">Home</a></li><li><a href="profile.html">Course profile</a></li><li class="ch"><span class="chn">1</span><div><span class="cht">Introduction</span><span class="chlinks"><a href="ch01-guide.html">Guide</a><a href="ch01-practice.html">Practice</a><a href="ch01-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">2</span><div><span class="cht">Variables</span><span class="chlinks"><a href="ch02-guide.html">Guide</a><a href="ch02-practice.html">Practice</a><a href="ch02-answers.html">Key</a></span></div></li><li class="ch open"><span class="chn">3</span><div><span class="cht">Strings</span><span class="chlinks"><a href="ch03-guide.html">Guide</a><a href="ch03-practice.html">Practice</a><a href="ch03-answers.html" aria-current=page>Key</a></span></div></li><li class="ch"><span class="chn">4</span><div><span class="cht">Expressions</span><span class="chlinks"><a href="ch04-guide.html">Guide</a><a href="ch04-practice.html">Practice</a><a href="ch04-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">5</span><div><span class="cht">Control Flow</span><span class="chlinks"><a href="ch05-guide.html">Guide</a><a href="ch05-practice.html">Practice</a><a href="ch05-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">6</span><div><span class="cht">Pointers</span><span class="chlinks"><a href="ch06-guide.html">Guide</a><a href="ch06-practice.html">Practice</a><a href="ch06-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">7</span><div><span class="cht">Functions</span><span class="chlinks"><a href="ch07-guide.html">Guide</a><a href="ch07-practice.html">Practice</a><a href="ch07-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">8</span><div><span class="cht">Allocating Memory</span><span class="chlinks"><a href="ch08-guide.html">Guide</a><a href="ch08-practice.html">Practice</a><a href="ch08-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">9</span><div><span class="cht">Numbers and Casting</span><span class="chlinks"><a href="ch09-guide.html">Guide</a><a href="ch09-practice.html">Practice</a><a href="ch09-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">10</span><div><span class="cht">Standard I/O</span><span class="chlinks"><a href="ch10-guide.html">Guide</a><a href="ch10-practice.html">Practice</a><a href="ch10-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">11</span><div><span class="cht">Low-Level I/O</span><span class="chlinks"><a href="ch11-guide.html">Guide</a><a href="ch11-practice.html">Practice</a><a href="ch11-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">12</span><div><span class="cht">Odds and Ends</span><span class="chlinks"><a href="ch12-guide.html">Guide</a><a href="ch12-practice.html">Practice</a><a href="ch12-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">A</span><div><span class="cht">Macros (Appendix A)</span><span class="chlinks"><a href="ch13-guide.html">Guide</a><a href="ch13-practice.html">Practice</a><a href="ch13-answers.html">Key</a></span></div></li></ul></nav>
+<main id="main">
+<header class="doc-head"><p class="kicker">Chapter 3 · Answer key</p><h1>Answer Key C03: Strings</h1><p class="subtitle">Answer key for practice set C03 · Strings</p><div class="doc-actions"><nav class="tabs" aria-label="Chapter materials"><a href="ch03-guide.html">Guide</a><a href="ch03-practice.html">Practice set</a><a href="ch03-answers.html" aria-current=page>Answer key</a></nav><a class="pdf-link" href="pdf/PS_C03_Strings_Key.pdf" download>Download PDF</a></div></header>
+<p>Every printed answer below was produced by compiling the program with <code>gcc -std=c11 -Wall -</code> <code>Wextra</code> and running it. For the bug problems the key quotes the diagnostic or the wrong output that was actually observed. The reference solutions were compiled and run against the stated input.</p>
+<h2 id="answers"><a class="anchor" href="#answers" aria-hidden="true">#</a>Answers</h2>
+<h4 id="problem-1"><a class="anchor" href="#problem-1" aria-hidden="true">#</a>Problem 1: First and last <span class="meta">Level 1 · What does this print?</span></h4>
+<h4 id="answer"><a class="anchor" href="#answer" aria-hidden="true">#</a>Answer</h4>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>1 5</code></pre></div>
+<p><code>strchr</code> finds the first &#x27;a&#x27; at index 1, <code>strrchr</code> finds the last at index 5. Subtracting the base pointer converts each result to an index.</p>
+<h4 id="trace"><a class="anchor" href="#trace" aria-hidden="true">#</a>Trace</h4>
+<div class="table-wrap"><table><thead><tr><th>Step</th><th>What happens</th><th>Value / effect</th></tr></thead><tbody><tr><td>1</td><td>the array</td><td><code>b a n a n a \0</code> at indexes 0 to 5, terminator at 6</td></tr><tr><td>2</td><td><code>strchr(s, &#x27;a&#x27;)</code></td><td>scans from index 0 and stops at index 1</td></tr><tr><td>3</td><td><code>strrchr(s, &#x27;a&#x27;)</code></td><td>scans to the terminator, remembers index 5</td></tr><tr><td>4</td><td>pointer subtraction</td><td>both results are pointers into s, so the difference is a <code>ptrdiff_t</code> index</td></tr><tr><td>5</td><td>printf with <code>%td</code></td><td><code>1 5</code></td></tr></tbody></table></div>
+<h4 id="why"><a class="anchor" href="#why" aria-hidden="true">#</a>Why</h4>
+<p>Both functions return a pointer to the character, or NULL if it is absent. Subtracting the array name gives the offset in elements, which is the index. <code>%td</code> is the correct conversion for <code>ptrdiff_t</code>, the signed type of a pointer difference. The terminator is not a candidate: neither function will ever return a pointer to the <code>&#x27;\0&#x27;</code> unless you search for it explicitly.</p>
+<h4 id="common-wrong-answer"><a class="anchor" href="#common-wrong-answer" aria-hidden="true">#</a>Common wrong answer</h4>
+<aside class="callout trap"><p><strong>TRAP.</strong> <code>0 5</code>, counting from one or assuming the search starts at index 0 and returning it. <code>1 4</code>, miscounting the last &#x27;a&#x27;. Printing the pointers themselves with <code>%p</code> instead of their difference.</p>
+</aside>
+<h4 id="problem-2"><a class="anchor" href="#problem-2" aria-hidden="true">#</a>Problem 2: How much fits in the buffer <span class="meta">Level 2 · Calculation</span></h4>
+<h4 id="answer-2"><a class="anchor" href="#answer-2" aria-hidden="true">#</a>Answer</h4>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>15 abcdefghijklmno</code></pre></div>
+<p>The third argument is 16 - 3 - 1 = 12, so at most 12 characters are appended: <code>defghijklmno</code>. The result is 15 characters, the buffer holds 16 bytes including the terminator, and nothing overflows.</p>
+<h4 id="trace-2"><a class="anchor" href="#trace-2" aria-hidden="true">#</a>Trace</h4>
+<div class="table-wrap"><table><thead><tr><th>Step</th><th>What happens</th><th>Value / effect</th></tr></thead><tbody><tr><td>1</td><td>buffer</td><td>16 bytes, holding <code>abc\0</code>, strlen 3</td></tr><tr><td>2</td><td>space left</td><td>16 - 3 = 13 bytes including a terminator, so 12 usable characters</td></tr><tr><td>3</td><td>third argument</td><td><code>sizeof(buf) - strlen(buf) - 1</code> = 16 - 3 - 1 = 12</td></tr><tr><td>4</td><td>source</td><td><code>defghijklmnop</code> has 13 characters, so it is truncated to 12</td></tr><tr><td>5</td><td>result</td><td><code>abcdefghijklmno</code>, strlen 15, terminator at index 15</td></tr><tr><td>6</td><td>printf</td><td><code>15 abcdefghijklmno</code></td></tr></tbody></table></div>
+<h4 id="why-2"><a class="anchor" href="#why-2" aria-hidden="true">#</a>Why</h4>
+<p><code>strncat</code> always appends a terminator after the characters it copies, so the count you pass is characters to append, not bytes to occupy. Leaving one byte for that terminator is the whole trick, and it is why the idiom subtracts 1. <code>sizeof</code> is valid here because <code>buf</code> is a real array in this scope, not a pointer parameter. If the source had been shorter than 12, <code>strncat</code> would have stopped at its terminator and copied less.</p>
+<h4 id="common-wrong-answer-2"><a class="anchor" href="#common-wrong-answer-2" aria-hidden="true">#</a>Common wrong answer</h4>
+<aside class="callout trap"><p><strong>TRAP.</strong> <code>13</code> characters appended, using <code>sizeof(buf) - strlen(buf)</code> and forgetting the terminator, which overflows by one byte. <code>16</code> for the final length, counting the terminator as a character. Saying the buffer overflows because the source is longer than the destination, when the count argument prevents exactly that.</p>
+</aside>
+<h4 id="problem-3"><a class="anchor" href="#problem-3" aria-hidden="true">#</a>Problem 3: The test that is backwards <span class="meta">Level 3 · Where is the bug?</span></h4>
+<h4 id="answer-3"><a class="anchor" href="#answer-3" aria-hidden="true">#</a>Answer</h4>
+<p><code>strcmp</code> returns 0 when the strings are equal, and 0 is false in C, so the <code>if</code> body is skipped. The program prints <code>Access denied</code>. Correct test: <code>if (strcmp(entered, &quot;secret&quot;) == 0)</code>.</p>
+<p><strong>Observed runtime symptom:</strong> no diagnostic at all, even with <code>-Wall -Wextra</code>; the program exits 0 and prints the wrong line shown below.</p>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>Access denied</code></pre></div>
+<h4 id="trace-3"><a class="anchor" href="#trace-3" aria-hidden="true">#</a>Trace</h4>
+<div class="table-wrap"><table><thead><tr><th>Step</th><th>What happens</th><th>Value / effect</th></tr></thead><tbody><tr><td>1</td><td>compare</td><td>both strings are <code>secret</code>, so strcmp returns 0</td></tr><tr><td>2</td><td>condition</td><td><code>if (0)</code> is false</td></tr><tr><td>3</td><td>branch</td><td>the else branch runs</td></tr><tr><td>4</td><td>output</td><td><code>Access denied</code></td></tr><tr><td>5</td><td>the trap</td><td>a nonzero strcmp result means different, not equal</td></tr></tbody></table></div>
+<h4 id="why-3"><a class="anchor" href="#why-3" aria-hidden="true">#</a>Why</h4>
+<p><code>strcmp</code> is a three way comparison: negative if the first string sorts before the second, zero if they are identical, positive if it sorts after. It is not a predicate, so its result must be compared to 0 rather than used directly. C inherited this convention from library comparison functions and it is the single most common string bug for programmers arriving from languages where equality returns a boolean.</p>
+<h4 id="common-wrong-answer-3"><a class="anchor" href="#common-wrong-answer-3" aria-hidden="true">#</a>Common wrong answer</h4>
+<aside class="callout trap"><p><strong>TRAP.</strong> <code>Access granted</code>, assuming a truthy return means &quot;the strings match&quot;. Others answer <code>Access granted</code> with the explanation that strcmp returns 1 for a match, which is the convention of <code>strncmp</code> in some other languages but not C.</p>
+</aside>
+<h4 id="problem-4"><a class="anchor" href="#problem-4" aria-hidden="true">#</a>Problem 4: What strtok leaves behind <span class="meta">Level 4 · What does this print?</span></h4>
+<h4 id="answer-4"><a class="anchor" href="#answer-4" aria-hidden="true">#</a>Answer</h4>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>4 2</code></pre></div>
+<p>There are four tokens, so n is 4. <code>strtok</code> replaces each delimiter it consumes with <code>&#x27;\0&#x27;</code>, so after tokenizing, <code>line</code> reads as <code>do</code> and <code>strlen</code> returns 2.</p>
+<h4 id="trace-4"><a class="anchor" href="#trace-4" aria-hidden="true">#</a>Trace</h4>
+<div class="table-wrap"><table><thead><tr><th>Step</th><th>What happens</th><th>Value / effect</th></tr></thead><tbody><tr><td>1</td><td>first call</td><td>returns <code>do</code>, writes <code>\0</code> over the space at index 2</td></tr><tr><td>2</td><td>second call</td><td>returns <code>re</code>, terminator after it</td></tr><tr><td>3</td><td>third call</td><td>returns <code>mi</code></td></tr><tr><td>4</td><td>fourth call</td><td>returns <code>fa</code></td></tr><tr><td>5</td><td>fifth call</td><td>returns NULL, loop ends with n = 4</td></tr><tr><td>6</td><td>strlen(line)</td><td>the first byte sequence ends at index 2, so 2</td></tr><tr><td>7</td><td>printf</td><td><code>4 2</code></td></tr></tbody></table></div>
+<h4 id="why-4"><a class="anchor" href="#why-4" aria-hidden="true">#</a>Why</h4>
+<p><code>strtok</code> edits the string it is given. It does not build new strings, it plants terminators, which is why the original text cannot be recovered afterwards and why the function needs a modifiable array rather than a string literal. That destructive behaviour is also why the loop passes NULL after the first call: the state lives inside the library, in a hidden static variable.</p>
+<h4 id="common-wrong-answer-4"><a class="anchor" href="#common-wrong-answer-4" aria-hidden="true">#</a>Common wrong answer</h4>
+<aside class="callout trap"><p><strong>TRAP.</strong> <code>4 11</code>, assuming the string is unchanged and strlen still counts the whole line. <code>4 0</code>, assuming strtok clears the buffer. <code>3 11</code>, stopping one token early because the loop condition was misread.</p>
+</aside>
+<h4 id="problem-5"><a class="anchor" href="#problem-5" aria-hidden="true">#</a>Problem 5: Vowel mask and palindrome check <span class="meta">Level 5 · Write the program</span></h4>
+<h4 id="answer-5"><a class="anchor" href="#answer-5" aria-hidden="true">#</a>Answer</h4>
+<p>The reference solution scans the word twice: once to build the mask, once from both ends toward the middle for the palindrome test. Every <code>char</code> is cast to <code>unsigned char</code> before being passed to <code>tolower</code>.</p>
+<p><strong>Reference solution</strong> (compiles clean, run on the test input):</p>
+<div class="code code"><button class="copy" type="button" aria-label="Copy c source">Copy</button><pre><code>#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+#include &lt;ctype.h&gt;
+
+int is_vowel(char c) {
+    c = (char)tolower((unsigned char)c);
+    return c == &#x27;a&#x27; || c == &#x27;e&#x27; || c == &#x27;i&#x27; || c == &#x27;o&#x27; || c == &#x27;u&#x27;;
+}
+
+int main(void) {
+    char word[64];
+    if (scanf(&quot;%63s&quot;, word) != 1)
+        return 1;
+
+    size_t len = strlen(word);
+    printf(&quot;Word: %s\n&quot;, word);
+    printf(&quot;Length: %zu\n&quot;, len);
+
+    printf(&quot;Masked: &quot;);
+    for (size_t i = 0; i &lt; len; i++)
+        putchar(is_vowel(word[i]) ? &#x27;*&#x27; : word[i]);
+    printf(&quot;\n&quot;);
+
+    int pal = 1;
+    for (size_t i = 0; i &lt; len / 2; i++) {
+        if (tolower((unsigned char)word[i]) !=
+            tolower((unsigned char)word[len - 1 - i])) {
+            pal = 0;
+            break;
+        }
+    }
+    printf(&quot;Palindrome: %s\n&quot;, pal ? &quot;yes&quot; : &quot;no&quot;);
+    return 0;
+}</code></pre></div>
+<p><strong>Program output</strong>:</p>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>Word: Level
+Length: 5
+Masked: L*v*l
+Palindrome: yes</code></pre></div>
+<h4 id="trace-5"><a class="anchor" href="#trace-5" aria-hidden="true">#</a>Trace</h4>
+<div class="table-wrap"><table><thead><tr><th>Step</th><th>What happens</th><th>Value / effect</th></tr></thead><tbody><tr><td>1</td><td>input</td><td><code>Level</code>, length 5</td></tr><tr><td>2</td><td>mask</td><td>L kept, e becomes *, v kept, e becomes *, l kept: <code>L*v*l</code></td></tr><tr><td>3</td><td>palindrome, i = 0</td><td>L and l compare equal after tolower</td></tr><tr><td>4</td><td>i = 1</td><td>e and e equal, loop stops because i reached len / 2 = 2</td></tr><tr><td>5</td><td>verdict</td><td>no mismatch found, so <code>yes</code></td></tr></tbody></table></div>
+<h4 id="why-5"><a class="anchor" href="#why-5" aria-hidden="true">#</a>Why</h4>
+<p>The palindrome loop stops at <code>len / 2</code> because comparing past the middle would repeat pairs already checked. Case folding has to happen on both sides, which is why the comparison lowercases the two characters rather than the whole array. The cast to <code>unsigned char</code> matters: on a platform where char is signed, a byte above 127 would be passed as a negative int, which is undefined behaviour for the ctype functions.</p>
+<h4 id="common-wrong-answer-5"><a class="anchor" href="#common-wrong-answer-5" aria-hidden="true">#</a>Common wrong answer</h4>
+<aside class="callout trap"><p><strong>TRAP.</strong> Printing <code>no</code> for <code>Level</code> because the first and last characters differ in case. Masking only lowercase vowels, giving <code>L*vel</code>. Using <code>sizeof(word)</code> as the length, which prints 64. Writing the mask in place and then testing the masked string for a palindrome, so the vowels no longer match.</p>
+</aside>
+<h2 id="verification-log"><a class="anchor" href="#verification-log" aria-hidden="true">#</a>Verification log</h2>
+<p>Each row records what the compiler and the program actually did on this machine. &quot;clean&quot; means no diagnostic under <code>-Wall -Wextra</code>.</p>
+<div class="table-wrap"><table><thead><tr><th>#</th><th>Type</th><th>Compiler / runtime</th><th>First line of verified output</th></tr></thead><tbody><tr><td>1</td><td>What does this print?</td><td>clean</td><td><code>1 5</code></td></tr><tr><td>2</td><td>Calculation</td><td>clean</td><td><code>15 abcdefghijklmno</code></td></tr><tr><td>3</td><td>Where is the bug?</td><td>clean, wrong output</td><td><code>Access denied</code></td></tr><tr><td>4</td><td>What does this print?</td><td>clean</td><td><code>4 2</code></td></tr><tr><td>5</td><td>Write the program</td><td>clean</td><td><code>Word: Level</code></td></tr></tbody></table></div>
+<nav class="prevnext"><a class="prev" href="ch02-answers.html"><small>Previous chapter</small>2. Variables</a><a class="next" href="ch04-answers.html"><small>Next chapter</small>4. Expressions</a></nav>
+</main>
+<aside class="toc" aria-label="On this page"><div class="toc-inner"><p class="toc-h">On this page</p><ul><li class="l2"><a href="#answers">Answers</a></li><li class="l3"><a href="#problem-1">Problem 1: First and last</a></li><li class="l3"><a href="#problem-2">Problem 2: How much fits in the buffer</a></li><li class="l3"><a href="#problem-3">Problem 3: The test that is backwards</a></li><li class="l3"><a href="#problem-4">Problem 4: What strtok leaves behind</a></li><li class="l3"><a href="#problem-5">Problem 5: Vowel mask and palindrome check</a></li><li class="l2"><a href="#verification-log">Verification log</a></li></ul></div></aside>
+</div>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

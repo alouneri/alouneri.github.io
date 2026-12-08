@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Practice Set 07: Functions · C Course Library</title>
+<link rel="stylesheet" href="assets/style.css">
+
+</head>
+<body>
+<header class="topbar">
+  <button class="menu-btn" type="button" aria-controls="sidebar" aria-expanded="false" aria-label="Open course menu">&#9776;</button>
+  <a class="brand" href="index.html"><span class="logo">C</span> Course Library</a>
+  <div class="search"><input id="q" type="search" placeholder="Search the course…" autocomplete="off" aria-label="Search the course"><div id="results" class="results" hidden></div></div>
+</header>
+<div class="layout has-toc">
+<nav class="sidebar" id="sidebar" aria-label="Course"><ul><li><a href="index.html">Home</a></li><li><a href="profile.html">Course profile</a></li><li class="ch"><span class="chn">1</span><div><span class="cht">Introduction</span><span class="chlinks"><a href="ch01-guide.html">Guide</a><a href="ch01-practice.html">Practice</a><a href="ch01-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">2</span><div><span class="cht">Variables</span><span class="chlinks"><a href="ch02-guide.html">Guide</a><a href="ch02-practice.html">Practice</a><a href="ch02-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">3</span><div><span class="cht">Strings</span><span class="chlinks"><a href="ch03-guide.html">Guide</a><a href="ch03-practice.html">Practice</a><a href="ch03-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">4</span><div><span class="cht">Expressions</span><span class="chlinks"><a href="ch04-guide.html">Guide</a><a href="ch04-practice.html">Practice</a><a href="ch04-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">5</span><div><span class="cht">Control Flow</span><span class="chlinks"><a href="ch05-guide.html">Guide</a><a href="ch05-practice.html">Practice</a><a href="ch05-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">6</span><div><span class="cht">Pointers</span><span class="chlinks"><a href="ch06-guide.html">Guide</a><a href="ch06-practice.html">Practice</a><a href="ch06-answers.html">Key</a></span></div></li><li class="ch open"><span class="chn">7</span><div><span class="cht">Functions</span><span class="chlinks"><a href="ch07-guide.html">Guide</a><a href="ch07-practice.html" aria-current=page>Practice</a><a href="ch07-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">8</span><div><span class="cht">Allocating Memory</span><span class="chlinks"><a href="ch08-guide.html">Guide</a><a href="ch08-practice.html">Practice</a><a href="ch08-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">9</span><div><span class="cht">Numbers and Casting</span><span class="chlinks"><a href="ch09-guide.html">Guide</a><a href="ch09-practice.html">Practice</a><a href="ch09-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">10</span><div><span class="cht">Standard I/O</span><span class="chlinks"><a href="ch10-guide.html">Guide</a><a href="ch10-practice.html">Practice</a><a href="ch10-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">11</span><div><span class="cht">Low-Level I/O</span><span class="chlinks"><a href="ch11-guide.html">Guide</a><a href="ch11-practice.html">Practice</a><a href="ch11-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">12</span><div><span class="cht">Odds and Ends</span><span class="chlinks"><a href="ch12-guide.html">Guide</a><a href="ch12-practice.html">Practice</a><a href="ch12-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">A</span><div><span class="cht">Macros (Appendix A)</span><span class="chlinks"><a href="ch13-guide.html">Guide</a><a href="ch13-practice.html">Practice</a><a href="ch13-answers.html">Key</a></span></div></li></ul></nav>
+<main id="main">
+<header class="doc-head"><p class="kicker">Chapter 7 · Practice set</p><h1>Practice Set 07: Functions</h1><p class="subtitle">C for C++ Programmers · Chapter 7 · five problems, levels 1 to 5</p><div class="doc-actions"><nav class="tabs" aria-label="Chapter materials"><a href="ch07-guide.html">Guide</a><a href="ch07-practice.html" aria-current=page>Practice set</a><a href="ch07-answers.html">Answer key</a></nav><a class="pdf-link" href="pdf/PS_C07_Functions.pdf" download>Download PDF</a></div></header>
+<h2 id="how-to-use-this-set"><a class="anchor" href="#how-to-use-this-set" aria-hidden="true">#</a>How to use this set</h2>
+<p>Five problems, one per level: a value parameter against a pointer parameter, an output parameter that is only sometimes written, a bug hunt around <code>*p++</code>, a recursion trace that passes a function pointer, and a program that uses all of it. Work each on paper first, build with <code>gcc -std=c11 -Wall -Wextra</code> (the bug problem needs the warning), and diff your level 5 output character by character.</p>
+<h3 id="what-is-in-this-set"><a class="anchor" href="#what-is-in-this-set" aria-hidden="true">#</a>What is in this set</h3>
+<div class="table-wrap"><table><thead><tr><th>#</th><th>Level</th><th>Type</th><th>Focus</th><th>Points</th></tr></thead><tbody><tr><td>1</td><td>1</td><td>What does this print?</td><td>One function changes its copy, the other changes the caller</td><td>4</td></tr><tr><td>2</td><td>2</td><td>Calculation</td><td>Two return channels, one of them conditional</td><td>4</td></tr><tr><td>3</td><td>3</td><td>Where is the bug?</td><td>The increment that went to the pointer</td><td>5</td></tr><tr><td>4</td><td>4</td><td>What does this print?</td><td>A recursive chain with a function pointer</td><td>6</td></tr><tr><td>5</td><td>5</td><td>Write the program</td><td>Map and report through pointers</td><td>8</td></tr></tbody></table></div>
+<aside class="callout note"><p><strong>Scoring.</strong> 27 points total; a level is mastered when you get it right without the key. Below 20 points, reread the matching section of the Chapter 7 guide and retry tomorrow.</p>
+</aside>
+<h2 id="problems"><a class="anchor" href="#problems" aria-hidden="true">#</a>Problems</h2>
+<h4 id="problem-1"><a class="anchor" href="#problem-1" aria-hidden="true">#</a>Problem 1 <span class="meta">Level 1 · What does this print? · 4 pts</span> <a class="see-answer" href="ch07-answers.html#problem-1">answer &rarr;</a></h4>
+<p><strong>One function changes its copy, the other changes the caller.</strong> Two functions receive the same variable. One takes it by value, one takes its address. What does the program print? Give all four lines exactly.</p>
+<div class="code code"><button class="copy" type="button" aria-label="Copy c source">Copy</button><pre><code>#include &lt;stdio.h&gt;
+
+void chill(int temp) {
+    temp = temp - 10;
+    printf(&quot;chill sees %d\n&quot;, temp);
+}
+
+void chill_ptr(int *temp) {
+    *temp = *temp - 10;
+    printf(&quot;chill_ptr sees %d\n&quot;, *temp);
+}
+
+int main(void) {
+    int oven = 200;
+    chill(oven);
+    printf(&quot;after chill: %d\n&quot;, oven);
+    chill_ptr(&amp;oven);
+    printf(&quot;after chill_ptr: %d\n&quot;, oven);
+    return 0;
+}</code></pre></div>
+<div class="answer-space" aria-label="Space for your answer"><span>Your answer</span></div>
+<h4 id="problem-2"><a class="anchor" href="#problem-2" aria-hidden="true">#</a>Problem 2 <span class="meta">Level 2 · Calculation · 4 pts</span> <a class="see-answer" href="ch07-answers.html#problem-2">answer &rarr;</a></h4>
+<p><strong>Two return channels, one of them conditional.</strong> <code>divide</code> returns the quotient and writes the remainder through an output parameter. The second call is given a divisor of zero. State both printed lines, and say what <code>r</code> holds after each call.</p>
+<div class="code code"><button class="copy" type="button" aria-label="Copy c source">Copy</button><pre><code>#include &lt;stdio.h&gt;
+
+int divide(int a, int b, int *rem) {
+    if (b == 0)
+        return -1;
+    *rem = a % b;
+    return a / b;
+}
+
+int main(void) {
+    int q, r = -1;
+    q = divide(17, 5, &amp;r);
+    printf(&quot;q=%d r=%d\n&quot;, q, r);
+    q = divide(17, 0, &amp;r);
+    printf(&quot;q=%d r=%d\n&quot;, q, r);
+    return 0;
+}</code></pre></div>
+<div class="answer-space" aria-label="Space for your answer"><span>Your answer</span></div>
+<h4 id="problem-3"><a class="anchor" href="#problem-3" aria-hidden="true">#</a>Problem 3 <span class="meta">Level 3 · Where is the bug? · 5 pts</span> <a class="see-answer" href="ch07-answers.html#problem-3">answer &rarr;</a></h4>
+<p><strong>The increment that went to the pointer.</strong> <code>settle</code> is supposed to add the bonus and then add one more point. The program compiles with a warning and prints a score that is too low. Find the line at fault, quote the diagnostic, and give the one-character fix that adds the point.</p>
+<div class="code code-bad"><button class="copy" type="button" aria-label="Copy buggy code">Copy</button><pre><code>#include &lt;stdio.h&gt;
+
+void settle(int *score, int bonus) {
+    *score += bonus;
+    *score++;
+}
+
+int main(void) {
+    int score = 40;
+    settle(&amp;score, 10);
+    printf(&quot;score = %d\n&quot;, score);
+    return 0;
+}</code></pre></div>
+<div class="answer-space" aria-label="Space for your answer"><span>Your answer</span></div>
+<h4 id="problem-4"><a class="anchor" href="#problem-4" aria-hidden="true">#</a>Problem 4 <span class="meta">Level 4 · What does this print? · 6 pts</span> <a class="see-answer" href="ch07-answers.html#problem-4">answer &rarr;</a></h4>
+<p><strong>A recursive chain with a function pointer.</strong> <code>chain</code> takes a function pointer and calls it once per level, after the recursive call returns. What does the program print, in what order, and what is the final value of <code>total</code>?</p>
+<div class="code code"><button class="copy" type="button" aria-label="Copy c source">Copy</button><pre><code>#include &lt;stdio.h&gt;
+
+typedef int (*op_fn)(int);
+
+int chain(int n, op_fn op) {
+    if (n == 0)
+        return 1;
+    int inner = chain(n - 1, op);
+    int out = op(inner);
+    printf(&quot;level %d: %d -&gt; %d\n&quot;, n, inner, out);
+    return out;
+}
+
+int add_three(int x) { return x + 3; }
+
+int main(void) {
+    int total = chain(3, add_three);
+    printf(&quot;total=%d\n&quot;, total);
+    return 0;
+}</code></pre></div>
+<div class="answer-space" aria-label="Space for your answer"><span>Your answer</span></div>
+<h4 id="problem-5"><a class="anchor" href="#problem-5" aria-hidden="true">#</a>Problem 5 <span class="meta">Level 5 · Write the program · 8 pts</span> <a class="see-answer" href="ch07-answers.html#problem-5">answer &rarr;</a></h4>
+<p><strong>Map and report through pointers.</strong> Write one program that reads a count <code>n</code> (1 to 20), then <code>n</code> integers, and reports on them. It must contain two functions with exactly these signatures: <code>void</code> <code>map_in_place(int *a, int n, map_fn fn)</code> replaces every element with <code>fn(element)</code> in place, and <code>void minmax(const int *a, int n, int *lo, int *hi)</code> writes the smallest and largest values through its two output parameters while reading the array through a <code>const</code> pointer. Declare <code>map_fn</code> with <code>typedef</code> and name the transform <code>triple</code>. Map first, print the mapped array on one line, then print the sum (computed in <code>main</code> with a loop), the minimum and the maximum, all taken on the mapped values.</p>
+<div class="table-wrap"><table><thead><tr><th>Input</th><th>Expected output</th></tr></thead><tbody><tr><td><code>5</code><br><code>2 -3 4 0 1</code></td><td><code>Mapped: 6 -9 12 0 3</code><br><code>Sum: 12</code><br><code>Min: -9</code><br><code>Max: 12</code></td></tr></tbody></table></div>
+<p>Print one leading space before each mapped number and no trailing space. Use <code>const</code> on every array parameter the function does not modify.</p>
+<div class="code code"><button class="copy" type="button" aria-label="Copy c source">Copy</button><pre><code>#include &lt;stdio.h&gt;
+
+typedef int (*map_fn)(int);
+
+void map_in_place(int *a, int n, map_fn fn) {
+    for (int i = 0; i &lt; n; i++) a[i] = fn(a[i]);
+}
+
+void minmax(const int *a, int n, int *lo, int *hi) {
+    *lo = *hi = a[0];
+    for (int i = 1; i &lt; n; i++) {
+        if (a[i] &lt; *lo) *lo = a[i];
+        if (a[i] &gt; *hi) *hi = a[i];
+    }
+}
+
+int triple(int x) { return 3 * x; }
+
+int main(void) {
+    int n, a[20], sum = 0, lo, hi;
+    if (scanf(&quot;%d&quot;, &amp;n) != 1 || n &lt; 1 || n &gt; 20) return 1;
+    for (int i = 0; i &lt; n; i++)
+        if (scanf(&quot;%d&quot;, &amp;a[i]) != 1) return 1;
+    map_in_place(a, n, triple);
+    printf(&quot;Mapped:&quot;);
+    for (int i = 0; i &lt; n; i++) printf(&quot; %d&quot;, a[i]);
+    minmax(a, n, &amp;lo, &amp;hi);
+    for (int i = 0; i &lt; n; i++) sum += a[i];
+    printf(&quot;\nSum: %d\nMin: %d\nMax: %d\n&quot;, sum, lo, hi);
+    return 0;
+}</code></pre></div>
+<div class="answer-space" aria-label="Space for your answer"><span>Your answer</span></div>
+<nav class="prevnext"><a class="prev" href="ch06-practice.html"><small>Previous chapter</small>6. Pointers</a><a class="next" href="ch08-practice.html"><small>Next chapter</small>8. Allocating Memory</a></nav>
+</main>
+<aside class="toc" aria-label="On this page"><div class="toc-inner"><p class="toc-h">On this page</p><ul><li class="l2"><a href="#how-to-use-this-set">How to use this set</a></li><li class="l3"><a href="#what-is-in-this-set">What is in this set</a></li><li class="l2"><a href="#problems">Problems</a></li><li class="l3"><a href="#problem-1">Problem 1</a></li><li class="l3"><a href="#problem-2">Problem 2</a></li><li class="l3"><a href="#problem-3">Problem 3</a></li><li class="l3"><a href="#problem-4">Problem 4</a></li><li class="l3"><a href="#problem-5">Problem 5</a></li></ul></div></aside>
+</div>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

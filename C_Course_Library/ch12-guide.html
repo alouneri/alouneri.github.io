@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 12 · Odds and Ends · C Course Library</title>
+<link rel="stylesheet" href="assets/style.css">
+
+</head>
+<body>
+<header class="topbar">
+  <button class="menu-btn" type="button" aria-controls="sidebar" aria-expanded="false" aria-label="Open course menu">&#9776;</button>
+  <a class="brand" href="index.html"><span class="logo">C</span> Course Library</a>
+  <div class="search"><input id="q" type="search" placeholder="Search the course…" autocomplete="off" aria-label="Search the course"><div id="results" class="results" hidden></div></div>
+</header>
+<div class="layout has-toc">
+<nav class="sidebar" id="sidebar" aria-label="Course"><ul><li><a href="index.html">Home</a></li><li><a href="profile.html">Course profile</a></li><li class="ch"><span class="chn">1</span><div><span class="cht">Introduction</span><span class="chlinks"><a href="ch01-guide.html">Guide</a><a href="ch01-practice.html">Practice</a><a href="ch01-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">2</span><div><span class="cht">Variables</span><span class="chlinks"><a href="ch02-guide.html">Guide</a><a href="ch02-practice.html">Practice</a><a href="ch02-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">3</span><div><span class="cht">Strings</span><span class="chlinks"><a href="ch03-guide.html">Guide</a><a href="ch03-practice.html">Practice</a><a href="ch03-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">4</span><div><span class="cht">Expressions</span><span class="chlinks"><a href="ch04-guide.html">Guide</a><a href="ch04-practice.html">Practice</a><a href="ch04-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">5</span><div><span class="cht">Control Flow</span><span class="chlinks"><a href="ch05-guide.html">Guide</a><a href="ch05-practice.html">Practice</a><a href="ch05-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">6</span><div><span class="cht">Pointers</span><span class="chlinks"><a href="ch06-guide.html">Guide</a><a href="ch06-practice.html">Practice</a><a href="ch06-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">7</span><div><span class="cht">Functions</span><span class="chlinks"><a href="ch07-guide.html">Guide</a><a href="ch07-practice.html">Practice</a><a href="ch07-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">8</span><div><span class="cht">Allocating Memory</span><span class="chlinks"><a href="ch08-guide.html">Guide</a><a href="ch08-practice.html">Practice</a><a href="ch08-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">9</span><div><span class="cht">Numbers and Casting</span><span class="chlinks"><a href="ch09-guide.html">Guide</a><a href="ch09-practice.html">Practice</a><a href="ch09-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">10</span><div><span class="cht">Standard I/O</span><span class="chlinks"><a href="ch10-guide.html">Guide</a><a href="ch10-practice.html">Practice</a><a href="ch10-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">11</span><div><span class="cht">Low-Level I/O</span><span class="chlinks"><a href="ch11-guide.html">Guide</a><a href="ch11-practice.html">Practice</a><a href="ch11-answers.html">Key</a></span></div></li><li class="ch open"><span class="chn">12</span><div><span class="cht">Odds and Ends</span><span class="chlinks"><a href="ch12-guide.html" aria-current=page>Guide</a><a href="ch12-practice.html">Practice</a><a href="ch12-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">A</span><div><span class="cht">Macros (Appendix A)</span><span class="chlinks"><a href="ch13-guide.html">Guide</a><a href="ch13-practice.html">Practice</a><a href="ch13-answers.html">Key</a></span></div></li></ul></nav>
+<main id="main">
+<header class="doc-head"><p class="kicker">Chapter 12 · Guide</p><h1>Chapter 12 · Odds and Ends</h1><p class="subtitle">Study guide for <em>C for C++ Programmers</em>. Every program below was compiled with <code>gcc -std=c11</code> <code>-Wall -Wextra</code> and run; every output box is real output from this machine.</p><div class="doc-actions"><nav class="tabs" aria-label="Chapter materials"><a href="ch12-guide.html" aria-current=page>Guide</a><a href="ch12-practice.html">Practice set</a><a href="ch12-answers.html">Answer key</a></nav><a class="pdf-link" href="pdf/C_G12_Odds_and_Ends.pdf" download>Download PDF</a></div></header>
+<h2 id="what-this-chapter-teaches-and-why-it-matters"><a class="anchor" href="#what-this-chapter-teaches-and-why-it-matters" aria-hidden="true">#</a>What this chapter teaches, and why it matters</h2>
+<p>Chapter 12 is the drawer where the remaining topics live: how a program ends (<code>exit</code>, <code>atexit</code>), how C is called from C++ (<code>extern &quot;C&quot;</code>), who owns a returned pointer, error handling without exceptions, <code>enum</code>, <code>union</code>, and <code>qsort</code> as the library&#x27;s showcase for function pointers. Every one is a place where a C++ habit transfers badly: C++ ends a scope and destructors run, while C cleanup is a return code plus a <code>goto</code>; C++ encodes ownership in a type, C in a sentence of documentation; C++ scopes and type-checks enumeration constants, C makes them plain <code>int</code> s.</p>
+<aside class="callout note"><p><strong>Remember:</strong> Three sentences carry the chapter. The program can end from anywhere, so cleanup that must always happen is registered with <code>atexit</code>, while cleanup on an error path is a <code>goto</code>. When a function hands you a pointer, find out who owns it before you write the word <code>free</code>. A union is only safe when a tag tells you which member is live.</p>
+</aside>
+<h2 id="1-exit-versus-return"><a class="anchor" href="#1-exit-versus-return" aria-hidden="true">#</a>1. exit versus return</h2>
+<p><code>void exit(int status)</code> lives in <code>&lt;stdlib.h&gt;</code> and terminates the process from any function, not just <code>main</code>. Before the process dies it runs the <code>atexit</code> handlers in reverse registration order, flushes every open stdio stream, and hands <code>status</code> to the operating system, where <code>echo $?</code> reads it. A <code>return</code> from <code>main</code> is equivalent to <code>exit</code> with that value; a <code>return</code> from any other function just returns. The demo is the book&#x27;s <code>check_file</code>: the error is found three calls deep and there is no useful value to return, so <code>exit(1)</code> ends everything. Note what never prints.</p>
+<div class="code code"><button class="copy" type="button" aria-label="Copy c source">Copy</button><pre><code>#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+
+static void check_file(const char *path) {
+    FILE *f = fopen(path, &quot;r&quot;);
+    if (f == NULL) {
+        fprintf(stderr, &quot;Fatal: cannot open %s\n&quot;, path);
+        exit(1);              /* ends the program, not the function */
+    }
+    fclose(f);
+}
+
+int main(void) {
+    check_file(&quot;/tmp/no_such_file_7.txt&quot;);
+    printf(&quot;after: this line never runs\n&quot;);
+    return 0;
+}</code></pre></div>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>$ ./prog; echo exit=$?
+exit=1
+Fatal: cannot open /tmp/no_such_file_7.txt</code></pre></div>
+<aside class="callout tip"><p><strong>TIP.</strong> Use <code>exit</code> sparingly. It is a blunt instrument: it ends the whole program and skips the cleanup code of every calling function. If an error can reasonably travel back to <code>main</code> as a return value, let it, and reserve <code>exit</code> for genuinely fatal conditions such as a missing configuration file at startup.</p>
+</aside>
+<h2 id="2-atexit-cleanup-that-runs-wherever-you-exit"><a class="anchor" href="#2-atexit-cleanup-that-runs-wherever-you-exit" aria-hidden="true">#</a>2. atexit: cleanup that runs wherever you exit</h2>
+<p><code>int atexit(void (*func)(void))</code> registers a function to be called when the program terminates normally. You may register several, and they run in <strong>reverse</strong> order of registration, so resources unwind opposite to the order they were acquired, the way C++ destructors unwind a stack. The function takes no arguments and returns nothing, so anything it needs must be reachable through a file-scope variable.</p>
+<div class="code code"><button class="copy" type="button" aria-label="Copy c source">Copy</button><pre><code>#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+
+static void close_log(void)   { printf(&quot;log closed\n&quot;); }
+static void remove_temp(void) { printf(&quot;temp file removed\n&quot;); }
+
+int main(void) {
+    atexit(close_log);        /* registered first, runs last  */
+    atexit(remove_temp);      /* registered last,  runs first */
+    printf(&quot;working...\n&quot;);
+    exit(0);
+}</code></pre></div>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>working...
+temp file removed
+log closed</code></pre></div>
+<p>There is no way to unregister a handler, and handlers run only on <strong>normal</strong> termination: a <code>return</code> from <code>main</code> or a call to <code>exit</code>. This program registers a handler and then calls <code>abort</code>, which raises <code>SIGABRT</code> and kills the process on the spot.</p>
+<div class="code code"><button class="copy" type="button" aria-label="Copy c source">Copy</button><pre><code>#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+
+static void save_state(void) { printf(&quot;save_state ran\n&quot;); }
+
+int main(void) {
+    atexit(save_state);
+    printf(&quot;about to abort\n&quot;);
+    fflush(stdout);            /* push the line out before dying */
+    abort();                   /* SIGABRT: atexit handlers never run */
+}</code></pre></div>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>$ ./prog 2&gt;/dev/null; echo exit=$?
+about to abort
+exit=134
+bash: line 1: 48417 Aborted                 ./prog 2&gt; /dev/null</code></pre></div>
+<p>The handler never printed and the exit status is <code>134</code>, which is <code>128 + 6</code>: killed by signal 6, <code>SIGABRT</code>. A segmentation fault (<code>SIGSEGV</code>, status 139) and Ctrl-C (<code>SIGINT</code>, status 130) behave the same way.</p>
+<aside class="callout trap"><p><strong>TRAP.</strong> A crash, <code>abort</code>, or a fatal signal such as Ctrl-C skips <code>atexit</code> handlers entirely. Never rely on them to protect critical data: write and flush important state as you go, so a crash leaves the last good record on disk instead of an empty file.</p>
+</aside>
+<aside class="callout tip"><p><strong>TIP.</strong> Register a handler as soon as the resource it cleans up exists, and keep handlers small and independent: no ordering assumptions between them, no allocation. Use <code>atexit</code> for process-lifetime cleanup such as temporary files, terminal settings and log files. For releasing resources on an error path inside one function, use the <code>goto cleanup</code> pattern of section 5.</p>
+</aside>
+<h2 id="3-extern-c-calling-c-from-c"><a class="anchor" href="#3-extern-c-calling-c-from-c" aria-hidden="true">#</a>3. extern &quot;C&quot;: calling C from C++</h2>
+<p>C++ mangles function names to support overloading, so <code>void foo(int)</code> and <code>void foo(double)</code> get different symbols. C does not mangle, so a C++ compiler looking for <code>foo</code> asks the linker for <code>_Z3fooi</code> and finds nothing. <code>extern &quot;C&quot;</code> turns mangling off for the declarations inside it, and C headers use the <code>__cplusplus</code> guard below so the wrapper appears only under a C++ compiler. Compiled as C the branch is skipped, so this is ordinary C; compiled as C++ the same file wraps the declaration and the definition in C linkage. That guarded block is the pattern to copy into your own headers, and it is the only part of this chapter you cannot fully practise with <code>gcc</code> alone.</p>
+<div class="code code"><button class="copy" type="button" aria-label="Copy c source">Copy</button><pre><code>#include &lt;stdio.h&gt;
+
+#ifdef __cplusplus
+extern &quot;C&quot; {
+#endif
+int add(int a, int b);
+#ifdef __cplusplus
+}
+#endif
+
+int add(int a, int b) { return a + b; }
+
+int main(void) { printf(&quot;add(2,3) = %d\n&quot;, add(2, 3)); return 0; }</code></pre></div>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>add(2,3) = 5</code></pre></div>
+<h2 id="4-pointer-ownership"><a class="anchor" href="#4-pointer-ownership" aria-hidden="true">#</a>4. Pointer ownership</h2>
+<p>A C++ function returns <code>std::unique_ptr&lt;T&gt;</code> and the type answers the ownership question for you. A C function returns <code>T *</code> and the answer is in the documentation, or nowhere. Three patterns cover almost every case: the callee allocates and the caller frees; the callee returns a pointer to memory it manages (a static buffer, an internal table) and you must not free it; or you passed the buffer in, so you still own it.</p>
+<div class="code code"><button class="copy" type="button" aria-label="Copy c source">Copy</button><pre><code>#define _POSIX_C_SOURCE 200809L
+#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+#include &lt;string.h&gt;
+
+/* pattern 1: the callee allocates, the caller frees */
+static char *make_copy(const char *s) {
+    char *p = malloc(strlen(s) + 1);
+    if (!p) return NULL;
+    strcpy(p, s);
+    return p;                      /* ownership moves to the caller */
+}
+
+int main(void) {
+    char *copy = make_copy(&quot;Tainted Love&quot;);
+    printf(&quot;copy: %s (%zu bytes)\n&quot;, copy, strlen(copy));
+    free(copy);                    /* ours, so we free it */
+    return 0;
+}</code></pre></div>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>copy: Tainted Love (12 bytes)</code></pre></div>
+<aside class="callout trap"><p><strong>TRAP.</strong> Always read the documentation of a function that returns a pointer, looking for &quot;the caller must free the returned pointer&quot; or &quot;the returned pointer points to a static buffer&quot;. If it does not say, read the source. Getting ownership wrong produces the two bugs that fill C bug trackers: a leak when nobody frees, and a double free or use after free when two people both think they own the block.</p>
+</aside>
+<p><code>strdup</code>, used in the book&#x27;s starter, is the clearest case of pattern 1, but it is POSIX rather than ISO C, which is why the demo builds its own <code>make_copy</code>. The library-owns-it case is easy to spot: the documentation says <em>static buffer</em>, so the pointer is valid only until the next call.</p>
+<h2 id="5-error-handling-without-exceptions"><a class="anchor" href="#5-error-handling-without-exceptions" aria-hidden="true">#</a>5. Error handling without exceptions</h2>
+<p>With no exceptions, an error is a value that must be checked at every level. A function that acquires three resources needs three release paths plus the success path, and the releases must happen in reverse order. The idiomatic answer is one label per resource, placed below the success path, so a failure jumps forward to exactly the right place and then falls through the remaining labels.</p>
+<div class="code code"><button class="copy" type="button" aria-label="Copy c source">Copy</button><pre><code>#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+
+int process(const char *path) {
+    int status = -1;
+    FILE *f = fopen(path, &quot;r&quot;);
+    if (!f) return -1;                  /* nothing acquired yet */
+    char *buf = malloc(1024);
+    if (!buf) goto close_file;          /* one resource held */
+    char *line = malloc(256);
+    if (!line) goto free_buf;           /* two resources held */
+    printf(&quot;both buffers acquired\n&quot;);
+    status = 0;
+    free(line);                         /* success path falls through */
+free_buf:
+    free(buf);
+close_file:
+    fclose(f);
+    return status;
+}
+
+int main(void) {
+    printf(&quot;process -&gt; %d\n&quot;, process(&quot;/dev/null&quot;));
+    printf(&quot;process -&gt; %d\n&quot;, process(&quot;/tmp/nope.txt&quot;));
+    return 0;
+}</code></pre></div>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>both buffers acquired
+process -&gt; 0
+process -&gt; -1</code></pre></div>
+<aside class="callout wut"><p><strong>WUT.</strong> C++ programmers are taught &quot;never use <code>goto</code> &quot;. That rule exists to protect constructors and destructors, which a jump can bypass. C has neither, so <code>goto</code> forward to a cleanup label is an accepted and widely used idiom, the closest thing C has to RAII, and it is all over the Linux kernel. The rule you should keep: jump forward only, never backwards, and never into a block.</p>
+</aside>
+<p>Where the error must explain itself, C uses <code>errno</code> from <code>&lt;errno.h&gt;</code>, set by the failing library call, plus <code>perror</code> or <code>strerror(errno)</code> to turn that number into a sentence. Read it immediately, because the next library call may overwrite it. The other half of the contract is the return value, and it must be checked: <code>fopen</code> returns <code>NULL</code>, <code>fclose</code> returns <code>0</code> on success, <code>fread</code> returns an element count.</p>
+<h2 id="6-enum-named-ints-with-no-protection"><a class="anchor" href="#6-enum-named-ints-with-no-protection" aria-hidden="true">#</a>6. enum: named ints with no protection</h2>
+<p>In C an enumeration is a list of names for <code>int</code> constants, nothing more. There is no <code>enum class</code>, no scoping, no distinct type: the constants are visible for the rest of the translation unit and convert to and from <code>int</code> silently. Without a <code>typedef</code> you must spell the keyword every time, which is why the <code>typedef</code> form is what real headers use.</p>
+<div class="code code"><button class="copy" type="button" aria-label="Copy c source">Copy</button><pre><code>#include &lt;stdio.h&gt;
+
+enum status { OK = 0, ERR_FILE = -1, ERR_MEM = -2 };
+typedef enum { NORTH, SOUTH, EAST, WEST } Direction;
+
+int main(void) {
+    int code = OK;                 /* enum to int: silent */
+    enum status s = 42;            /* int to enum: also silent in C */
+    printf(&quot;code=%d s=%d EAST=%d sizeof=%zu\n&quot;,
+           code, s, EAST, sizeof(enum status));
+    return 0;
+}</code></pre></div>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>code=0 s=42 EAST=2 sizeof=4</code></pre></div>
+<p><code>enum class</code> in C++ prevents implicit conversions and scopes the constants; C offers neither protection, as the output above shows: <code>enum status s = 42;</code> compiles without a word even under <code>-Wall -Wextra</code>. The one check worth relying on is <code>-Wswitch</code>, which warns when a <code>switch</code> over an enum misses a case.</p>
+<h2 id="7-union-and-the-tagged-union"><a class="anchor" href="#7-union-and-the-tagged-union" aria-hidden="true">#</a>7. union and the tagged union</h2>
+<p>A <code>union</code> looks like a <code>struct</code> but every member starts at the same address, so its size is the largest member rounded up for alignment and only one member holds a meaningful value at a time. Writing one member and reading another reinterprets the same bytes, which is undefined behavior apart from the special case of inspecting an object through <code>unsigned char</code>. The safe pattern is a <strong>tagged union</strong>: a struct holding an <code>enum</code> tag and the union, so the tag says which member is live. It is the C ancestor of <code>std::variant</code>, with the check written by hand.</p>
+<div class="code code"><button class="copy" type="button" aria-label="Copy c source">Copy</button><pre><code>#include &lt;stdio.h&gt;
+
+enum val_type { VAL_INT, VAL_FLOAT, VAL_STR };
+
+struct tagged_value {
+    enum val_type type;
+    union { int i; float f; char s[20]; } data;
+};
+
+static void print_value(struct tagged_value v) {
+    switch (v.type) {
+    case VAL_INT:   printf(&quot;int   %d\n&quot;, v.data.i); break;
+    case VAL_FLOAT: printf(&quot;float %.2f\n&quot;, v.data.f); break;
+    case VAL_STR:   printf(&quot;str   %s\n&quot;, v.data.s); break;
+    }
+}
+
+int main(void) {
+    struct tagged_value a = { VAL_INT,   { .i = 42 } };
+    struct tagged_value b = { VAL_FLOAT, { .f = 2.5f } };
+    struct tagged_value c = { VAL_STR,   { .s = &quot;Hola&quot; } };
+    printf(&quot;sizeof = %zu\n&quot;, sizeof(struct tagged_value));
+    print_value(a); print_value(b); print_value(c);
+    return 0;
+}</code></pre></div>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>sizeof = 24
+int   42
+float 2.50
+str   Hola</code></pre></div>
+<aside class="callout tip"><p><strong>TIP.</strong> A tagged union is C&#x27;s equivalent of <code>std::variant</code>. Always check the tag before touching a member: reading the wrong member of a union is undefined behavior, and unlike <code>std::get</code> it does not throw, it just hands you garbage that looks like a value. Here the tag costs 4 bytes and the struct rounds up to 24.</p>
+</aside>
+<h2 id="8-qsort-function-pointers-in-action"><a class="anchor" href="#8-qsort-function-pointers-in-action" aria-hidden="true">#</a>8. qsort: function pointers in action</h2>
+<p><code>qsort</code> takes the array, the element count, the element size and a comparison function that receives two <code>const void *</code> pointers to elements and returns negative, zero or positive. Inside the comparator you cast the pointers back to the real element type. Only the <strong>sign</strong> of the result matters, which invites the shortcut <code>return a - b;</code>, and that is a bug waiting for large values: if <code>a</code> is <code>INT_MAX</code> and <code>b</code> is <code>-1</code>, the subtraction overflows. The demo builds both comparators and sorts the same array with each, compiled with <code>-fwrapv</code> so the overflowing subtraction wraps predictably instead of being undefined.</p>
+<div class="code code"><button class="copy" type="button" aria-label="Copy c source">Copy</button><pre><code>#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+#include &lt;limits.h&gt;
+
+static int bad_cmp(const void *a, const void *b) {
+    return *(const int *)a - *(const int *)b;       /* a - b */
+}
+static int good_cmp(const void *a, const void *b) {
+    int ia = *(const int *)a, ib = *(const int *)b;
+    return (ia &gt; ib) - (ia &lt; ib);                   /* -1, 0 or 1 */
+}
+
+int main(void) {
+    int v1[] = { INT_MAX, -1, 0, 7 }, v2[] = { INT_MAX, -1, 0, 7 };
+    qsort(v1, 4, sizeof v1[0], bad_cmp);
+    qsort(v2, 4, sizeof v2[0], good_cmp);
+    for (int i = 0; i &lt; 4; i++)
+        printf(&quot;%d/%d &quot;, v1[i], v2[i]);   /* a-b result / good result */
+    printf(&quot;\n&quot;);
+    return 0;
+}</code></pre></div>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>0/-1 7/0 2147483647/7 -1/2147483647</code></pre></div>
+<aside class="callout wut"><p><strong>WUT.</strong> A common mistake is to write <code>return a - b</code> in an integer comparator. It overflows when the operands have very different signs, <code>INT_MAX - (-1)</code> being the classic pair, and the wrapped result has the wrong sign, so the sort silently produces the wrong order, as the first line above shows. Use <code>return (a &gt; b) - (a &lt; b);</code>, which can only be -1, 0 or 1 and cannot overflow.</p>
+</aside>
+<p>Sorting strings adds an indirection: each element is already a <code>const char *</code>, so what arrives is a <code>const char **</code> disguised as <code>const void *</code>; write <code>const char *s = *(const char **)a;</code> before <code>strcmp</code>. And <code>qsort</code> is not stable and needs a total order.</p>
+<h2 id="9-beyond-the-chapter-bit-fields-volatile-variadic-functions"><a class="anchor" href="#9-beyond-the-chapter-bit-fields-volatile-variadic-functions" aria-hidden="true">#</a>9. Beyond the chapter: bit fields, volatile, variadic functions</h2>
+<p>Three C features come up in real code and in this chapter&#x27;s neighbourhood without a section of their own in the book. They are marked <strong>beyond the chapter</strong> so you know what is exam material and what is background.</p>
+<h3 id="bit-fields"><a class="anchor" href="#bit-fields" aria-hidden="true">#</a>Bit fields</h3>
+<p>A struct member can be declared with a width in bits, which packs small integers into one word: useful for hardware registers, protocol headers and flag sets. The layout is implementation-defined, the width is enforced, and the address operator does not apply.</p>
+<div class="code code"><button class="copy" type="button" aria-label="Copy c source">Copy</button><pre><code>#include &lt;stdio.h&gt;
+
+struct flags {
+    unsigned ready   : 1;      /* 0 or 1  */
+    unsigned mode    : 3;      /* 0..7    */
+    unsigned channel : 4;      /* 0..15   */
+};
+
+int main(void) {
+    struct flags f = {0};
+    f.ready = 1; f.mode = 5; f.channel = 9;
+    printf(&quot;sizeof = %zu bytes: ready=%u mode=%u channel=%u\n&quot;,
+           sizeof f, f.ready, f.mode, f.channel);
+    f.mode = 9;                /* 9 does not fit in 3 bits */
+    printf(&quot;mode = 9 stores %u\n&quot;, f.mode);
+    return 0;
+}</code></pre></div>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>sizeof = 4 bytes: ready=1 mode=5 channel=9
+mode = 9 stores 1</code></pre></div>
+<p>Eight bits of payload in a four-byte struct, and a real diagnostic when a value does not fit: gcc truncates to the low bits and warns (<code>-Woverflow</code>). Two rules keep bit fields honest: never assume an order of members within a word, and never take <code>&amp;f.mode</code>, because a bit has no address. For anything that crosses a network or a file, mask and shift a plain <code>uint32_t</code> instead.</p>
+<h3 id="volatile"><a class="anchor" href="#volatile" aria-hidden="true">#</a>volatile</h3>
+<p><code>volatile</code> tells the compiler that a variable can change behind its back, so every read and write must reach memory instead of living in a register. Its legitimate uses are memory-mapped hardware registers, variables shared with a signal handler, and <code>setjmp</code> locals. It is not a synchronization tool: it gives no atomicity and no ordering between threads.</p>
+<div class="code code"><button class="copy" type="button" aria-label="Copy c source">Copy</button><pre><code>#include &lt;stdio.h&gt;
+#include &lt;signal.h&gt;
+
+static volatile sig_atomic_t stop = 0;
+
+static void on_sigint(int sig) {
+    (void)sig;
+    stop = 1;                    /* async-signal-safe: a single store */
+}
+
+int main(void) {
+    signal(SIGINT, on_sigint);
+    raise(SIGINT);               /* pretend the user pressed Ctrl-C */
+    long n = 0;
+    while (!stop) n++;           /* volatile forces a fresh read of stop */
+    printf(&quot;loop ran %ld times, stop=%d\n&quot;, n, (int)stop);
+    return 0;
+}</code></pre></div>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>loop ran 0 times, stop=1</code></pre></div>
+<p>Without <code>volatile</code> an optimising compiler may read <code>stop</code> once into a register, see a loop that never changes it, and delete the loop; the handler&#x27;s store then goes nowhere. <code>sig_atomic_t</code> is the type the standard guarantees can be read and written atomically from a handler, which is why the flag is not a plain <code>int</code>.</p>
+<h3 id="variadic-functions"><a class="anchor" href="#variadic-functions" aria-hidden="true">#</a>Variadic functions</h3>
+<p><code>printf</code> is variadic, and you can write your own with <code>&lt;stdarg.h&gt;</code>: a <code>va_list</code>, <code>va_start</code> after the last named parameter, <code>va_arg</code> once per argument with the exact type, and <code>va_end</code> before returning. The callee cannot count the arguments, so the count or a format string must be passed explicitly.</p>
+<div class="code code"><button class="copy" type="button" aria-label="Copy c source">Copy</button><pre><code>#include &lt;stdio.h&gt;
+#include &lt;stdarg.h&gt;
+
+static int sum(int count, ...) {
+    va_list ap;
+    va_start(ap, count);
+    int total = 0;
+    for (int i = 0; i &lt; count; i++) total += va_arg(ap, int);
+    va_end(ap);
+    return total;
+}
+
+int main(void) {
+    printf(&quot;sum = %d\n&quot;, sum(4, 10, 20, 30, 40));
+    return 0;
+}</code></pre></div>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>sum = 100</code></pre></div>
+<p>Nothing checks the argument types against <code>va_arg</code>, so a wrong type reads the wrong bytes with no diagnostic. That is why compilers mark <code>printf</code> -like functions with <code>__attribute__((format(printf, m, n)))</code> and why every wrapper should forward to a <code>v</code> function instead of re-implementing the formatting. The default promotions still apply: <code>float</code> arrives as <code>double</code> and <code>char</code> as <code>int</code>.</p>
+<h2 id="common-errors"><a class="anchor" href="#common-errors" aria-hidden="true">#</a>Common errors</h2>
+<div class="table-wrap"><table><thead><tr><th>What you wrote</th><th>What happens</th><th>Fix</th></tr></thead><tbody><tr><td><code>exit</code> in the middle of a library function</td><td>callers&#x27; cleanup never runs; not reusable or testable</td><td>return an error code, let <code>main</code> exit</td></tr><tr><td>critical data saved only in an <code>atexit</code> handler</td><td>a crash or Ctrl-C loses it</td><td>write and <code>fflush</code> as you go</td></tr><tr><td><code>free(p)</code> then <code>free(q)</code> where <code>q =</code> <code>p</code></td><td>double free, heap corruption</td><td>one owner, one <code>free</code>, then set it to <code>NULL</code></td></tr><tr><td>reading a union member that was not last written</td><td>garbage that looks plausible; undefined behavior</td><td>tag it, and <code>switch</code> on the tag</td></tr><tr><td><code>return a - b;</code> in a comparator</td><td>overflow, wrong sort order</td><td><code>(a &gt; b) - (a &lt; b)</code></td></tr><tr><td>bit-field width smaller than the value</td><td>silent truncation (gcc warns)</td><td>size the field to the range you need</td></tr><tr><td><code>va_arg(ap, float)</code></td><td>reads the wrong bytes, no diagnostic</td><td>ask for <code>double</code>: floats are promoted</td></tr></tbody></table></div>
+<h2 id="night-before-card"><a class="anchor" href="#night-before-card" aria-hidden="true">#</a>Night-before card</h2>
+<aside class="callout note"><p><strong>Remember: Chapter 12 in five lines.</strong> <code>exit</code> ends the program from anywhere and runs <code>atexit</code> handlers in reverse order, but a crash or signal skips them. C has no exceptions: return codes plus <code>goto cleanup</code>, one label per resource, jump forward only. Whoever owns a pointer frees it, and the documentation is the only place that says who. <code>enum</code> is <code>int</code>, <code>union</code> shares memory, and a tagged union is a <code>union</code> plus the tag you check. <code>qsort</code> wants a comparator returning <code>(a &gt; b) - (a &lt; b)</code>.</p>
+</aside>
+<ul><li><strong>Signatures:</strong> <code>void exit(int)</code>, <code>int atexit(void (*)(void))</code>, <code>void abort(void)</code>, <code>void qsort(void</code> <code>*base, size_t n, size_t width, int (*cmp)(const void *, const void *))</code>, <code>char</code> <code>*strerror(int)</code>.</li><li><strong>Termination:</strong> normal exit runs handlers then flushes stdio; <code>abort</code> and signals do neither. Status 134 is <code>128 + SIGABRT</code>, 139 a segfault, 130 Ctrl-C.</li><li><strong>Beyond the chapter:</strong> bit fields pack and truncate (implementation-defined layout, no address); <code>volatile</code> means do not cache, not thread-safe; variadic needs <code>va_start</code>/<code>va_arg</code>/<code>va_end</code> plus a count.</li></ul>
+<nav class="prevnext"><a class="prev" href="ch11-guide.html"><small>Previous chapter</small>11. Low-Level I/O</a><a class="next" href="ch13-guide.html"><small>Next chapter</small>A. Macros (Appendix A)</a></nav>
+</main>
+<aside class="toc" aria-label="On this page"><div class="toc-inner"><p class="toc-h">On this page</p><ul><li class="l2"><a href="#what-this-chapter-teaches-and-why-it-matters">What this chapter teaches, and why it matters</a></li><li class="l2"><a href="#1-exit-versus-return">1. exit versus return</a></li><li class="l2"><a href="#2-atexit-cleanup-that-runs-wherever-you-exit">2. atexit: cleanup that runs wherever you exit</a></li><li class="l2"><a href="#3-extern-c-calling-c-from-c">3. extern &quot;C&quot;: calling C from C++</a></li><li class="l2"><a href="#4-pointer-ownership">4. Pointer ownership</a></li><li class="l2"><a href="#5-error-handling-without-exceptions">5. Error handling without exceptions</a></li><li class="l2"><a href="#6-enum-named-ints-with-no-protection">6. enum: named ints with no protection</a></li><li class="l2"><a href="#7-union-and-the-tagged-union">7. union and the tagged union</a></li><li class="l2"><a href="#8-qsort-function-pointers-in-action">8. qsort: function pointers in action</a></li><li class="l2"><a href="#9-beyond-the-chapter-bit-fields-volatile-variadic-functions">9. Beyond the chapter: bit fields, volatile, variadic functions</a></li><li class="l3"><a href="#bit-fields">Bit fields</a></li><li class="l3"><a href="#volatile">volatile</a></li><li class="l3"><a href="#variadic-functions">Variadic functions</a></li><li class="l2"><a href="#common-errors">Common errors</a></li><li class="l2"><a href="#night-before-card">Night-before card</a></li></ul></div></aside>
+</div>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

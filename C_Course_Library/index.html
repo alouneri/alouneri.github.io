@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home · C Course Library</title>
+<link rel="stylesheet" href="assets/style.css">
+
+</head>
+<body>
+<header class="topbar">
+  <button class="menu-btn" type="button" aria-controls="sidebar" aria-expanded="false" aria-label="Open course menu">&#9776;</button>
+  <a class="brand" href="index.html"><span class="logo">C</span> Course Library</a>
+  <div class="search"><input id="q" type="search" placeholder="Search the course…" autocomplete="off" aria-label="Search the course"><div id="results" class="results" hidden></div></div>
+</header>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Course"><ul><li><a href="index.html" aria-current=page>Home</a></li><li><a href="profile.html">Course profile</a></li><li class="ch"><span class="chn">1</span><div><span class="cht">Introduction</span><span class="chlinks"><a href="ch01-guide.html">Guide</a><a href="ch01-practice.html">Practice</a><a href="ch01-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">2</span><div><span class="cht">Variables</span><span class="chlinks"><a href="ch02-guide.html">Guide</a><a href="ch02-practice.html">Practice</a><a href="ch02-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">3</span><div><span class="cht">Strings</span><span class="chlinks"><a href="ch03-guide.html">Guide</a><a href="ch03-practice.html">Practice</a><a href="ch03-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">4</span><div><span class="cht">Expressions</span><span class="chlinks"><a href="ch04-guide.html">Guide</a><a href="ch04-practice.html">Practice</a><a href="ch04-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">5</span><div><span class="cht">Control Flow</span><span class="chlinks"><a href="ch05-guide.html">Guide</a><a href="ch05-practice.html">Practice</a><a href="ch05-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">6</span><div><span class="cht">Pointers</span><span class="chlinks"><a href="ch06-guide.html">Guide</a><a href="ch06-practice.html">Practice</a><a href="ch06-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">7</span><div><span class="cht">Functions</span><span class="chlinks"><a href="ch07-guide.html">Guide</a><a href="ch07-practice.html">Practice</a><a href="ch07-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">8</span><div><span class="cht">Allocating Memory</span><span class="chlinks"><a href="ch08-guide.html">Guide</a><a href="ch08-practice.html">Practice</a><a href="ch08-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">9</span><div><span class="cht">Numbers and Casting</span><span class="chlinks"><a href="ch09-guide.html">Guide</a><a href="ch09-practice.html">Practice</a><a href="ch09-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">10</span><div><span class="cht">Standard I/O</span><span class="chlinks"><a href="ch10-guide.html">Guide</a><a href="ch10-practice.html">Practice</a><a href="ch10-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">11</span><div><span class="cht">Low-Level I/O</span><span class="chlinks"><a href="ch11-guide.html">Guide</a><a href="ch11-practice.html">Practice</a><a href="ch11-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">12</span><div><span class="cht">Odds and Ends</span><span class="chlinks"><a href="ch12-guide.html">Guide</a><a href="ch12-practice.html">Practice</a><a href="ch12-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">A</span><div><span class="cht">Macros (Appendix A)</span><span class="chlinks"><a href="ch13-guide.html">Guide</a><a href="ch13-practice.html">Practice</a><a href="ch13-answers.html">Key</a></span></div></li></ul></nav>
+<main id="main">
+
+<header class="doc-head home">
+  <p class="kicker">Plain C · C11</p>
+  <h1>C Course Library</h1>
+  <p class="subtitle">Built from <em>C for C++ Programmers</em> (gorgo.dev). Every code sample was compiled with <code>gcc -std=c11 -Wall -Wextra</code> and every printed output was produced by running it.</p>
+</header>
+<section class="start">
+  <a class="start-card" href="profile.html">
+    <span class="kicker">Start here</span>
+    <strong>Course profile</strong>
+    <span>How the book is organised, prerequisites, all 97 exercises, fast-track order, compiler and debugging toolkit.</span>
+  </a>
+  <div class="start-card plain">
+    <span class="kicker">Weak spot in pointers?</span>
+    <strong>Suggested order</strong>
+    <span>Chapters <a href="ch01-guide.html">1</a> and <a href="ch02-guide.html">2</a>, then <a href="ch06-guide.html">6 (Pointers)</a> before <a href="ch03-guide.html">3</a> and <a href="ch07-guide.html">7</a>, then <a href="ch08-guide.html">8 (Allocating Memory)</a>. Do each practice set on paper first, then open the key.</span>
+  </div>
+</section>
+<h2 id="chapters">By chapter</h2>
+<div class="table-wrap"><table class="chapters">
+<thead><tr><th>Ch</th><th>Topic</th><th>Guide</th><th>Practice set</th><th>Answer key</th></tr></thead>
+<tbody><tr><td class="num">1</td><td class="topic"><a href="ch01-guide.html">Introduction</a></td><td><a class="pill guide" href="ch01-guide.html">Guide</a></td><td><a class="pill practice" href="ch01-practice.html">Practice set</a></td><td><a class="pill answers" href="ch01-answers.html">Answer key</a></td></tr><tr><td class="num">2</td><td class="topic"><a href="ch02-guide.html">Variables</a></td><td><a class="pill guide" href="ch02-guide.html">Guide</a></td><td><a class="pill practice" href="ch02-practice.html">Practice set</a></td><td><a class="pill answers" href="ch02-answers.html">Answer key</a></td></tr><tr><td class="num">3</td><td class="topic"><a href="ch03-guide.html">Strings</a></td><td><a class="pill guide" href="ch03-guide.html">Guide</a></td><td><a class="pill practice" href="ch03-practice.html">Practice set</a></td><td><a class="pill answers" href="ch03-answers.html">Answer key</a></td></tr><tr><td class="num">4</td><td class="topic"><a href="ch04-guide.html">Expressions</a></td><td><a class="pill guide" href="ch04-guide.html">Guide</a></td><td><a class="pill practice" href="ch04-practice.html">Practice set</a></td><td><a class="pill answers" href="ch04-answers.html">Answer key</a></td></tr><tr><td class="num">5</td><td class="topic"><a href="ch05-guide.html">Control Flow</a></td><td><a class="pill guide" href="ch05-guide.html">Guide</a></td><td><a class="pill practice" href="ch05-practice.html">Practice set</a></td><td><a class="pill answers" href="ch05-answers.html">Answer key</a></td></tr><tr><td class="num">6</td><td class="topic"><a href="ch06-guide.html">Pointers</a></td><td><a class="pill guide" href="ch06-guide.html">Guide</a></td><td><a class="pill practice" href="ch06-practice.html">Practice set</a></td><td><a class="pill answers" href="ch06-answers.html">Answer key</a></td></tr><tr><td class="num">7</td><td class="topic"><a href="ch07-guide.html">Functions</a></td><td><a class="pill guide" href="ch07-guide.html">Guide</a></td><td><a class="pill practice" href="ch07-practice.html">Practice set</a></td><td><a class="pill answers" href="ch07-answers.html">Answer key</a></td></tr><tr><td class="num">8</td><td class="topic"><a href="ch08-guide.html">Allocating Memory</a></td><td><a class="pill guide" href="ch08-guide.html">Guide</a></td><td><a class="pill practice" href="ch08-practice.html">Practice set</a></td><td><a class="pill answers" href="ch08-answers.html">Answer key</a></td></tr><tr><td class="num">9</td><td class="topic"><a href="ch09-guide.html">Numbers and Casting</a></td><td><a class="pill guide" href="ch09-guide.html">Guide</a></td><td><a class="pill practice" href="ch09-practice.html">Practice set</a></td><td><a class="pill answers" href="ch09-answers.html">Answer key</a></td></tr><tr><td class="num">10</td><td class="topic"><a href="ch10-guide.html">Standard I/O</a></td><td><a class="pill guide" href="ch10-guide.html">Guide</a></td><td><a class="pill practice" href="ch10-practice.html">Practice set</a></td><td><a class="pill answers" href="ch10-answers.html">Answer key</a></td></tr><tr><td class="num">11</td><td class="topic"><a href="ch11-guide.html">Low-Level I/O</a></td><td><a class="pill guide" href="ch11-guide.html">Guide</a></td><td><a class="pill practice" href="ch11-practice.html">Practice set</a></td><td><a class="pill answers" href="ch11-answers.html">Answer key</a></td></tr><tr><td class="num">12</td><td class="topic"><a href="ch12-guide.html">Odds and Ends</a></td><td><a class="pill guide" href="ch12-guide.html">Guide</a></td><td><a class="pill practice" href="ch12-practice.html">Practice set</a></td><td><a class="pill answers" href="ch12-answers.html">Answer key</a></td></tr><tr><td class="num">A</td><td class="topic"><a href="ch13-guide.html">Macros (Appendix A)</a></td><td><a class="pill guide" href="ch13-guide.html">Guide</a></td><td><a class="pill practice" href="ch13-practice.html">Practice set</a></td><td><a class="pill answers" href="ch13-answers.html">Answer key</a></td></tr></tbody></table></div>
+<p class="note-small">Each page has a <em>Download PDF</em> link to the original file. Practice-set problems link straight to their worked answer.</p>
+
+</main>
+
+</div>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Answer Key C01: Introduction · C Course Library</title>
+<link rel="stylesheet" href="assets/style.css">
+
+</head>
+<body>
+<header class="topbar">
+  <button class="menu-btn" type="button" aria-controls="sidebar" aria-expanded="false" aria-label="Open course menu">&#9776;</button>
+  <a class="brand" href="index.html"><span class="logo">C</span> Course Library</a>
+  <div class="search"><input id="q" type="search" placeholder="Search the course…" autocomplete="off" aria-label="Search the course"><div id="results" class="results" hidden></div></div>
+</header>
+<div class="layout has-toc">
+<nav class="sidebar" id="sidebar" aria-label="Course"><ul><li><a href="index.html">Home</a></li><li><a href="profile.html">Course profile</a></li><li class="ch open"><span class="chn">1</span><div><span class="cht">Introduction</span><span class="chlinks"><a href="ch01-guide.html">Guide</a><a href="ch01-practice.html">Practice</a><a href="ch01-answers.html" aria-current=page>Key</a></span></div></li><li class="ch"><span class="chn">2</span><div><span class="cht">Variables</span><span class="chlinks"><a href="ch02-guide.html">Guide</a><a href="ch02-practice.html">Practice</a><a href="ch02-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">3</span><div><span class="cht">Strings</span><span class="chlinks"><a href="ch03-guide.html">Guide</a><a href="ch03-practice.html">Practice</a><a href="ch03-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">4</span><div><span class="cht">Expressions</span><span class="chlinks"><a href="ch04-guide.html">Guide</a><a href="ch04-practice.html">Practice</a><a href="ch04-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">5</span><div><span class="cht">Control Flow</span><span class="chlinks"><a href="ch05-guide.html">Guide</a><a href="ch05-practice.html">Practice</a><a href="ch05-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">6</span><div><span class="cht">Pointers</span><span class="chlinks"><a href="ch06-guide.html">Guide</a><a href="ch06-practice.html">Practice</a><a href="ch06-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">7</span><div><span class="cht">Functions</span><span class="chlinks"><a href="ch07-guide.html">Guide</a><a href="ch07-practice.html">Practice</a><a href="ch07-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">8</span><div><span class="cht">Allocating Memory</span><span class="chlinks"><a href="ch08-guide.html">Guide</a><a href="ch08-practice.html">Practice</a><a href="ch08-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">9</span><div><span class="cht">Numbers and Casting</span><span class="chlinks"><a href="ch09-guide.html">Guide</a><a href="ch09-practice.html">Practice</a><a href="ch09-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">10</span><div><span class="cht">Standard I/O</span><span class="chlinks"><a href="ch10-guide.html">Guide</a><a href="ch10-practice.html">Practice</a><a href="ch10-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">11</span><div><span class="cht">Low-Level I/O</span><span class="chlinks"><a href="ch11-guide.html">Guide</a><a href="ch11-practice.html">Practice</a><a href="ch11-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">12</span><div><span class="cht">Odds and Ends</span><span class="chlinks"><a href="ch12-guide.html">Guide</a><a href="ch12-practice.html">Practice</a><a href="ch12-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">A</span><div><span class="cht">Macros (Appendix A)</span><span class="chlinks"><a href="ch13-guide.html">Guide</a><a href="ch13-practice.html">Practice</a><a href="ch13-answers.html">Key</a></span></div></li></ul></nav>
+<main id="main">
+<header class="doc-head"><p class="kicker">Chapter 1 · Answer key</p><h1>Answer Key C01: Introduction</h1><p class="subtitle">Answer key for practice set C01 · Introduction</p><div class="doc-actions"><nav class="tabs" aria-label="Chapter materials"><a href="ch01-guide.html">Guide</a><a href="ch01-practice.html">Practice set</a><a href="ch01-answers.html" aria-current=page>Answer key</a></nav><a class="pdf-link" href="pdf/PS_C01_Introduction_Key.pdf" download>Download PDF</a></div></header>
+<p>Every printed answer below was produced by compiling the program with <code>gcc -std=c11 -Wall -</code> <code>Wextra</code> and running it. For the bug problems the key quotes the diagnostic or the wrong output that was actually observed. The reference solutions were compiled and run against the stated input.</p>
+<h2 id="answers"><a class="anchor" href="#answers" aria-hidden="true">#</a>Answers</h2>
+<h4 id="problem-1"><a class="anchor" href="#problem-1" aria-hidden="true">#</a>Problem 1: Field widths and a literal percent <span class="meta">Level 1 · What does this print?</span></h4>
+<h4 id="answer"><a class="anchor" href="#answer" aria-hidden="true">#</a>Answer</h4>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>[    7][7    ]
+[002.5]
+40%</code></pre></div>
+<p>Each conversion is applied to its own argument. Width pads on the left unless a minus sign moves the padding to the right; a leading zero changes the padding character.</p>
+<h4 id="trace"><a class="anchor" href="#trace" aria-hidden="true">#</a>Trace</h4>
+<div class="table-wrap"><table><thead><tr><th>Step</th><th>What happens</th><th>Value / effect</th></tr></thead><tbody><tr><td>1</td><td><code>%5d</code> with 7</td><td>minimum width 5, right aligned: <code>7</code></td></tr><tr><td>2</td><td><code>%-5d</code> with 7</td><td>width 5, left aligned: <code>7</code></td></tr><tr><td>3</td><td>brackets and newline</td><td><code>[ 7][7 ]</code></td></tr><tr><td>4</td><td><code>%05.1f</code> with 2.5</td><td>precision 1 gives <code>2.5</code>, width 5 padded with zeros: <code>002.5</code></td></tr><tr><td>5</td><td><code>%d%%</code> with 40</td><td><code>40</code> then a literal percent: <code>40%</code></td></tr></tbody></table></div>
+<h4 id="why"><a class="anchor" href="#why" aria-hidden="true">#</a>Why</h4>
+<p><code>%5d</code> means &quot;at least five characters wide&quot;. The number 7 needs one character, so four spaces are added in front. <code>%-5d</code> puts the same four spaces behind. <code>%05.1f</code> rounds 2.5 to one decimal place, which produces the three characters <code>2.5</code>, then pads to width 5 with zeros rather than spaces. Finally <code>%%</code> is not a conversion at all: it prints one percent sign, which is how you put a percent sign in output without the compiler looking for another argument.</p>
+<h4 id="common-wrong-answer"><a class="anchor" href="#common-wrong-answer" aria-hidden="true">#</a>Common wrong answer</h4>
+<aside class="callout trap"><p><strong>TRAP.</strong> <code>[ 7][ 7]</code> (missing the minus sign effect) and <code>[ 2.5]</code> for the second line (padding with spaces out of habit). Another frequent answer is <code>40</code> without the percent sign, or <code>400%</code> from treating <code>%%</code> as two conversions.</p>
+</aside>
+<h4 id="problem-2"><a class="anchor" href="#problem-2" aria-hidden="true">#</a>Problem 2: What printf returns <span class="meta">Level 2 · Calculation</span></h4>
+<h4 id="answer-2"><a class="anchor" href="#answer-2" aria-hidden="true">#</a>Answer</h4>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>   3.142|OK|go
+n=14</code></pre></div>
+<p>The first call writes 8 + 1 + 2 + 1 + 2 = 14 characters, and that count is the value returned and stored in n.</p>
+<h4 id="trace-2"><a class="anchor" href="#trace-2" aria-hidden="true">#</a>Trace</h4>
+<div class="table-wrap"><table><thead><tr><th>Step</th><th>What happens</th><th>Value / effect</th></tr></thead><tbody><tr><td>1</td><td><code>%8.3f</code> with 3.14159</td><td>rounds to 3.142 (4 characters), padded to 8: <code>3.142</code> = 8 characters</td></tr><tr><td>2</td><td>literal <code>|</code></td><td>1 character, running total 9</td></tr><tr><td>3</td><td><code>%c%c</code> with &#x27;O&#x27;,&#x27;K&#x27;</td><td>2 characters, running total 11</td></tr><tr><td>4</td><td>literal <code>|</code></td><td>1 character, running total 12</td></tr><tr><td>5</td><td><code>%s</code> with &quot;go&quot;</td><td>2 characters, running total 14</td></tr><tr><td>6</td><td>return value</td><td>14, so the second call prints <code>n=14</code></td></tr></tbody></table></div>
+<h4 id="why-2"><a class="anchor" href="#why-2" aria-hidden="true">#</a>Why</h4>
+<p><code>%8.3f</code> is width 8 with precision 3. The value 3.14159 rounded to three decimals is 3.142, which is four characters, so four spaces are added to reach the minimum width of 8. The two literal pipe characters are ordinary characters and count toward the return value just like converted ones. That is the useful part of the return value: it tells you exactly how many bytes reached the output stream, which is why <code>printf</code> can be used to build a running column counter.</p>
+<h4 id="common-wrong-answer-2"><a class="anchor" href="#common-wrong-answer-2" aria-hidden="true">#</a>Common wrong answer</h4>
+<aside class="callout trap"><p><strong>TRAP.</strong> <code>n=10</code>, from counting only the visible digits and forgetting the padding spaces and the pipes. Also common: <code>n=13</code> by rounding 3.14159 to 3.141 (truncation instead of rounding) or by dropping one of the two literals.</p>
+</aside>
+<h4 id="problem-3"><a class="anchor" href="#problem-3" aria-hidden="true">#</a>Problem 3: The character that is not a string <span class="meta">Level 3 · Where is the bug?</span></h4>
+<h4 id="answer-3"><a class="anchor" href="#answer-3" aria-hidden="true">#</a>Answer</h4>
+<p><code>%s</code> expects a <code>char *</code>, the address of the first character of a string. <code>grade</code> is a single <code>char</code>, promoted to <code>int</code> in the variable argument list, so <code>printf</code> receives the value 65 and treats it as a pointer. It dereferences address 65 and the process dies with SIGSEGV.</p>
+<p><strong>Observed compiler output</strong> (gcc -std=c11 -Wall -Wextra):</p>
+<div class="code code-bad"><button class="copy" type="button" aria-label="Copy buggy code">Copy</button><pre><code>t.c: In function ‘main’:
+t.c:5:21: warning: format ‘%s’ expects argument of type ‘char *’, but argument 2 has type ‘int’
+[-Wformat=]
+    5 |     printf(&quot;Grade: %s\n&quot;, grade);
+      |                    ~^     ~~~~~
+      |                     |     |
+      |                     |     int
+      |                     char *
+      |                    %d</code></pre></div>
+<h4 id="trace-3"><a class="anchor" href="#trace-3" aria-hidden="true">#</a>Trace</h4>
+<div class="table-wrap"><table><thead><tr><th>Step</th><th>What happens</th><th>Value / effect</th></tr></thead><tbody><tr><td>1</td><td>compiler checks the format</td><td>warns: <code>%s</code> expects <code>char *</code> but argument 2 has type <code>int</code></td></tr><tr><td>2</td><td>default argument promotion</td><td><code>grade</code> becomes the int value 65 (the code for &#x27;A&#x27;)</td></tr><tr><td>3</td><td>printf reads the argument</td><td>takes 65 as a <code>char *</code> and starts reading a string there</td></tr><tr><td>4</td><td>first dereference</td><td>address 65 is not mapped, so the program faults</td></tr><tr><td>5</td><td>exit status</td><td>-11, which the shell reports as 139 (segmentation fault)</td></tr></tbody></table></div>
+<h4 id="why-3"><a class="anchor" href="#why-3" aria-hidden="true">#</a>Why</h4>
+<p>In C a string is not a value, it is an address. <code>%s</code> therefore takes a pointer and reads characters from that address until it meets a null byte. A single <code>char</code> has no address to give and no terminator to find. Use <code>%c</code> for one character and <code>%s</code> for a <code>char *</code>. The compiler tried to stop you: the <code>-Wformat</code> warning printed above is not noise, it is a precise description of the mismatch, and gcc emits it with plain <code>-Wall</code>.</p>
+<h4 id="common-wrong-answer-3"><a class="anchor" href="#common-wrong-answer-3" aria-hidden="true">#</a>Common wrong answer</h4>
+<aside class="callout trap"><p><strong>TRAP.</strong> <code>It prints Grade: A, because %s prints characters.</code> No: <code>%s</code> prints a string reached through a pointer. Others answer <code>It prints Grade: 65</code>, confusing <code>%s</code> with <code>%d</code>, or <code>It does not</code> <code>compile</code>, when in fact gcc only warns and still produces a binary.</p>
+</aside>
+<h4 id="problem-4"><a class="anchor" href="#problem-4" aria-hidden="true">#</a>Problem 4: When scanf meets a comma that is not there <span class="meta">Level 4 · What does this print?</span></h4>
+<h4 id="answer-4"><a class="anchor" href="#answer-4" aria-hidden="true">#</a>Answer</h4>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>got=1 a=12 b=-1</code></pre></div>
+<p>A literal character in a scanf format must be matched by the input. The space after 12 is not a comma, so the second conversion never happens: one item was read, b keeps its initial value.</p>
+<h4 id="trace-4"><a class="anchor" href="#trace-4" aria-hidden="true">#</a>Trace</h4>
+<div class="table-wrap"><table><thead><tr><th>Step</th><th>What happens</th><th>Value / effect</th></tr></thead><tbody><tr><td>1</td><td>initial state</td><td>a = -1, b = -1</td></tr><tr><td>2</td><td><code>%d</code> skips leading whitespace, reads 12</td><td>a = 12, one item assigned</td></tr><tr><td>3</td><td>literal <code>,</code> in the format</td><td>input has a space; match fails here</td></tr><tr><td>4</td><td>scanf stops</td><td>returns the number of items assigned: 1</td></tr><tr><td>5</td><td><code>%d</code> for b is never attempted</td><td>b stays -1</td></tr><tr><td>6</td><td>printf</td><td><code>got=1 a=12 b=-1</code></td></tr></tbody></table></div>
+<h4 id="why-4"><a class="anchor" href="#why-4" aria-hidden="true">#</a>Why</h4>
+<p>Most people read a scanf format as a list of conversions and forget that everything else in it is literal text that must appear in the input. <code>&quot;%d,%d&quot;</code> means &quot;an integer, then a comma, then an integer&quot;. A space in the format matches any run of whitespace, including none, which is why <code>&quot;%d</code> <code>%d&quot;</code> would have read both numbers. The return value is your only reliable report of how far the parse got, which is why production code checks it against the number of conversions.</p>
+<h4 id="common-wrong-answer-4"><a class="anchor" href="#common-wrong-answer-4" aria-hidden="true">#</a>Common wrong answer</h4>
+<aside class="callout trap"><p><strong>TRAP.</strong> <code>got=2 a=12 b=34</code>, assuming scanf treats the comma as optional punctuation. The second most common answer is <code>got=0 a=-1 b=-1</code>, assuming the whole call fails; in fact the first conversion already succeeded before the mismatch, and scanf keeps it.</p>
+</aside>
+<h4 id="problem-5"><a class="anchor" href="#problem-5" aria-hidden="true">#</a>Problem 5: Two-line receipt with aligned columns <span class="meta">Level 5 · Write the program</span></h4>
+<h4 id="answer-5"><a class="anchor" href="#answer-5" aria-hidden="true">#</a>Answer</h4>
+<p>The reference solution reads two records in a loop, keeps a running total, and uses <code>%-10s</code> for left aligned text and plain widths for right aligned numbers. Its output on the test input is shown above and was produced by running it.</p>
+<p><strong>Reference solution</strong> (compiles clean, run on the test input):</p>
+<div class="code code"><button class="copy" type="button" aria-label="Copy c source">Copy</button><pre><code>#include &lt;stdio.h&gt;
+
+int main(void) {
+    char item[20];
+    double unit;
+    int qty;
+    double total = 0.0;
+
+    printf(&quot;%-10s%6s%5s%8s\n&quot;, &quot;ITEM&quot;, &quot;UNIT&quot;, &quot;QTY&quot;, &quot;LINE&quot;);
+    for (int i = 0; i &lt; 2; i++) {
+        if (scanf(&quot;%19s %lf %d&quot;, item, &amp;unit, &amp;qty) != 3) {
+            printf(&quot;bad input\n&quot;);
+            return 1;
+        }
+        double line = unit * qty;
+        total += line;
+        printf(&quot;%-10s%6.2f%5d%8.2f\n&quot;, item, unit, qty, line);
+    }
+    printf(&quot;%-10s%19.2f\n&quot;, &quot;TOTAL&quot;, total);
+    return 0;
+}</code></pre></div>
+<p><strong>Program output</strong>:</p>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>ITEM        UNIT  QTY    LINE
+Cassette    2.50    4   10.00
+Vinyl      19.99    1   19.99
+TOTAL                   29.99</code></pre></div>
+<h4 id="trace-5"><a class="anchor" href="#trace-5" aria-hidden="true">#</a>Trace</h4>
+<div class="table-wrap"><table><thead><tr><th>Step</th><th>What happens</th><th>Value / effect</th></tr></thead><tbody><tr><td>1</td><td>header</td><td><code>%-10s%6s%5s%8s</code> with ITEM, UNIT, QTY, LINE</td></tr><tr><td>2</td><td>record 1</td><td>Cassette, 2.50, 4, line = 2.50 * 4 = 10.00, total = 10.00</td></tr><tr><td>3</td><td>record 2</td><td>Vinyl, 19.99, 1, line = 19.99, total = 29.99</td></tr><tr><td>4</td><td>total row</td><td><code>%-10s%19.2f</code> with TOTAL and 29.99</td></tr><tr><td>5</td><td>column check</td><td>every number column ends at the same offset because the widths are fixed</td></tr></tbody></table></div>
+<h4 id="why-5"><a class="anchor" href="#why-5" aria-hidden="true">#</a>Why</h4>
+<p>The width in a conversion is a minimum, not a maximum, so a long item name would push the row out of alignment; that is why the problem caps the name at 19 characters and the <code>%19s</code> field width in <code>scanf</code> enforces it. <code>%-10s</code> is the only left aligned field: text reads better left aligned, numbers right aligned, because the decimal points then line up. <code>%.2f</code> is what makes 2.5 print as 2.50, and the <code>double</code> type is required because prices are not integers.</p>
+<h4 id="common-wrong-answer-5"><a class="anchor" href="#common-wrong-answer-5" aria-hidden="true">#</a>Common wrong answer</h4>
+<aside class="callout trap"><p><strong>TRAP.</strong> Using <code>%d</code> for the price, which prints 0 or garbage instead of 2.50. Using <code>%10s</code> without the minus sign, which right aligns the names and destroys the column. Forgetting <code>%.2f</code> so the total prints as <code>29.990000</code>. Computing the grand total as an int, which silently drops the cents.</p>
+</aside>
+<h2 id="verification-log"><a class="anchor" href="#verification-log" aria-hidden="true">#</a>Verification log</h2>
+<p>Each row records what the compiler and the program actually did on this machine. &quot;clean&quot; means no diagnostic under <code>-Wall -Wextra</code>.</p>
+<div class="table-wrap"><table><thead><tr><th>#</th><th>Type</th><th>Compiler / runtime</th><th>First line of verified output</th></tr></thead><tbody><tr><td>1</td><td>What does this print?</td><td>clean</td><td><code>[ 7][7 ]</code></td></tr><tr><td>2</td><td>Calculation</td><td>clean</td><td><code>3.142|OK|go</code></td></tr><tr><td>3</td><td>Where is the bug?</td><td>warning + crash (SIGSEGV)</td><td><code>(no output)</code></td></tr><tr><td>4</td><td>What does this print?</td><td>clean</td><td><code>got=1 a=12 b=-1</code></td></tr><tr><td>5</td><td>Write the program</td><td>clean</td><td><code>ITEM UNIT QTY LINE</code></td></tr></tbody></table></div>
+<nav class="prevnext"><span></span><a class="next" href="ch02-answers.html"><small>Next chapter</small>2. Variables</a></nav>
+</main>
+<aside class="toc" aria-label="On this page"><div class="toc-inner"><p class="toc-h">On this page</p><ul><li class="l2"><a href="#answers">Answers</a></li><li class="l3"><a href="#problem-1">Problem 1: Field widths and a literal percent</a></li><li class="l3"><a href="#problem-2">Problem 2: What printf returns</a></li><li class="l3"><a href="#problem-3">Problem 3: The character that is not a string</a></li><li class="l3"><a href="#problem-4">Problem 4: When scanf meets a comma that is not there</a></li><li class="l3"><a href="#problem-5">Problem 5: Two-line receipt with aligned columns</a></li><li class="l2"><a href="#verification-log">Verification log</a></li></ul></div></aside>
+</div>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

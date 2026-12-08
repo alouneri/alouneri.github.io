@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Answer Key C04: Expressions · C Course Library</title>
+<link rel="stylesheet" href="assets/style.css">
+
+</head>
+<body>
+<header class="topbar">
+  <button class="menu-btn" type="button" aria-controls="sidebar" aria-expanded="false" aria-label="Open course menu">&#9776;</button>
+  <a class="brand" href="index.html"><span class="logo">C</span> Course Library</a>
+  <div class="search"><input id="q" type="search" placeholder="Search the course…" autocomplete="off" aria-label="Search the course"><div id="results" class="results" hidden></div></div>
+</header>
+<div class="layout has-toc">
+<nav class="sidebar" id="sidebar" aria-label="Course"><ul><li><a href="index.html">Home</a></li><li><a href="profile.html">Course profile</a></li><li class="ch"><span class="chn">1</span><div><span class="cht">Introduction</span><span class="chlinks"><a href="ch01-guide.html">Guide</a><a href="ch01-practice.html">Practice</a><a href="ch01-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">2</span><div><span class="cht">Variables</span><span class="chlinks"><a href="ch02-guide.html">Guide</a><a href="ch02-practice.html">Practice</a><a href="ch02-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">3</span><div><span class="cht">Strings</span><span class="chlinks"><a href="ch03-guide.html">Guide</a><a href="ch03-practice.html">Practice</a><a href="ch03-answers.html">Key</a></span></div></li><li class="ch open"><span class="chn">4</span><div><span class="cht">Expressions</span><span class="chlinks"><a href="ch04-guide.html">Guide</a><a href="ch04-practice.html">Practice</a><a href="ch04-answers.html" aria-current=page>Key</a></span></div></li><li class="ch"><span class="chn">5</span><div><span class="cht">Control Flow</span><span class="chlinks"><a href="ch05-guide.html">Guide</a><a href="ch05-practice.html">Practice</a><a href="ch05-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">6</span><div><span class="cht">Pointers</span><span class="chlinks"><a href="ch06-guide.html">Guide</a><a href="ch06-practice.html">Practice</a><a href="ch06-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">7</span><div><span class="cht">Functions</span><span class="chlinks"><a href="ch07-guide.html">Guide</a><a href="ch07-practice.html">Practice</a><a href="ch07-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">8</span><div><span class="cht">Allocating Memory</span><span class="chlinks"><a href="ch08-guide.html">Guide</a><a href="ch08-practice.html">Practice</a><a href="ch08-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">9</span><div><span class="cht">Numbers and Casting</span><span class="chlinks"><a href="ch09-guide.html">Guide</a><a href="ch09-practice.html">Practice</a><a href="ch09-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">10</span><div><span class="cht">Standard I/O</span><span class="chlinks"><a href="ch10-guide.html">Guide</a><a href="ch10-practice.html">Practice</a><a href="ch10-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">11</span><div><span class="cht">Low-Level I/O</span><span class="chlinks"><a href="ch11-guide.html">Guide</a><a href="ch11-practice.html">Practice</a><a href="ch11-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">12</span><div><span class="cht">Odds and Ends</span><span class="chlinks"><a href="ch12-guide.html">Guide</a><a href="ch12-practice.html">Practice</a><a href="ch12-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">A</span><div><span class="cht">Macros (Appendix A)</span><span class="chlinks"><a href="ch13-guide.html">Guide</a><a href="ch13-practice.html">Practice</a><a href="ch13-answers.html">Key</a></span></div></li></ul></nav>
+<main id="main">
+<header class="doc-head"><p class="kicker">Chapter 4 · Answer key</p><h1>Answer Key C04: Expressions</h1><p class="subtitle">Answer key for practice set C04 · Expressions</p><div class="doc-actions"><nav class="tabs" aria-label="Chapter materials"><a href="ch04-guide.html">Guide</a><a href="ch04-practice.html">Practice set</a><a href="ch04-answers.html" aria-current=page>Answer key</a></nav><a class="pdf-link" href="pdf/PS_C04_Expressions_Key.pdf" download>Download PDF</a></div></header>
+<p>Every printed answer below was produced by compiling the program with <code>gcc -std=c11 -Wall -</code> <code>Wextra</code> and running it. For the bug problems the key quotes the diagnostic or the wrong output that was actually observed. The reference solutions were compiled and run against the stated input.</p>
+<h2 id="answers"><a class="anchor" href="#answers" aria-hidden="true">#</a>Answers</h2>
+<h4 id="problem-1"><a class="anchor" href="#problem-1" aria-hidden="true">#</a>Problem 1: Division and remainder with negatives <span class="meta">Level 1 · What does this print?</span></h4>
+<h4 id="answer"><a class="anchor" href="#answer" aria-hidden="true">#</a>Answer</h4>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>-3 -1 -3 1</code></pre></div>
+<p>Integer division truncates toward zero, and the remainder takes the sign of the left operand. So the four values are -3, -1, -3, 1.</p>
+<h4 id="trace"><a class="anchor" href="#trace" aria-hidden="true">#</a>Trace</h4>
+<div class="table-wrap"><table><thead><tr><th>Step</th><th>What happens</th><th>Value / effect</th></tr></thead><tbody><tr><td>1</td><td><code>-13 / 4</code></td><td>-3.25 truncated toward zero is -3</td></tr><tr><td>2</td><td><code>-13 % 4</code></td><td>-13 - (-3 * 4) = -13 + 12 = -1</td></tr><tr><td>3</td><td><code>13 / -4</code></td><td>-3.25 truncated toward zero is -3 again</td></tr><tr><td>4</td><td><code>13 % -4</code></td><td>13 - (-3 * -4) = 13 - 12 = 1</td></tr><tr><td>5</td><td>printf</td><td><code>-3 -1 -3 1</code></td></tr></tbody></table></div>
+<h4 id="why"><a class="anchor" href="#why" aria-hidden="true">#</a>Why</h4>
+<p>C99 and later require truncation toward zero, not floor division, so -13 / 4 is -3 rather than -4. The remainder is defined by <code>a == (a / b) * b + a % b</code>, which forces it to follow the sign of the dividend and makes <code>(-13) % 4</code> negative. This is not mathematical modulo, which would give 3, and it is why a wrap-around index needs a correction step.</p>
+<h4 id="common-wrong-answer"><a class="anchor" href="#common-wrong-answer" aria-hidden="true">#</a>Common wrong answer</h4>
+<aside class="callout trap"><p><strong>TRAP.</strong> <code>-4 -1 -4 1</code>, applying floor division. <code>-3 3 -3 3</code>, assuming the remainder is always non-negative. <code>-3 -1 3 1</code>, assuming the sign of the divisor matters for the quotient.</p>
+</aside>
+<h4 id="problem-2"><a class="anchor" href="#problem-2" aria-hidden="true">#</a>Problem 2: Follow the flag <span class="meta">Level 2 · Calculation</span></h4>
+<h4 id="answer-2"><a class="anchor" href="#answer-2" aria-hidden="true">#</a>Answer</h4>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>0x21 33</code></pre></div>
+<p>After the four lines f is 33, which is 0x21: bit 0 and bit 5 set, bit 3 cleared again.</p>
+<h4 id="trace-2"><a class="anchor" href="#trace-2" aria-hidden="true">#</a>Trace</h4>
+<div class="table-wrap"><table><thead><tr><th>Step</th><th>What happens</th><th>Value / effect</th></tr></thead><tbody><tr><td>1</td><td>start</td><td>f = 0 = 0x00</td></tr><tr><td>2</td><td><code>f |= 1u &lt;&lt; 3</code></td><td>sets bit 3: f = 8 = 0x08</td></tr><tr><td>3</td><td><code>f |= 1u &lt;&lt; 0</code></td><td>sets bit 0: f = 9 = 0x09</td></tr><tr><td>4</td><td><code>f &amp;= ~(1u &lt;&lt; 3)</code></td><td>mask 0xF7 clears bit 3: f = 1 = 0x01</td></tr><tr><td>5</td><td><code>f ^= 1u &lt;&lt; 5</code></td><td>toggles bit 5 on: f = 33 = 0x21</td></tr><tr><td>6</td><td>printf</td><td><code>0x21 33</code></td></tr></tbody></table></div>
+<h4 id="why-2"><a class="anchor" href="#why-2" aria-hidden="true">#</a>Why</h4>
+<p>The three idioms are set with OR, clear with AND NOT, and toggle with XOR. OR adds a bit without disturbing the others; AND with the complement of a mask removes exactly one bit; XOR flips it either way. The parentheses around <code>1u &lt;&lt; 3</code> are not optional in the clear step: <code>~</code> binds tighter than <code>&amp;=</code> is applied, but writing <code>f &amp;= ~1u &lt;&lt; 3</code> would shift the complement instead of complementing the shifted value.</p>
+<h4 id="common-wrong-answer-2"><a class="anchor" href="#common-wrong-answer-2" aria-hidden="true">#</a>Common wrong answer</h4>
+<aside class="callout trap"><p><strong>TRAP.</strong> <code>0x29 41</code>, treating the third line as another set. <code>0x01 1</code>, missing the XOR. <code>0x21 32</code>, an off-by-one in reading the hex digits. Several answers clear bit 3 with <code>f &amp;= (1u &lt;&lt; 3)</code>, which keeps only bit 3 and produces 0 before the XOR.</p>
+</aside>
+<h4 id="problem-3"><a class="anchor" href="#problem-3" aria-hidden="true">#</a>Problem 3: The average that lost its fraction <span class="meta">Level 3 · Where is the bug?</span></h4>
+<h4 id="answer-3"><a class="anchor" href="#answer-3" aria-hidden="true">#</a>Answer</h4>
+<p><code>sum / n</code> is int divided by int, so it is integer division and yields 3. That int is then converted to double, giving 3.0, and printed as <code>3.00</code>. Fixes: <code>(double)sum / n</code>, or <code>sum / 5.0</code>.</p>
+<p><strong>Observed runtime symptom:</strong> no diagnostic at all, even with <code>-Wall -Wextra</code>; the program exits 0 and prints the wrong line shown below.</p>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>Average: 3.00</code></pre></div>
+<h4 id="trace-3"><a class="anchor" href="#trace-3" aria-hidden="true">#</a>Trace</h4>
+<div class="table-wrap"><table><thead><tr><th>Step</th><th>What happens</th><th>Value / effect</th></tr></thead><tbody><tr><td>1</td><td>operands</td><td>both <code>sum</code> and <code>n</code> are int</td></tr><tr><td>2</td><td>the division</td><td>17 / 5 performs integer division: 3, remainder discarded</td></tr><tr><td>3</td><td>the assignment</td><td>3 is converted to double 3.0 and stored in avg</td></tr><tr><td>4</td><td>printf</td><td><code>Average: 3.00</code></td></tr><tr><td>5</td><td>with a cast</td><td><code>(double)17 / 5</code> = 3.4, printed as <code>3.40</code></td></tr></tbody></table></div>
+<h4 id="why-3"><a class="anchor" href="#why-3" aria-hidden="true">#</a>Why</h4>
+<p>The type of an arithmetic expression is decided by its operands, not by the variable it is eventually stored in. Both operands are int, so the division is integer division and the truncation happens before the assignment. The compiler will not warn, because the conversion from int to double is perfectly legal; the loss is in the division, one step earlier. A cast on either operand promotes the other automatically.</p>
+<h4 id="common-wrong-answer-3"><a class="anchor" href="#common-wrong-answer-3" aria-hidden="true">#</a>Common wrong answer</h4>
+<aside class="callout trap"><p><strong>TRAP.</strong> <code>3.40</code>, assuming the double destination makes the division floating point. <code>3.00</code> with the explanation that printf rounds down. <code>2.00</code> from miscounting 17 / 5. The fix <code>(double)(sum</code> <code>/ n)</code> is also wrong, and worth calling out: it casts after the damage is done.</p>
+</aside>
+<h4 id="problem-4"><a class="anchor" href="#problem-4" aria-hidden="true">#</a>Problem 4: Short circuit, long consequences <span class="meta">Level 4 · What does this print?</span></h4>
+<h4 id="answer-4"><a class="anchor" href="#answer-4" aria-hidden="true">#</a>Answer</h4>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>i=2 hits=0 a=0 b=1</code></pre></div>
+<p>Neither right hand side is ever evaluated, so hits stays 0 while i advances twice. The program prints <code>i=2 hits=0 a=0 b=1</code>.</p>
+<h4 id="trace-4"><a class="anchor" href="#trace-4" aria-hidden="true">#</a>Trace</h4>
+<div class="table-wrap"><table><thead><tr><th>Step</th><th>What happens</th><th>Value / effect</th></tr></thead><tbody><tr><td>1</td><td>start</td><td>i = 0, hits = 0</td></tr><tr><td>2</td><td><code>i++</code></td><td>yields 0, then i becomes 1</td></tr><tr><td>3</td><td><code>&amp;&amp;</code> with a false left side</td><td>short circuit: <code>++hits</code> is not evaluated, a = 0</td></tr><tr><td>4</td><td><code>++i</code></td><td>i becomes 2, yields 2, which is true</td></tr><tr><td>5</td><td><code>||</code> with a true left side</td><td>short circuit: <code>++hits</code> is not evaluated, b = 1</td></tr><tr><td>6</td><td>printf</td><td><code>i=2 hits=0 a=0 b=1</code></td></tr></tbody></table></div>
+<h4 id="why-4"><a class="anchor" href="#why-4" aria-hidden="true">#</a>Why</h4>
+<p>Short circuit evaluation is a guarantee, not an optimisation: the right operand of <code>&amp;&amp;</code> is not evaluated when the left is false, and the right operand of <code>||</code> is not evaluated when the left is true. That is what makes <code>p != NULL &amp;&amp; *p &gt; 0</code> safe. It also means side effects hidden in the right operand may never happen, which is why putting <code>++</code> inside a logical expression is a readability problem even when it is well defined. Note the results are normalised: a is 0 and b is 1, never 2 or 65.</p>
+<h4 id="common-wrong-answer-4"><a class="anchor" href="#common-wrong-answer-4" aria-hidden="true">#</a>Common wrong answer</h4>
+<aside class="callout trap"><p><strong>TRAP.</strong> <code>i=2 hits=2 a=0 b=1</code>, assuming both increments run and only the final boolean is short circuited. <code>i=2 hits=1 a=0 b=1</code>, counting only one skipped increment. <code>a=2</code>, forgetting that <code>&amp;&amp;</code> yields 1 or 0 rather than the left operand&#x27;s value.</p>
+</aside>
+<h4 id="problem-5"><a class="anchor" href="#problem-5" aria-hidden="true">#</a>Problem 5: Three-number report <span class="meta">Level 5 · Write the program</span></h4>
+<h4 id="answer-5"><a class="anchor" href="#answer-5" aria-hidden="true">#</a>Answer</h4>
+<p>The reference solution nests ternaries for max and min, and divides by a floating-point constant so the average and percentage keep their fractions.</p>
+<p><strong>Reference solution</strong> (compiles clean, run on the test input):</p>
+<div class="code code"><button class="copy" type="button" aria-label="Copy c source">Copy</button><pre><code>#include &lt;stdio.h&gt;
+
+int main(void) {
+    int a, b, c;
+    if (scanf(&quot;%d %d %d&quot;, &amp;a, &amp;b, &amp;c) != 3)
+        return 1;
+
+    int sum = a + b + c;
+    int max = (a &gt; b) ? ((a &gt; c) ? a : c) : ((b &gt; c) ? b : c);
+    int min = (a &lt; b) ? ((a &lt; c) ? a : c) : ((b &lt; c) ? b : c);
+    double avg = sum / 3.0;
+    double pct = 100.0 * sum / (3.0 * max);
+
+    printf(&quot;Sum: %d\n&quot;, sum);
+    printf(&quot;Average: %.2f\n&quot;, avg);
+    printf(&quot;Max: %d\n&quot;, max);
+    printf(&quot;Min: %d\n&quot;, min);
+    printf(&quot;Percent of max: %.2f\n&quot;, pct);
+    return 0;
+}</code></pre></div>
+<p><strong>Program output</strong>:</p>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>Sum: 27
+Average: 9.00
+Max: 12
+Min: 7
+Percent of max: 75.00</code></pre></div>
+<h4 id="trace-5"><a class="anchor" href="#trace-5" aria-hidden="true">#</a>Trace</h4>
+<div class="table-wrap"><table><thead><tr><th>Step</th><th>What happens</th><th>Value / effect</th></tr></thead><tbody><tr><td>1</td><td>input</td><td>a = 7, b = 12, c = 8</td></tr><tr><td>2</td><td>sum</td><td>7 + 12 + 8 = 27</td></tr><tr><td>3</td><td>max</td><td>a &gt; b is false, so compare b with c: 12</td></tr><tr><td>4</td><td>min</td><td>a &lt; b is true, so compare a with c: 7</td></tr><tr><td>5</td><td>average</td><td>27 / 3.0 = 9.0, printed as 9.00</td></tr><tr><td>6</td><td>percentage</td><td>100.0 * 27 / (3.0 * 12) = 2700 / 36 = 75.0</td></tr></tbody></table></div>
+<h4 id="why-5"><a class="anchor" href="#why-5" aria-hidden="true">#</a>Why</h4>
+<p>The nested ternary reads as &quot;if a beats b, the answer is the larger of a and c, otherwise the larger of b and c&quot;. That covers all three values with two comparisons. The percentage needs a double somewhere in the expression, and putting it in the constant <code>100.0</code> is enough to promote the whole calculation. Writing <code>sum / 3</code> would truncate to 9 before printing, which is the same trap as the average problem earlier in this set.</p>
+<h4 id="common-wrong-answer-5"><a class="anchor" href="#common-wrong-answer-5" aria-hidden="true">#</a>Common wrong answer</h4>
+<aside class="callout trap"><p><strong>TRAP.</strong> <code>Average: 9</code> without decimals, from integer division. <code>Percent of max: 75</code>, same cause. Using an if chain instead of the ternary when the problem asked for the ternary. Computing the percentage as <code>sum / max</code>, which gives 2.25 and then prints 225.00 after multiplying in the wrong order.</p>
+</aside>
+<h2 id="verification-log"><a class="anchor" href="#verification-log" aria-hidden="true">#</a>Verification log</h2>
+<p>Each row records what the compiler and the program actually did on this machine. &quot;clean&quot; means no diagnostic under <code>-Wall -Wextra</code>.</p>
+<div class="table-wrap"><table><thead><tr><th>#</th><th>Type</th><th>Compiler / runtime</th><th>First line of verified output</th></tr></thead><tbody><tr><td>1</td><td>What does this print?</td><td>clean</td><td><code>-3 -1 -3 1</code></td></tr><tr><td>2</td><td>Calculation</td><td>clean</td><td><code>0x21 33</code></td></tr><tr><td>3</td><td>Where is the bug?</td><td>clean, wrong output</td><td><code>Average: 3.00</code></td></tr><tr><td>4</td><td>What does this print?</td><td>clean</td><td><code>i=2 hits=0 a=0 b=1</code></td></tr><tr><td>5</td><td>Write the program</td><td>clean</td><td><code>Sum: 27</code></td></tr></tbody></table></div>
+<nav class="prevnext"><a class="prev" href="ch03-answers.html"><small>Previous chapter</small>3. Strings</a><a class="next" href="ch05-answers.html"><small>Next chapter</small>5. Control Flow</a></nav>
+</main>
+<aside class="toc" aria-label="On this page"><div class="toc-inner"><p class="toc-h">On this page</p><ul><li class="l2"><a href="#answers">Answers</a></li><li class="l3"><a href="#problem-1">Problem 1: Division and remainder with negatives</a></li><li class="l3"><a href="#problem-2">Problem 2: Follow the flag</a></li><li class="l3"><a href="#problem-3">Problem 3: The average that lost its fraction</a></li><li class="l3"><a href="#problem-4">Problem 4: Short circuit, long consequences</a></li><li class="l3"><a href="#problem-5">Problem 5: Three-number report</a></li><li class="l2"><a href="#verification-log">Verification log</a></li></ul></div></aside>
+</div>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

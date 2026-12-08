@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Practice Set C10 · C Course Library</title>
+<link rel="stylesheet" href="assets/style.css">
+
+</head>
+<body>
+<header class="topbar">
+  <button class="menu-btn" type="button" aria-controls="sidebar" aria-expanded="false" aria-label="Open course menu">&#9776;</button>
+  <a class="brand" href="index.html"><span class="logo">C</span> Course Library</a>
+  <div class="search"><input id="q" type="search" placeholder="Search the course…" autocomplete="off" aria-label="Search the course"><div id="results" class="results" hidden></div></div>
+</header>
+<div class="layout has-toc">
+<nav class="sidebar" id="sidebar" aria-label="Course"><ul><li><a href="index.html">Home</a></li><li><a href="profile.html">Course profile</a></li><li class="ch"><span class="chn">1</span><div><span class="cht">Introduction</span><span class="chlinks"><a href="ch01-guide.html">Guide</a><a href="ch01-practice.html">Practice</a><a href="ch01-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">2</span><div><span class="cht">Variables</span><span class="chlinks"><a href="ch02-guide.html">Guide</a><a href="ch02-practice.html">Practice</a><a href="ch02-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">3</span><div><span class="cht">Strings</span><span class="chlinks"><a href="ch03-guide.html">Guide</a><a href="ch03-practice.html">Practice</a><a href="ch03-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">4</span><div><span class="cht">Expressions</span><span class="chlinks"><a href="ch04-guide.html">Guide</a><a href="ch04-practice.html">Practice</a><a href="ch04-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">5</span><div><span class="cht">Control Flow</span><span class="chlinks"><a href="ch05-guide.html">Guide</a><a href="ch05-practice.html">Practice</a><a href="ch05-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">6</span><div><span class="cht">Pointers</span><span class="chlinks"><a href="ch06-guide.html">Guide</a><a href="ch06-practice.html">Practice</a><a href="ch06-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">7</span><div><span class="cht">Functions</span><span class="chlinks"><a href="ch07-guide.html">Guide</a><a href="ch07-practice.html">Practice</a><a href="ch07-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">8</span><div><span class="cht">Allocating Memory</span><span class="chlinks"><a href="ch08-guide.html">Guide</a><a href="ch08-practice.html">Practice</a><a href="ch08-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">9</span><div><span class="cht">Numbers and Casting</span><span class="chlinks"><a href="ch09-guide.html">Guide</a><a href="ch09-practice.html">Practice</a><a href="ch09-answers.html">Key</a></span></div></li><li class="ch open"><span class="chn">10</span><div><span class="cht">Standard I/O</span><span class="chlinks"><a href="ch10-guide.html">Guide</a><a href="ch10-practice.html" aria-current=page>Practice</a><a href="ch10-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">11</span><div><span class="cht">Low-Level I/O</span><span class="chlinks"><a href="ch11-guide.html">Guide</a><a href="ch11-practice.html">Practice</a><a href="ch11-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">12</span><div><span class="cht">Odds and Ends</span><span class="chlinks"><a href="ch12-guide.html">Guide</a><a href="ch12-practice.html">Practice</a><a href="ch12-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">A</span><div><span class="cht">Macros (Appendix A)</span><span class="chlinks"><a href="ch13-guide.html">Guide</a><a href="ch13-practice.html">Practice</a><a href="ch13-answers.html">Key</a></span></div></li></ul></nav>
+<main id="main">
+<header class="doc-head"><p class="kicker">Chapter 10 · Practice set</p><h1>Practice Set C10</h1><p class="subtitle">Standard I/O | Chapter 10 of Gorgo C for C++ Programmers</p><div class="doc-actions"><nav class="tabs" aria-label="Chapter materials"><a href="ch10-guide.html">Guide</a><a href="ch10-practice.html" aria-current=page>Practice set</a><a href="ch10-answers.html">Answer key</a></nav><a class="pdf-link" href="pdf/PS_C10_Standard_IO.pdf" download>Download PDF</a></div></header>
+<aside class="callout note"><p><strong>Remember: How to work this set.</strong> Five problems, one per level, easiest first, 40 points in total. Answer on paper before you touch a compiler. Every prediction has exactly one output when compiled with gcc -std=c11 -Wall -Wextra on x86-64 Linux; if your answer differs, the trace is wrong, not the machine.</p>
+</aside>
+<p>stdio is the layer between your program and the operating system: formatted output, formatted input, files, and buffering. This set drills snprintf truncation, scan sets, the newline that fgets keeps, and the overflow that sprintf cannot prevent.</p>
+<div class="table-wrap"><table><thead><tr><th>#</th><th>Level</th><th>Type</th><th>Skill tested</th><th>Points</th></tr></thead><tbody><tr><td>1</td><td>1</td><td>What does this print?</td><td>snprintf truncation and its return value</td><td>6</td></tr><tr><td>2</td><td>2</td><td>What does this print?</td><td>sscanf with a scan set</td><td>7</td></tr><tr><td>3</td><td>3</td><td>Where is the bug?</td><td>fgets keeps the newline</td><td>8</td></tr><tr><td>4</td><td>4</td><td>Where is the bug?</td><td>sprintf has no size limit</td><td>9</td></tr><tr><td>5</td><td>5</td><td>Write the program</td><td>scanf loop, width, EOF, stderr, formatting</td><td>10</td></tr></tbody></table></div>
+<h2 id="problems"><a class="anchor" href="#problems" aria-hidden="true">#</a>Problems</h2>
+<h4 id="problem-1"><a class="anchor" href="#problem-1" aria-hidden="true">#</a>Problem 1: What does this print? <span class="meta">Level 1 | 6 pts</span> <a class="see-answer" href="ch10-answers.html#problem-1">answer &rarr;</a></h4>
+<p>The buffer holds 8 bytes. Give the printed line exactly, and say what the return value of snprintf means here.</p>
+<div class="code code"><button class="copy" type="button" aria-label="Copy c source">Copy</button><pre><code>#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+
+int main(void) {
+    char buf[8];
+    int n = snprintf(buf, sizeof(buf), &quot;%s&quot;, &quot;Midnight&quot;);
+
+    printf(&quot;[%s] n=%d len=%zu\n&quot;, buf, n, strlen(buf));
+    return 0;
+}</code></pre></div>
+<h4 id="problem-2"><a class="anchor" href="#problem-2" aria-hidden="true">#</a>Problem 2: What does this print? <span class="meta">Level 2 | 7 pts</span> <a class="see-answer" href="ch10-answers.html#problem-2">answer &rarr;</a></h4>
+<p>Give the printed line and say what each conversion in the format string consumed.</p>
+<div class="code code"><button class="copy" type="button" aria-label="Copy c source">Copy</button><pre><code>#include &lt;stdio.h&gt;
+
+int main(void) {
+    char line[] = &quot;1984:Van Halen:8.5&quot;;
+    int year = 0;
+    char band[32] = {0};
+    double rating = 0.0;
+
+    int got = sscanf(line, &quot;%d:%31[^:]:%lf&quot;, &amp;year, band, &amp;rating);
+    printf(&quot;got=%d year=%d band=[%s] rating=%.1f\n&quot;, got, year, band, rating);
+    return 0;
+}</code></pre></div>
+<h4 id="problem-3"><a class="anchor" href="#problem-3" aria-hidden="true">#</a>Problem 3: Where is the bug? <span class="meta">Level 3 | 8 pts</span> <a class="see-answer" href="ch10-answers.html#problem-3">answer &rarr;</a></h4>
+<p>The user types quit and presses Enter. The program takes the else branch. Where is the bug, and what exactly does the program print?</p>
+<div class="code code"><button class="copy" type="button" aria-label="Copy c source">Copy</button><pre><code>#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+
+int main(void) {
+    char cmd[16];
+
+    fgets(cmd, sizeof(cmd), stdin);
+    if (strcmp(cmd, &quot;quit&quot;) == 0)
+        printf(&quot;bye\n&quot;);
+    else
+        printf(&quot;unknown command [%s]\n&quot;, cmd);
+    return 0;
+}</code></pre></div>
+<h4 id="input-on-standard-input"><a class="anchor" href="#input-on-standard-input" aria-hidden="true">#</a>Input on standard input</h4>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>quit</code></pre></div>
+<h4 id="problem-4"><a class="anchor" href="#problem-4" aria-hidden="true">#</a>Problem 4: Where is the bug? <span class="meta">Level 4 | 9 pts</span> <a class="see-answer" href="ch10-answers.html#problem-4">answer &rarr;</a></h4>
+<p>The program is meant to build a short label. Name the bug, quote the compiler warning, and describe what happens when the program runs under -fsanitize=address.</p>
+<div class="code code"><button class="copy" type="button" aria-label="Copy c source">Copy</button><pre><code>#include &lt;stdio.h&gt;
+
+int main(void) {
+    char tag[8];
+    sprintf(tag, &quot;Track %02d: %s&quot;, 3, &quot;La Bamba&quot;);
+    printf(&quot;%s\n&quot;, tag);
+    return 0;
+}</code></pre></div>
+<h4 id="problem-5"><a class="anchor" href="#problem-5" aria-hidden="true">#</a>Problem 5: Write the program <span class="meta">Level 5 | 10 pts</span> <a class="see-answer" href="ch10-answers.html#problem-5">answer &rarr;</a></h4>
+<p>Write a program that reads lines from standard input until end of file. Each line holds a name and an integer score. For every line print the name left justified in 8 columns, the score right justified in 3 columns, then one # per 10 points. Send the line warning: low score to standard error for any score below 60. At the end print the count and the average with one decimal.</p>
+<h4 id="input-on-standard-input-2"><a class="anchor" href="#input-on-standard-input-2" aria-hidden="true">#</a>Input on standard input</h4>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>Kim 92
+Rosa 58
+Ahmed 75</code></pre></div>
+<h4 id="expected-output-on-standard-output"><a class="anchor" href="#expected-output-on-standard-output" aria-hidden="true">#</a>Expected output on standard output</h4>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>Kim       92 #########
+Rosa      58 #####
+Ahmed     75 #######
+count=3 avg=75.0</code></pre></div>
+<h4 id="expected-on-standard-error"><a class="anchor" href="#expected-on-standard-error" aria-hidden="true">#</a>Expected on standard error</h4>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>warning: low score</code></pre></div>
+<h4 id="hints"><a class="anchor" href="#hints" aria-hidden="true">#</a>Hints</h4>
+<ul><li>A scanf loop of the form while (scanf(&quot;%31s %d&quot;, name, &amp;score) == 2) stops by itself at end of file.</li><li>The bar needs score / 10 # characters; use putchar in a small loop.</li><li>Standard error is a separate stream, so the warning does not appear in the captured standard output.</li><li>Guard the average against a count of zero.</li></ul>
+<aside class="callout tip"><p><strong>TIP.</strong> Compile your work with gcc -std=c11 -Wall -Wextra ps.c -o ps and read every warning. Worked answers, traces and the reference program are in PS_C10_Standard_IO_Key.pdf.</p>
+</aside>
+<nav class="prevnext"><a class="prev" href="ch09-practice.html"><small>Previous chapter</small>9. Numbers and Casting</a><a class="next" href="ch11-practice.html"><small>Next chapter</small>11. Low-Level I/O</a></nav>
+</main>
+<aside class="toc" aria-label="On this page"><div class="toc-inner"><p class="toc-h">On this page</p><ul><li class="l2"><a href="#problems">Problems</a></li><li class="l3"><a href="#problem-1">Problem 1: What does this print?</a></li><li class="l3"><a href="#problem-2">Problem 2: What does this print?</a></li><li class="l3"><a href="#problem-3">Problem 3: Where is the bug?</a></li><li class="l3"><a href="#problem-4">Problem 4: Where is the bug?</a></li><li class="l3"><a href="#problem-5">Problem 5: Write the program</a></li></ul></div></aside>
+</div>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Practice Set C12 · C Course Library</title>
+<link rel="stylesheet" href="assets/style.css">
+
+</head>
+<body>
+<header class="topbar">
+  <button class="menu-btn" type="button" aria-controls="sidebar" aria-expanded="false" aria-label="Open course menu">&#9776;</button>
+  <a class="brand" href="index.html"><span class="logo">C</span> Course Library</a>
+  <div class="search"><input id="q" type="search" placeholder="Search the course…" autocomplete="off" aria-label="Search the course"><div id="results" class="results" hidden></div></div>
+</header>
+<div class="layout has-toc">
+<nav class="sidebar" id="sidebar" aria-label="Course"><ul><li><a href="index.html">Home</a></li><li><a href="profile.html">Course profile</a></li><li class="ch"><span class="chn">1</span><div><span class="cht">Introduction</span><span class="chlinks"><a href="ch01-guide.html">Guide</a><a href="ch01-practice.html">Practice</a><a href="ch01-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">2</span><div><span class="cht">Variables</span><span class="chlinks"><a href="ch02-guide.html">Guide</a><a href="ch02-practice.html">Practice</a><a href="ch02-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">3</span><div><span class="cht">Strings</span><span class="chlinks"><a href="ch03-guide.html">Guide</a><a href="ch03-practice.html">Practice</a><a href="ch03-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">4</span><div><span class="cht">Expressions</span><span class="chlinks"><a href="ch04-guide.html">Guide</a><a href="ch04-practice.html">Practice</a><a href="ch04-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">5</span><div><span class="cht">Control Flow</span><span class="chlinks"><a href="ch05-guide.html">Guide</a><a href="ch05-practice.html">Practice</a><a href="ch05-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">6</span><div><span class="cht">Pointers</span><span class="chlinks"><a href="ch06-guide.html">Guide</a><a href="ch06-practice.html">Practice</a><a href="ch06-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">7</span><div><span class="cht">Functions</span><span class="chlinks"><a href="ch07-guide.html">Guide</a><a href="ch07-practice.html">Practice</a><a href="ch07-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">8</span><div><span class="cht">Allocating Memory</span><span class="chlinks"><a href="ch08-guide.html">Guide</a><a href="ch08-practice.html">Practice</a><a href="ch08-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">9</span><div><span class="cht">Numbers and Casting</span><span class="chlinks"><a href="ch09-guide.html">Guide</a><a href="ch09-practice.html">Practice</a><a href="ch09-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">10</span><div><span class="cht">Standard I/O</span><span class="chlinks"><a href="ch10-guide.html">Guide</a><a href="ch10-practice.html">Practice</a><a href="ch10-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">11</span><div><span class="cht">Low-Level I/O</span><span class="chlinks"><a href="ch11-guide.html">Guide</a><a href="ch11-practice.html">Practice</a><a href="ch11-answers.html">Key</a></span></div></li><li class="ch open"><span class="chn">12</span><div><span class="cht">Odds and Ends</span><span class="chlinks"><a href="ch12-guide.html">Guide</a><a href="ch12-practice.html" aria-current=page>Practice</a><a href="ch12-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">A</span><div><span class="cht">Macros (Appendix A)</span><span class="chlinks"><a href="ch13-guide.html">Guide</a><a href="ch13-practice.html">Practice</a><a href="ch13-answers.html">Key</a></span></div></li></ul></nav>
+<main id="main">
+<header class="doc-head"><p class="kicker">Chapter 12 · Practice set</p><h1>Practice Set C12</h1><p class="subtitle">Odds and Ends | Chapter 12 of the C course</p><div class="doc-actions"><nav class="tabs" aria-label="Chapter materials"><a href="ch12-guide.html">Guide</a><a href="ch12-practice.html" aria-current=page>Practice set</a><a href="ch12-answers.html">Answer key</a></nav><a class="pdf-link" href="pdf/PS_C12_Odds_and_Ends.pdf" download>Download PDF</a></div></header>
+<aside class="callout note"><p><strong>Remember: How to work this set.</strong> Five problems, easiest first, 40 points. Answer on paper before you touch a compiler. Every prediction has exactly one output with gcc - std=c11 -Wall -Wextra on x86-64 Linux; if yours differs, the trace is wrong, not the machine.</p>
+</aside>
+<p>Loose ends of the language: exit and atexit, tagged unions, a comparison callback whose arithmetic can overflow, and the single cleanup block that goto makes possible.</p>
+<div class="table-wrap"><table><thead><tr><th>#</th><th>Level</th><th>Type</th><th>Skill tested</th><th>Points</th></tr></thead><tbody><tr><td>1</td><td>1</td><td>What does this print?</td><td>atexit handlers run in reverse order, exit returns a status</td><td>6</td></tr><tr><td>2</td><td>2</td><td>What does this print?</td><td>tagged union walk and struct padding</td><td>7</td></tr><tr><td>3</td><td>3</td><td>Where is the bug?</td><td>comparator overflow: a-b versus (a&gt;b)-(a</td><td>8</td></tr><tr><td>4</td><td>4</td><td>Where is the bug?</td><td>an early return that never closes the file</td><td>9</td></tr><tr><td>5</td><td>5</td><td>Write the program</td><td>qsort comparator, strcmp tie break, goto cleanup</td><td>10</td></tr></tbody></table></div>
+<h2 id="problems"><a class="anchor" href="#problems" aria-hidden="true">#</a>Problems</h2>
+<h4 id="problem-1"><a class="anchor" href="#problem-1" aria-hidden="true">#</a>Problem 1: What does this print? <span class="meta">Level 1 | 6 pts</span> <a class="see-answer" href="ch12-answers.html#problem-1">answer &rarr;</a></h4>
+<p>Give the four lines in the order they appear, and the status the shell reports for the program.</p>
+<div class="code code"><button class="copy" type="button" aria-label="Copy c source">Copy</button><pre><code>#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+
+static void close_log(void)  { printf(&quot;log closed\n&quot;); }
+static void drop_cache(void) { printf(&quot;cache dropped\n&quot;); }
+
+static void finish(void) {
+    printf(&quot;finish\n&quot;);
+    exit(3);
+}
+
+int main(void) {
+    atexit(close_log);
+    atexit(drop_cache);
+    printf(&quot;main\n&quot;);
+    finish();
+    printf(&quot;unreachable\n&quot;);
+    return 0;
+}</code></pre></div>
+<h4 id="problem-2"><a class="anchor" href="#problem-2" aria-hidden="true">#</a>Problem 2: What does this print? <span class="meta">Level 2 | 7 pts</span> <a class="see-answer" href="ch12-answers.html#problem-2">answer &rarr;</a></h4>
+<p>Give all four lines. Assume int is 4 bytes, double is 8 bytes, and the enum is int sized with 4-byte alignment.</p>
+<div class="code code"><button class="copy" type="button" aria-label="Copy c source">Copy</button><pre><code>#include &lt;stdio.h&gt;
+
+enum kind { K_INT, K_RATIO, K_WORD };
+
+struct cell {
+    enum kind type;
+    union { int i; double d; char w[8]; } data;
+};
+
+static void show(const struct cell *c) {
+    switch (c-&gt;type) {
+        case K_INT:   printf(&quot;int %d\n&quot;, c-&gt;data.i); break;
+        case K_RATIO: printf(&quot;ratio %.2f\n&quot;, c-&gt;data.d); break;
+        case K_WORD:  printf(&quot;word %s\n&quot;, c-&gt;data.w); break;
+    }
+}
+
+int main(void) {
+    struct cell cells[3];
+
+    cells[0].type = K_INT;
+    cells[0].data.i = 1984;
+    cells[1].type = K_RATIO;
+    cells[1].data.d = 0.75;
+    cells[2].type = K_WORD;
+    snprintf(cells[2].data.w, sizeof cells[2].data.w, &quot;%s&quot;, &quot;Aha&quot;);
+
+    for (int i = 0; i &lt; 3; i++) show(&amp;cells[i]);
+    printf(&quot;%zu %zu\n&quot;, sizeof(struct cell), sizeof(cells[0].data));
+    return 0;
+}</code></pre></div>
+<h4 id="problem-3"><a class="anchor" href="#problem-3" aria-hidden="true">#</a>Problem 3: Where is the bug? <span class="meta">Level 3 | 8 pts</span> <a class="see-answer" href="ch12-answers.html#problem-3">answer &rarr;</a></h4>
+<p>The program is supposed to print the four scores in ascending order. Quote the sanitizer line that names the arithmetic fault, give the order that is actually printed, and give the one-line replacement for the return statement.</p>
+<div class="code code"><button class="copy" type="button" aria-label="Copy c source">Copy</button><pre><code>#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+#include &lt;limits.h&gt;
+
+struct rec { const char *name; int score; };
+
+static int by_score(const void *a, const void *b) {
+    const struct rec *x = a;
+    const struct rec *y = b;
+    return x-&gt;score - y-&gt;score;
+}
+
+int main(void) {
+    struct rec v[] = {
+        { &quot;max&quot;,  INT_MAX },
+        { &quot;neg&quot;,  -5 },
+        { &quot;min&quot;,  INT_MIN },
+        { &quot;zero&quot;, 0 },
+    };
+    int n = (int)(sizeof v / sizeof v[0]);
+
+    qsort(v, (size_t)n, sizeof v[0], by_score);
+    for (int i = 0; i &lt; n; i++) printf(&quot;%d %s\n&quot;, v[i].score, v[i].name);
+    return 0;
+}</code></pre></div>
+<h4 id="problem-4"><a class="anchor" href="#problem-4" aria-hidden="true">#</a>Problem 4: Where is the bug? <span class="meta">Level 4 | 9 pts</span> <a class="see-answer" href="ch12-answers.html#problem-4">answer &rarr;</a></h4>
+<p>conf.txt holds three lines and the third one is malformed, so load returns -1 after printing bad line. Quote the leak report, say which allocation it names, and show the cleanup block that goto would reach.</p>
+<div class="code code"><button class="copy" type="button" aria-label="Copy c source">Copy</button><pre><code>#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+#include &lt;string.h&gt;
+
+#define MAX_ROWS 4
+
+struct row { char key[16]; int value; };
+
+static int load(const char *path, struct row *rows, int max) {
+    FILE *f = fopen(path, &quot;r&quot;);
+    if (f == NULL) { perror(&quot;fopen&quot;); return -1; }
+
+    char line[64];
+    int n = 0;
+    while (fgets(line, sizeof line, f) != NULL) {
+        char *copy = malloc(strlen(line) + 1);
+        if (copy == NULL) { fclose(f); return -1; }
+        strcpy(copy, line);
+
+        if (n == max) {
+            fprintf(stderr, &quot;too many rows\n&quot;);
+            return -1;                      /* copy leaked, f left open */
+        }
+        if (sscanf(copy, &quot;%15s %d&quot;, rows[n].key, &amp;rows[n].value) != 2) {
+            fprintf(stderr, &quot;bad line: %s&quot;, copy);
+            return -1;                      /* copy leaked, f left open */
+        }
+        free(copy);
+        n++;
+    }
+    fclose(f);
+    return n;
+}
+
+int main(void) {
+    struct row rows[MAX_ROWS];
+    int n = load(&quot;conf.txt&quot;, rows, MAX_ROWS);
+
+    if (n &lt; 0) { printf(&quot;load failed\n&quot;); return 1; }
+    for (int i = 0; i &lt; n; i++) printf(&quot;%s=%d\n&quot;, rows[i].key, rows[i].value);
+    return 0;
+}</code></pre></div>
+<h4 id="problem-5"><a class="anchor" href="#problem-5" aria-hidden="true">#</a>Problem 5: Write the program <span class="meta">Level 5 | 10 pts</span> <a class="see-answer" href="ch12-answers.html#problem-5">answer &rarr;</a></h4>
+<p>Write a program that reads lines of the form name score from standard input until end of file, copies each name into memory you allocate, and keeps the records in an array that grows with realloc. Sort them with qsort by score from high to low and, when scores are equal, by name in ascending order with strcmp. Print rank. name score starting at rank 1. Free every allocation before returning, and send every allocation failure to one cleanup label that frees whatever was already allocated and returns 1.</p>
+<h4 id="input-on-standard-input"><a class="anchor" href="#input-on-standard-input" aria-hidden="true">#</a>Input on standard input</h4>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>Rosa 88
+Kim 95
+Ahmed 88
+Lena 70</code></pre></div>
+<h4 id="expected-output-on-standard-output"><a class="anchor" href="#expected-output-on-standard-output" aria-hidden="true">#</a>Expected output on standard output</h4>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>1. Kim 95
+2. Ahmed 88
+3. Rosa 88
+4. Lena 70</code></pre></div>
+<p><strong>Exit status</strong> 0</p>
+<h4 id="hints"><a class="anchor" href="#hints" aria-hidden="true">#</a>Hints</h4>
+<ul><li>A struct with a char *name and an int score keeps the records together.</li><li>Grow the array with realloc when it fills up, and copy each name with malloc plus strcpy, or strdup.</li><li>The comparator receives pointers to the records, so cast to struct record *.</li><li>For equal scores return strcmp of the two names; otherwise return a negative number when the left score is larger.</li><li>On failure goto cleanup; cleanup frees each name that was stored, then the array.</li></ul>
+<aside class="callout tip"><p><strong>TIP.</strong> Compile your work with gcc -std=c11 -Wall -Wextra ps.c -o ps and read every warning. Worked answers, traces and the reference program are in PS_C12_Odds_and_Ends_Key.pdf.</p>
+</aside>
+<nav class="prevnext"><a class="prev" href="ch11-practice.html"><small>Previous chapter</small>11. Low-Level I/O</a><a class="next" href="ch13-practice.html"><small>Next chapter</small>A. Macros (Appendix A)</a></nav>
+</main>
+<aside class="toc" aria-label="On this page"><div class="toc-inner"><p class="toc-h">On this page</p><ul><li class="l2"><a href="#problems">Problems</a></li><li class="l3"><a href="#problem-1">Problem 1: What does this print?</a></li><li class="l3"><a href="#problem-2">Problem 2: What does this print?</a></li><li class="l3"><a href="#problem-3">Problem 3: Where is the bug?</a></li><li class="l3"><a href="#problem-4">Problem 4: Where is the bug?</a></li><li class="l3"><a href="#problem-5">Problem 5: Write the program</a></li></ul></div></aside>
+</div>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

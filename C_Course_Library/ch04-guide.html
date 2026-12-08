@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C Study Guide, Chapter 4: Expressions · C Course Library</title>
+<link rel="stylesheet" href="assets/style.css">
+
+</head>
+<body>
+<header class="topbar">
+  <button class="menu-btn" type="button" aria-controls="sidebar" aria-expanded="false" aria-label="Open course menu">&#9776;</button>
+  <a class="brand" href="index.html"><span class="logo">C</span> Course Library</a>
+  <div class="search"><input id="q" type="search" placeholder="Search the course…" autocomplete="off" aria-label="Search the course"><div id="results" class="results" hidden></div></div>
+</header>
+<div class="layout has-toc">
+<nav class="sidebar" id="sidebar" aria-label="Course"><ul><li><a href="index.html">Home</a></li><li><a href="profile.html">Course profile</a></li><li class="ch"><span class="chn">1</span><div><span class="cht">Introduction</span><span class="chlinks"><a href="ch01-guide.html">Guide</a><a href="ch01-practice.html">Practice</a><a href="ch01-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">2</span><div><span class="cht">Variables</span><span class="chlinks"><a href="ch02-guide.html">Guide</a><a href="ch02-practice.html">Practice</a><a href="ch02-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">3</span><div><span class="cht">Strings</span><span class="chlinks"><a href="ch03-guide.html">Guide</a><a href="ch03-practice.html">Practice</a><a href="ch03-answers.html">Key</a></span></div></li><li class="ch open"><span class="chn">4</span><div><span class="cht">Expressions</span><span class="chlinks"><a href="ch04-guide.html" aria-current=page>Guide</a><a href="ch04-practice.html">Practice</a><a href="ch04-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">5</span><div><span class="cht">Control Flow</span><span class="chlinks"><a href="ch05-guide.html">Guide</a><a href="ch05-practice.html">Practice</a><a href="ch05-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">6</span><div><span class="cht">Pointers</span><span class="chlinks"><a href="ch06-guide.html">Guide</a><a href="ch06-practice.html">Practice</a><a href="ch06-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">7</span><div><span class="cht">Functions</span><span class="chlinks"><a href="ch07-guide.html">Guide</a><a href="ch07-practice.html">Practice</a><a href="ch07-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">8</span><div><span class="cht">Allocating Memory</span><span class="chlinks"><a href="ch08-guide.html">Guide</a><a href="ch08-practice.html">Practice</a><a href="ch08-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">9</span><div><span class="cht">Numbers and Casting</span><span class="chlinks"><a href="ch09-guide.html">Guide</a><a href="ch09-practice.html">Practice</a><a href="ch09-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">10</span><div><span class="cht">Standard I/O</span><span class="chlinks"><a href="ch10-guide.html">Guide</a><a href="ch10-practice.html">Practice</a><a href="ch10-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">11</span><div><span class="cht">Low-Level I/O</span><span class="chlinks"><a href="ch11-guide.html">Guide</a><a href="ch11-practice.html">Practice</a><a href="ch11-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">12</span><div><span class="cht">Odds and Ends</span><span class="chlinks"><a href="ch12-guide.html">Guide</a><a href="ch12-practice.html">Practice</a><a href="ch12-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">A</span><div><span class="cht">Macros (Appendix A)</span><span class="chlinks"><a href="ch13-guide.html">Guide</a><a href="ch13-practice.html">Practice</a><a href="ch13-answers.html">Key</a></span></div></li></ul></nav>
+<main id="main">
+<header class="doc-head"><p class="kicker">Chapter 4 · Guide</p><h1>C Study Guide, Chapter 4: Expressions</h1><p class="subtitle">Operators, integer arithmetic, truth as int, bit flags, precedence. Every program compiled with gcc -Wall -Wextra and run; output boxes are real.</p><div class="doc-actions"><nav class="tabs" aria-label="Chapter materials"><a href="ch04-guide.html" aria-current=page>Guide</a><a href="ch04-practice.html">Practice set</a><a href="ch04-answers.html">Answer key</a></nav><a class="pdf-link" href="pdf/C_G04_Expressions.pdf" download>Download PDF</a></div></header>
+<h2 id="what-this-chapter-teaches-and-why-it-matters"><a class="anchor" href="#what-this-chapter-teaches-and-why-it-matters" aria-hidden="true">#</a>What this chapter teaches, and why it matters</h2>
+<p>Chapter 4 is where the machine shows through the syntax. In C an expression is a small machine instruction with a type attached, and three facts drive everything:</p>
+<ul><li><strong>The result type decides the value.</strong> <code>17 / 5</code> is <code>3</code> because both operands are <code>int</code>; <code>17.0 / 5</code> is <code>3.4</code>.</li><li><strong>Truth is an <code>int</code>.</strong> Comparisons and <code>&amp;&amp; || !</code> produce exactly <code>1</code> or <code>0</code>, and any nonzero value is true. There is no built-in <code>bool</code> without <code>&lt;stdbool.h&gt;</code>.</li><li><strong>Bits are addressable.</strong> <code>&amp; | ^ ~ &lt;&lt; &gt;&gt;</code> work on the representation, which is how C packs many flags into one integer and why C is full of <code>1 &lt;&lt; n</code>.</li></ul>
+<p>Everything later depends on this: pointer arithmetic is address arithmetic with a type attached, <code>if (p)</code> works only because truth is &quot;nonzero&quot;, and bit masks come back in file modes and hardware registers. Ask two questions of any expression: <strong>what is its type</strong>, and <strong>is it defined</strong>? If you cannot answer both, add parentheses and split it into statements until you can.</p>
+<h2 id="1-assignment-is-an-expression"><a class="anchor" href="#1-assignment-is-an-expression" aria-hidden="true">#</a>1. Assignment is an expression</h2>
+<p><code>a = b</code> is an expression whose value is the value stored, so chains work and assignment can sit inside a condition. The chain runs right to left: the inner assignment produces a value, which becomes the right operand of the next.</p>
+<div class="code code"><button class="copy" type="button" aria-label="Copy c source">Copy</button><pre><code>#include &lt;stdio.h&gt;
+int main(void) {
+    int a, b, c;
+    a = b = c = 1980;                /* right to left: c, then b, then a */
+    printf(&quot;a=%d b=%d c=%d\n&quot;, a, b, c);
+    int x, y;
+    x = (y = 7) + 1;                 /* y = 7 yields 7, so x = 8 */
+    printf(&quot;x=%d y=%d\n&quot;, x, y);
+    int ch, count = 0;
+    while ((ch = getchar()) != &#x27;\n&#x27; &amp;&amp; ch != EOF)   /* assign and test */
+        count++;
+    printf(&quot;read %d chars before newline\n&quot;, count);
+    return 0;
+}</code></pre></div>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>a=1980 b=1980 c=1980
+x=8 y=7
+read 4 chars before newline</code></pre></div>
+<p>The <code>while ((ch = getchar()) != &#x27;\n&#x27;)</code> form is the idiom you will meet constantly. The parentheses are required because <code>!=</code> binds tighter than <code>=</code>; without them, <code>ch = getchar() !=</code> <code>&#x27;\n&#x27;</code> would store 0 or 1 into <code>ch</code>.</p>
+<div class="code code"><button class="copy" type="button" aria-label="Copy c source">Copy</button><pre><code>#include &lt;stdio.h&gt;
+int main(void) {
+    int x = 0;
+    if (x = 5) printf(&quot;This always runs. x is now %d\n&quot;, x);
+    return 0;
+}</code></pre></div>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>This always runs. x is now 5</code></pre></div>
+<div class="code code-bad"><button class="copy" type="button" aria-label="Copy buggy code">Copy</button><pre><code>$ gcc -Wall -Wextra ...
+t.c: In function ‘main’:
+t.c:5:9: warning: suggest parentheses around assignment used as truth value [-Wparentheses]
+    5 |     if (x = 5) printf(&quot;This always runs. x is now %d\n&quot;, x);</code></pre></div>
+<aside class="callout trap"><p><strong>TRAP. <code>=</code> assigns, <code>==</code> compares.</strong> <code>if (x = 5)</code> stores 5 into <code>x</code> and then tests 5, which is nonzero, so the branch always runs. The program above built and printed its line; gcc&#x27;s <code>-</code> <code>Wall</code> warning is quoted under it, but a warning is not an error unless you make it one. Write <code>if (5 == x)</code> (a &quot;Yoda condition&quot;) so the typo cannot compile, or build with <code>-Wall -Werror</code>.</p>
+</aside>
+<h2 id="2-arithmetic-truncation-toward-zero-and-the-sign-of"><a class="anchor" href="#2-arithmetic-truncation-toward-zero-and-the-sign-of" aria-hidden="true">#</a>2. Arithmetic: truncation toward zero, and the sign of %</h2>
+<div class="table-wrap"><table><thead><tr><th>Operator</th><th>Operation</th><th>Example</th><th>Result</th></tr></thead><tbody><tr><td><code>+</code> <code>-</code> <code>*</code></td><td>add, subtract, multiply</td><td><code>3 + 4</code>, <code>10 - 3</code>, <code>6 * 7</code></td><td>7, 7, 42</td></tr><tr><td><code>/</code></td><td>division</td><td><code>17 / 5</code></td><td>3 (not 3.4)</td></tr><tr><td><code>%</code></td><td>remainder</td><td><code>17 % 5</code></td><td>2</td></tr></tbody></table></div>
+<div class="code code"><button class="copy" type="button" aria-label="Copy c source">Copy</button><pre><code>#include &lt;stdio.h&gt;
+int main(void) {
+    printf(&quot;17 / 5   = %d\n&quot;, 17 / 5);
+    printf(&quot;-17 / 5  = %d\n&quot;, -17 / 5);
+    printf(&quot;17.0 / 5 = %f\n&quot;, 17.0 / 5);
+    printf(&quot;(double)17 / 5 = %f\n&quot;, (double)17 / 5);
+    int a = -17, b = 5;
+    printf(&quot;%d %% %d = %d   %d / %d = %d\n&quot;, a, b, a % b, a, b, a / b);
+    printf(&quot;check q*b+r = %d\n&quot;, (a / b) * b + a % b);
+    return 0;
+}</code></pre></div>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>17 / 5   = 3
+-17 / 5  = -3
+17.0 / 5 = 3.400000
+(double)17 / 5 = 3.400000
+-17 % 5 = -2   -17 / 5 = -3
+check q*b+r = -17</code></pre></div>
+<p>Two rules cover every row. <strong>Division truncates toward zero</strong>, so <code>-17 / 5</code> is <code>-3</code> (it drops the .4), not <code>-4</code>. <strong>The remainder takes the sign of the left operand</strong>, so <code>-17 % 5</code> is <code>-2</code> while <code>17 % -5</code> is <code>+2</code>. The last line proves the identity <code>a == (a / b) * b + a % b</code>, the fastest check on a result you are unsure of.</p>
+<aside class="callout wut"><p><strong>WUT. <code>%</code> is the remainder operator, not modulo.</strong> For positive operands they agree, so the name rarely matters until it does. Mathematically, modulo always returns a non-negative result for a positive modulus; C preserves the sign of the dividend, so <code>-17 % 5</code> is <code>-2</code>, not <code>3</code>. If you need a true modulo (hashing, ring buffers, clock arithmetic), write <code>r &lt; 0 ? r + m : r</code> yourself, as the night-before card shows.</p>
+</aside>
+<h2 id="3-comparison-and-logic-results-are-exactly-1-or-0"><a class="anchor" href="#3-comparison-and-logic-results-are-exactly-1-or-0" aria-hidden="true">#</a>3. Comparison and logic: results are exactly 1 or 0</h2>
+<div class="table-wrap"><table><thead><tr><th>a</th><th>b</th><th><code>a &amp;&amp; b</code></th><th><code>a || b</code></th><th><code>!a</code></th></tr></thead><tbody><tr><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td></tr><tr><td>0</td><td>nonzero</td><td>0</td><td>1</td><td>1</td></tr><tr><td>nonzero</td><td>0</td><td>0</td><td>1</td><td>0</td></tr><tr><td>nonzero</td><td>nonzero</td><td>1</td><td>1</td><td>0</td></tr></tbody></table></div>
+<p>Operators: <code>== != &lt; &gt; &lt;= &gt;=</code> compare; <code>&amp;&amp;</code> is AND, <code>||</code> is OR, <code>!</code> is NOT. Both logical operators <strong>normalize</strong>: <code>5 &amp;&amp; 3</code> is 1, not 3, and both <strong>short-circuit</strong>.</p>
+<div class="code code"><button class="copy" type="button" aria-label="Copy c source">Copy</button><pre><code>#include &lt;stdio.h&gt;
+int main(void) {
+    printf(&quot;(10 &gt; 5) = %d   (10 &lt; 5) = %d\n&quot;, 10 &gt; 5, 10 &lt; 5);
+    printf(&quot;5 &amp;&amp; 3 = %d  5 || 0 = %d  !5 = %d\n&quot;, 5 &amp;&amp; 3, 5 || 0, !5);
+    int calls = 0, zero = 0, one = 1;
+    if (zero &amp;&amp; ++calls) printf(&quot;never\n&quot;);
+    if (one || ++calls) printf(&quot;skipped again\n&quot;);
+    printf(&quot;after both tests, calls = %d\n&quot;, calls);
+    int *p = NULL;
+    if (p != NULL &amp;&amp; *p &gt; 0) printf(&quot;safe, not taken\n&quot;);
+    printf(&quot;!!0 = %d  !!7 = %d\n&quot;, !!0, !!7);
+    return 0;
+}</code></pre></div>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>(10 &gt; 5) = 1   (10 &lt; 5) = 0
+5 &amp;&amp; 3 = 1  5 || 0 = 1  !5 = 0
+skipped again
+after both tests, calls = 0
+!!0 = 0  !!7 = 1</code></pre></div>
+<p>The <code>calls</code> counter stays at 0 through both tests, which proves the right operand was never evaluated. That is what makes <code>p != NULL &amp;&amp; *p &gt; 0</code> safe, and why <code>n != 0 &amp;&amp; 10 / n &gt; 2</code> cannot divide by zero. The last line is the <code>!!</code> idiom: the inner <code>!</code> makes any nonzero value 0, the outer one flips it back, giving a clean 0 or 1 when a value must be exactly that.</p>
+<aside class="callout tip"><p><strong>TIP.</strong> Use parentheses when you mix <code>&amp;&amp;</code> and <code>||</code>. <code>a || (b &amp;&amp; c)</code> and <code>a || b &amp;&amp; c</code> mean the same thing, but only one of them is obvious to the next reader.</p>
+</aside>
+<aside class="callout tip"><p><strong>TIP. Any nonzero value is true:</strong> 42, <code>&#x27;A&#x27;</code>, -1, a non-null pointer. Only 0 (and <code>NULL</code>, which is 0) is false. That is why <code>if (ptr)</code> and <code>if (ptr != NULL)</code> are the same test.</p>
+</aside>
+<h2 id="4-there-is-no-built-in-bool"><a class="anchor" href="#4-there-is-no-built-in-bool" aria-hidden="true">#</a>4. There is no built-in bool</h2>
+<p>C uses <code>int</code>, with 0 false and anything nonzero true. <code>_Bool</code> (C99) and <code>&lt;stdbool.h&gt;</code> give you <code>bool</code>, <code>true</code> and <code>false</code> as macros. One difference matters: assigning any nonzero value to a <code>_Bool</code> stores exactly 1.</p>
+<div class="code code"><button class="copy" type="button" aria-label="Copy c source">Copy</button><pre><code>#include &lt;stdio.h&gt;
+#include &lt;stdbool.h&gt;
+int main(void) {
+    bool is_valid = true, also = 42;      /* 42 is stored as 1 */
+    printf(&quot;is_valid=%d also=%d sizeof(bool)=%zu\n&quot;, is_valid, also, sizeof(bool));
+    if (is_valid) printf(&quot;All aboard the Crazy Train!\n&quot;);
+    return 0;
+}</code></pre></div>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>is_valid=1 also=1 sizeof(bool)=1
+All aboard the Crazy Train!</code></pre></div>
+<h2 id="5-bitwise-operators-working-on-the-representation"><a class="anchor" href="#5-bitwise-operators-working-on-the-representation" aria-hidden="true">#</a>5. Bitwise operators: working on the representation</h2>
+<p><code>&amp; | ^ ~</code> are the bit-level cousins of <code>&amp;&amp; || !</code>: they apply the operation to each bit position instead of to the whole value&#x27;s truth. <code>&lt;&lt;</code> and <code>&gt;&gt;</code> are shifts only, never stream I/O.</p>
+<div class="table-wrap"><table><thead><tr><th>Operator</th><th>Operation</th><th>Example</th><th>Result</th></tr></thead><tbody><tr><td><code>&amp;</code></td><td>AND</td><td><code>0xF0 &amp; 0x3C</code></td><td><code>0x30</code></td></tr><tr><td><code>|</code></td><td>OR</td><td><code>0xF0 | 0x0F</code></td><td><code>0xFF</code></td></tr><tr><td><code>^</code></td><td>XOR</td><td><code>0xFF ^ 0x0F</code></td><td><code>0xF0</code></td></tr><tr><td><code>~</code></td><td>NOT</td><td><code>~0x00</code></td><td>all ones, prints -1</td></tr><tr><td><code>&lt;&lt;</code> <code>&gt;&gt;</code></td><td>shift</td><td><code>1 &lt;&lt; 3</code>, <code>16 &gt;&gt; 2</code></td><td>8, 4</td></tr></tbody></table></div>
+<div class="code code"><button class="copy" type="button" aria-label="Copy c source">Copy</button><pre><code>#include &lt;stdio.h&gt;
+static void bits8(unsigned char v) {
+    for (int i = 7; i &gt;= 0; i--) putchar((v &gt;&gt; i) &amp; 1 ? &#x27;1&#x27; : &#x27;0&#x27;);
+}
+int main(void) {
+    unsigned char x = 6, y = &#x27;C&#x27;;
+    printf(&quot;x     = %3d  &quot;, x); bits8(x); printf(&quot;\n&quot;);
+    printf(&quot;y     = %3d  &quot;, y); bits8(y); printf(&quot;\n&quot;);
+    printf(&quot;x &amp; y = %3d  &quot;, (unsigned char)(x &amp; y)); bits8(x &amp; y); printf(&quot;\n&quot;);
+    printf(&quot;x | y = %3d  &quot;, (unsigned char)(x | y)); bits8(x | y); printf(&quot;  &#x27;G&#x27;\n&quot;);
+    printf(&quot;x ^ y = %3d  &quot;, (unsigned char)(x ^ y)); bits8(x ^ y); printf(&quot;  &#x27;E&#x27;\n&quot;);
+    printf(&quot;x &lt;&lt; 2 = %3d &quot;, x &lt;&lt; 2); bits8(x &lt;&lt; 2); printf(&quot;\n&quot;);
+    return 0;
+}</code></pre></div>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>x     =   6  00000110
+y     =  67  01000011
+x &amp; y =   2  00000010
+x | y =  71  01000111  &#x27;G&#x27;
+x ^ y =  69  01000101  &#x27;E&#x27;
+x &lt;&lt; 2 =  24 00011000</code></pre></div>
+<p><code>x</code> is <code>00000110</code> (bits 1 and 2), <code>y</code> is <code>01000011</code> (ASCII 67, bits 0, 1 and 6). AND keeps a bit only where both have one, giving <code>00000010</code> = 2. OR keeps a bit where either has one (<code>01000111</code> = 71); XOR keeps it where exactly one has one, so bit 1 clears (<code>01000101</code> = 69). Shifting left by 2 moves bits 1 and 2 up to 3 and 4: <code>00011000</code> = 24.</p>
+<aside class="callout tip"><p><strong>TIP.</strong> Build masks by shifting a 1 into place: <code>(1 &lt;&lt; n)</code> says which bit you mean far more clearly than a raw hex constant, and it stays right if the field moves. Give every flag and mask a name (<code>const int</code> at file scope or a <code>#define</code>) instead of scattering <code>0x04</code> through the code.</p>
+</aside>
+<h3 id="flags-and-a-packed-field"><a class="anchor" href="#flags-and-a-packed-field" aria-hidden="true">#</a>Flags and a packed field</h3>
+<p>Set <code>|=</code>, clear <code>&amp;= ~</code>, toggle <code>^=</code>, test <code>&amp;</code>. A <strong>mask</strong> selects a range: to get n ones, take <code>1 &lt;&lt; n</code> and subtract 1, because the borrow turns <code>10000000</code> into <code>01111111</code>. Shift that into position, AND to read, shift back down. The program below packs three flags in bits 0 to 2 and a temperature in bits 3 to 9.</p>
+<div class="code code"><button class="copy" type="button" aria-label="Copy c source">Copy</button><pre><code>#include &lt;stdio.h&gt;
+const int FLAG_HOT = 1 &lt;&lt; 0, FLAG_LIKE_HOT = 1 &lt;&lt; 1, FLAG_CAN_GO_ON = 1 &lt;&lt; 2;
+const int MASK_TEMPERATURE = ((1 &lt;&lt; 7) - 1) &lt;&lt; 3;   /* 7 bits from bit 3 */
+static void bits12(unsigned v) {
+    for (int i = 11; i &gt;= 0; i--) putchar((v &gt;&gt; i) &amp; 1 ? &#x27;1&#x27; : &#x27;0&#x27;);
+}
+int main(void) {
+    int s = FLAG_HOT | FLAG_CAN_GO_ON | (101 &lt;&lt; 3);
+    printf(&quot;0x%03X  &quot;, s); bits12((unsigned)s);
+    printf(&quot;  temp %3d  %s\n&quot;, (s &amp; MASK_TEMPERATURE) &gt;&gt; 3, (s &amp; FLAG_HOT) ? &quot;hot&quot; : &quot;fine&quot;);
+    s &amp;= ~FLAG_CAN_GO_ON;                    /* clear bit 2, nothing else */
+    printf(&quot;0x%03X  &quot;, s); bits12((unsigned)s);
+    printf(&quot;  temp %3d  %s\n&quot;, (s &amp; MASK_TEMPERATURE) &gt;&gt; 3, (s &amp; FLAG_HOT) ? &quot;hot&quot; : &quot;fine&quot;);
+    return 0;
+}</code></pre></div>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>0x32D  001100101101  temp 101  hot
+0x329  001100101001  temp 101  hot</code></pre></div>
+<p>The binary column is the whole idea: bits 0 to 2 are flags, bits 3 to 9 the temperature, and they never interfere because each operation is confined to its own bits. Clearing <code>FLAG_CAN_GO_ON</code> subtracts 4 and changes nothing else: three booleans plus a 0..127 number fit in one 12-bit integer.</p>
+<aside class="callout trap"><p><strong>TRAP. <code>&amp;</code>, <code>^</code> and <code>|</code> bind looser than <code>==</code>.</strong> <code>if (status &amp; 0x04 == 0x04)</code> parses as <code>status &amp;</code> <code>(0x04 == 0x04)</code>, which is <code>status &amp; 1</code>: it tests bit 0, not bit 2. Write <code>if ((status &amp; 0x04) ==</code> <code>0x04)</code>. The buggy version is right only by accident on some inputs, which is the worst kind of bug.</p>
+</aside>
+<h2 id="6-compound-assignment-and"><a class="anchor" href="#6-compound-assignment-and" aria-hidden="true">#</a>6. Compound assignment, ++ and --</h2>
+<p><code>a += b</code> means <code>a = a + b</code>, and the same holds for <code>-= *= /= %=</code> and for every bitwise operator (<code>&amp;=</code> <code>|= ^= &lt;&lt;= &gt;&gt;=</code>). <code>++x</code> and <code>x++</code> both add 1, but they yield different values.</p>
+<div class="code code"><button class="copy" type="button" aria-label="Copy c source">Copy</button><pre><code>#include &lt;stdio.h&gt;
+int main(void) {
+    int total = 100;
+    total += 50; total -= 20; total *= 2;
+    printf(&quot;100 +50 -20 *2 = %d\n&quot;, total);
+    int x = 5;
+    int a = ++x;                 /* prefix: increment, yield the new value */
+    printf(&quot;after ++x: x=%d a=%d\n&quot;, x, a);
+    int b = x++;                 /* postfix: yield the old value, then increment */
+    printf(&quot;after x++: x=%d b=%d\n&quot;, x, b);
+    return 0;
+}</code></pre></div>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>100 +50 -20 *2 = 260
+after ++x: x=6 a=6
+after x++: x=7 b=6</code></pre></div>
+<p>In a statement by itself <code>x++;</code> and <code>++x;</code> do the same thing; the difference only exists when the value is used.</p>
+<aside class="callout trap"><p><strong>TRAP. Never modify one variable twice in the same expression.</strong> <code>i++ + ++i</code> has no defined value: the compiler may evaluate the operands in any order, so it may read the old <code>i</code> twice or the new one twice. The program below compiled, gcc&#x27;s <code>-Wsequence-point</code> warning is quoted under it, and it printed a number anyway, which is exactly the problem: there is no correct output to check against.</p>
+</aside>
+<div class="code code"><button class="copy" type="button" aria-label="Copy c source">Copy</button><pre><code>#include &lt;stdio.h&gt;
+int main(void) {
+    int i = 3;
+    int result = i++ + ++i;      /* UNDEFINED BEHAVIOUR */
+    printf(&quot;i=%d result=%d\n&quot;, i, result);
+    return 0;
+}</code></pre></div>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>i=5 result=8</code></pre></div>
+<div class="code code-bad"><button class="copy" type="button" aria-label="Copy buggy code">Copy</button><pre><code>$ gcc -Wall -Wextra ...
+t.c: In function ‘main’:
+t.c:5:24: warning: operation on ‘i’ may be undefined [-Wsequence-point]</code></pre></div>
+<aside class="callout tip"><p><strong>TIP.</strong> Need two changes? Use two statements. <code>i++; j = i;</code> is defined, readable, and optimizes to the same machine code. Undefined behaviour is not a performance feature; it is a licence for the optimizer to assume the situation never happens.</p>
+</aside>
+<h2 id="7-the-ternary-operator"><a class="anchor" href="#7-the-ternary-operator" aria-hidden="true">#</a>7. The ternary operator</h2>
+<div class="code code"><button class="copy" type="button" aria-label="Copy c source">Copy</button><pre><code>#include &lt;stdio.h&gt;
+int main(void) {
+    int volume = 11;
+    const char *verdict = (volume &gt; 10) ? &quot;Loco&quot; : &quot;Tranquilo&quot;;
+    printf(&quot;Volume %d: %s\n&quot;, volume, verdict);
+    for (int track = 1; track &lt;= 3; track++)
+        printf(&quot;Track %d is %s\n&quot;, track, (track % 2 == 0) ? &quot;even&quot; : &quot;odd&quot;);
+    return 0;
+}</code></pre></div>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>Volume 11: Loco
+Track 1 is odd
+Track 2 is even
+Track 3 is odd</code></pre></div>
+<aside class="callout tip"><p><strong>TIP.</strong> The ternary is for short value selection, because it is an expression and can be assigned, printed or passed. If either branch is itself a condition, or has side effects, use <code>if/else</code>. Both branches are converted to a common type, so <code>x ? 1 : 2.5</code> is a <code>double</code> even when <code>x</code> is true.</p>
+</aside>
+<aside class="callout trap"><p><strong>TRAP.</strong> <code>?:</code> sits just above assignment, so <code>flag ? a = 1 : a = 2</code> does not even parse. Parenthesize the whole ternary when you nest one inside an expression, and avoid nesting ternaries in the first place: <code>a ? b : c ? d : e</code> is right-associative and reads badly.</p>
+</aside>
+<h2 id="8-precedence-in-one-table"><a class="anchor" href="#8-precedence-in-one-table" aria-hidden="true">#</a>8. Precedence, in one table</h2>
+<div class="table-wrap"><table><thead><tr><th>#</th><th>Operators</th><th>Assoc</th><th>#</th><th>Operators</th><th>Assoc</th></tr></thead><tbody><tr><td>1</td><td><code>() [] -&gt; .</code></td><td>left</td><td>9</td><td><code>^</code></td><td>left</td></tr><tr><td>2</td><td><code>! ~ ++ -- + - * &amp; (type) sizeof</code></td><td>right</td><td>10</td><td><code>|</code></td><td>left</td></tr><tr><td>3</td><td><code>* / %</code></td><td>left</td><td>11</td><td><code>&amp;&amp;</code></td><td>left</td></tr><tr><td>4</td><td><code>+ -</code></td><td>left</td><td>12</td><td><code>||</code></td><td>left</td></tr><tr><td>5</td><td><code>&lt;&lt; &gt;&gt;</code></td><td>left</td><td>13</td><td><code>?:</code></td><td>right</td></tr><tr><td>6</td><td><code>&lt; &lt;= &gt; &gt;=</code></td><td>left</td><td>14</td><td><code>= += -= *= /= %= &amp;= |= ^= &lt;&lt;= &gt;&gt;=</code></td><td>right</td></tr><tr><td>7</td><td><code>== !=</code></td><td>left</td><td>15</td><td><code>,</code></td><td>left</td></tr><tr><td>8</td><td><code>&amp;</code></td><td>left</td><td></td><td></td><td></td></tr></tbody></table></div>
+<p>Three rows explain almost every bug. Row 7 is above rows 8 to 10, so comparisons run before bitwise operators. Row 5 is above row 4, so <code>a &lt;&lt; 1 + 1</code> shifts by 2. Row 14 is nearly last and right-associative, which is what makes <code>a = b = c</code> work.</p>
+<div class="code code"><button class="copy" type="button" aria-label="Copy c source">Copy</button><pre><code>#include &lt;stdio.h&gt;
+int main(void) {
+    int a = 2, b = 3, c = 4, x = 5;
+    printf(&quot;a + b * c = %d   (a + b) * c = %d\n&quot;, a + b * c, (a + b) * c);
+    printf(&quot;a &lt;&lt; 1 + 1 = %d   (a &lt;&lt; 2)\n&quot;, a &lt;&lt; 1 + 1);
+    int *p = &amp;x;
+    printf(&quot;*p + 1 = %d   (*(p + 1) reads past x)\n&quot;, *p + 1);
+    return 0;
+}</code></pre></div>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>a + b * c = 14   (a + b) * c = 20
+a &lt;&lt; 1 + 1 = 8   (a &lt;&lt; 2)
+*p + 1 = 6   (*(p + 1) reads past x)</code></pre></div>
+<div class="code code-bad"><button class="copy" type="button" aria-label="Copy buggy code">Copy</button><pre><code>$ gcc -Wall -Wextra ...
+t.c: In function ‘main’:
+t.c:6:46: warning: suggest parentheses around ‘+’ inside ‘&lt;&lt;’ [-Wparentheses]</code></pre></div>
+<aside class="callout tip"><p><strong>TIP.</strong> When in doubt, use parentheses. Nobody has ever been criticized for writing <code>(a &amp; b) ==</code> <code>c</code> instead of trusting the table, and the compiler emits identical code either way.</p>
+</aside>
+<h2 id="9-full-reference-program-the-chapter-starter"><a class="anchor" href="#9-full-reference-program-the-chapter-starter" aria-hidden="true">#</a>9. Full reference program: the chapter starter</h2>
+<p>The book&#x27;s &quot;Try It&quot; program, compiled and run as written. It touches every section: chained assignment, integer division and remainder, int-valued booleans, flags, the ternary and compound assignment. Read the output beside the source, then type it from memory.</p>
+<div class="code code"><button class="copy" type="button" aria-label="Copy c source">Copy</button><pre><code>#include &lt;stdio.h&gt;
+int main(void) {
+    int a, b, c;
+    a = b = c = 1980;
+    printf(&quot;a=%d b=%d c=%d\n&quot;, a, b, c);
+    printf(&quot;17 / 5 = %d\n&quot;, 17 / 5);
+    printf(&quot;17 %% 5 = %d\n&quot;, 17 % 5);
+    printf(&quot;-17 %% 5 = %d\n&quot;, -17 % 5);
+    printf(&quot;(10 &gt; 5) = %d\n&quot;, 10 &gt; 5);
+    printf(&quot;(10 &lt; 5) = %d\n&quot;, 10 &lt; 5);
+    unsigned int flags = 0;
+    flags |= (1 &lt;&lt; 0) | (1 &lt;&lt; 2);
+    printf(&quot;flags = 0x%02X\n&quot;, flags);
+    printf(&quot;bit 1 set? %d\n&quot;, (flags &amp; (1 &lt;&lt; 1)) != 0);
+    printf(&quot;bit 2 set? %d\n&quot;, (flags &amp; (1 &lt;&lt; 2)) != 0);
+    int vol = 11;
+    printf(&quot;Volume: %s\n&quot;, (vol &gt; 10) ? &quot;Muy alto&quot; : &quot;Normal&quot;);
+    int total = 100;
+    total += 50; total -= 20; total *= 2;
+    printf(&quot;total = %d\n&quot;, total);
+    return 0;
+}</code></pre></div>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>a=1980 b=1980 c=1980
+17 / 5 = 3
+17 % 5 = 2
+-17 % 5 = -2
+(10 &gt; 5) = 1
+(10 &lt; 5) = 0
+flags = 0x05
+bit 1 set? 0
+bit 2 set? 1
+Volume: Muy alto
+total = 260</code></pre></div>
+<h2 id="10-common-errors-in-this-chapter"><a class="anchor" href="#10-common-errors-in-this-chapter" aria-hidden="true">#</a>10. Common errors in this chapter</h2>
+<div class="table-wrap"><table><thead><tr><th>What you wrote</th><th>What actually happens</th><th>Fix</th></tr></thead><tbody><tr><td><code>if (x = 5)</code></td><td>assigns 5, always true; <code>-</code> <code>Wparentheses</code> warns</td><td><code>if (x == 5)</code> or <code>if (5 ==</code> <code>x)</code></td></tr><tr><td><code>17 / 5</code> expecting 3.4</td><td>integer division gives 3</td><td><code>(double)17 / 5</code></td></tr><tr><td><code>-17 % 5</code> expecting 3</td><td>remainder keeps the dividend&#x27;s sign: -2</td><td><code>r &lt; 0 ? r + m : r</code></td></tr><tr><td><code>if (status &amp; 0x04 == 0x04)</code></td><td>tests bit 0, not bit 2</td><td><code>if ((status &amp; 0x04) ==</code><br><code>0x04)</code></td></tr><tr><td><code>i++ + ++i</code></td><td>undefined behaviour, any answer</td><td>two statements</td></tr><tr><td><code>flags |= 1 &lt;&lt; 3 + 1;</code></td><td>shifts by 4, not 3</td><td><code>flags |= (1u &lt;&lt; 3)</code></td></tr><tr><td><code>printf(&quot;%d&quot;, ~c)</code> on an <code>unsigned char</code></td><td>prints -7, not 249</td><td><code>(unsigned char)~c</code></td></tr><tr><td><code>a &amp;&amp; b</code> with a=3, b=3</td><td>logical AND normalizes to 1</td><td><code>a &amp; b</code> for bits</td></tr><tr><td><code>if (a || b &amp;&amp; c)</code> meaning <code>(a||b)&amp;&amp;c</code></td><td>AND binds tighter than OR</td><td>add the parentheses you mean</td></tr><tr><td><code>if (x == true)</code> with an int x</td><td>works only by luck; true is 1</td><td><code>if (x)</code></td></tr></tbody></table></div>
+<h2 id="11-night-before-card"><a class="anchor" href="#11-night-before-card" aria-hidden="true">#</a>11. Night-before card</h2>
+<aside class="callout note"><p><strong>Remember: Expressions, in nine lines.</strong> 1. <code>=</code> assigns and yields a value; <code>==</code> compares. <code>if (x = 5)</code> is always true. 2. Integer division truncates toward zero: <code>-17/5 == -3</code>. Cast one operand for a real quotient. 3. <code>%</code> keeps the sign of the left operand: <code>-17%5 == -2</code>. True modulo: <code>r &lt; 0 ? r + m : r</code>. 4. Comparisons and <code>&amp;&amp; || !</code> yield exactly 1 or 0; any nonzero input is true. 5. <code>&amp;&amp;</code> and <code>||</code> short-circuit, which is what makes <code>p &amp;&amp; *p</code> safe. 6. Set <code>|=</code>, clear <code>&amp;= ~</code>, toggle <code>^=</code>, test <code>&amp;</code>. Masks: <code>(1 &lt;&lt; n) - 1</code>. 7. <code>&amp; ^ |</code> bind <strong>looser</strong> than <code>==</code>: always <code>(x &amp; mask) == mask</code>. 8. <code>++x</code> yields the new value, <code>x++</code> the old one. Never modify a variable twice in one expression. 9. Order: <code>()</code>, unary, <code>* / %</code>, <code>+ -</code>, shifts, relational, equality, <code>&amp; ^ |</code>, <code>&amp;&amp;</code>, <code>||</code>, <code>?:</code>, assignment.</p>
+</aside>
+<aside class="callout tip"><p><strong>TIP.</strong> Numbers worth memorizing: <code>17/5=3</code>, <code>17%5=2</code>, <code>-17/5=-3</code>, <code>-17%5=-2</code>, <code>6&amp;67=2</code>, <code>6|67=71</code>, <code>6^67=69</code>, <code>~6=-7</code>, <code>6&lt;&lt;2=24</code>, <code>67&gt;&gt;4=4</code>, <code>(1&lt;&lt;7)-1=127</code>. Produce those from memory and most exam questions in this chapter answer themselves.</p>
+</aside>
+<nav class="prevnext"><a class="prev" href="ch03-guide.html"><small>Previous chapter</small>3. Strings</a><a class="next" href="ch05-guide.html"><small>Next chapter</small>5. Control Flow</a></nav>
+</main>
+<aside class="toc" aria-label="On this page"><div class="toc-inner"><p class="toc-h">On this page</p><ul><li class="l2"><a href="#what-this-chapter-teaches-and-why-it-matters">What this chapter teaches, and why it matters</a></li><li class="l2"><a href="#1-assignment-is-an-expression">1. Assignment is an expression</a></li><li class="l2"><a href="#2-arithmetic-truncation-toward-zero-and-the-sign-of">2. Arithmetic: truncation toward zero, and the sign of %</a></li><li class="l2"><a href="#3-comparison-and-logic-results-are-exactly-1-or-0">3. Comparison and logic: results are exactly 1 or 0</a></li><li class="l2"><a href="#4-there-is-no-built-in-bool">4. There is no built-in bool</a></li><li class="l2"><a href="#5-bitwise-operators-working-on-the-representation">5. Bitwise operators: working on the representation</a></li><li class="l3"><a href="#flags-and-a-packed-field">Flags and a packed field</a></li><li class="l2"><a href="#6-compound-assignment-and">6. Compound assignment, ++ and --</a></li><li class="l2"><a href="#7-the-ternary-operator">7. The ternary operator</a></li><li class="l2"><a href="#8-precedence-in-one-table">8. Precedence, in one table</a></li><li class="l2"><a href="#9-full-reference-program-the-chapter-starter">9. Full reference program: the chapter starter</a></li><li class="l2"><a href="#10-common-errors-in-this-chapter">10. Common errors in this chapter</a></li><li class="l2"><a href="#11-night-before-card">11. Night-before card</a></li></ul></div></aside>
+</div>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

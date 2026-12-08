@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Answer Key PS_C12 · C Course Library</title>
+<link rel="stylesheet" href="assets/style.css">
+
+</head>
+<body>
+<header class="topbar">
+  <button class="menu-btn" type="button" aria-controls="sidebar" aria-expanded="false" aria-label="Open course menu">&#9776;</button>
+  <a class="brand" href="index.html"><span class="logo">C</span> Course Library</a>
+  <div class="search"><input id="q" type="search" placeholder="Search the course…" autocomplete="off" aria-label="Search the course"><div id="results" class="results" hidden></div></div>
+</header>
+<div class="layout has-toc">
+<nav class="sidebar" id="sidebar" aria-label="Course"><ul><li><a href="index.html">Home</a></li><li><a href="profile.html">Course profile</a></li><li class="ch"><span class="chn">1</span><div><span class="cht">Introduction</span><span class="chlinks"><a href="ch01-guide.html">Guide</a><a href="ch01-practice.html">Practice</a><a href="ch01-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">2</span><div><span class="cht">Variables</span><span class="chlinks"><a href="ch02-guide.html">Guide</a><a href="ch02-practice.html">Practice</a><a href="ch02-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">3</span><div><span class="cht">Strings</span><span class="chlinks"><a href="ch03-guide.html">Guide</a><a href="ch03-practice.html">Practice</a><a href="ch03-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">4</span><div><span class="cht">Expressions</span><span class="chlinks"><a href="ch04-guide.html">Guide</a><a href="ch04-practice.html">Practice</a><a href="ch04-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">5</span><div><span class="cht">Control Flow</span><span class="chlinks"><a href="ch05-guide.html">Guide</a><a href="ch05-practice.html">Practice</a><a href="ch05-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">6</span><div><span class="cht">Pointers</span><span class="chlinks"><a href="ch06-guide.html">Guide</a><a href="ch06-practice.html">Practice</a><a href="ch06-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">7</span><div><span class="cht">Functions</span><span class="chlinks"><a href="ch07-guide.html">Guide</a><a href="ch07-practice.html">Practice</a><a href="ch07-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">8</span><div><span class="cht">Allocating Memory</span><span class="chlinks"><a href="ch08-guide.html">Guide</a><a href="ch08-practice.html">Practice</a><a href="ch08-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">9</span><div><span class="cht">Numbers and Casting</span><span class="chlinks"><a href="ch09-guide.html">Guide</a><a href="ch09-practice.html">Practice</a><a href="ch09-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">10</span><div><span class="cht">Standard I/O</span><span class="chlinks"><a href="ch10-guide.html">Guide</a><a href="ch10-practice.html">Practice</a><a href="ch10-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">11</span><div><span class="cht">Low-Level I/O</span><span class="chlinks"><a href="ch11-guide.html">Guide</a><a href="ch11-practice.html">Practice</a><a href="ch11-answers.html">Key</a></span></div></li><li class="ch open"><span class="chn">12</span><div><span class="cht">Odds and Ends</span><span class="chlinks"><a href="ch12-guide.html">Guide</a><a href="ch12-practice.html">Practice</a><a href="ch12-answers.html" aria-current=page>Key</a></span></div></li><li class="ch"><span class="chn">A</span><div><span class="cht">Macros (Appendix A)</span><span class="chlinks"><a href="ch13-guide.html">Guide</a><a href="ch13-practice.html">Practice</a><a href="ch13-answers.html">Key</a></span></div></li></ul></nav>
+<main id="main">
+<header class="doc-head"><p class="kicker">Chapter 12 · Answer key</p><h1>Answer Key PS_C12</h1><p class="subtitle">Odds and Ends | Chapter 12 | answers, traces, reference program</p><div class="doc-actions"><nav class="tabs" aria-label="Chapter materials"><a href="ch12-guide.html">Guide</a><a href="ch12-practice.html">Practice set</a><a href="ch12-answers.html" aria-current=page>Answer key</a></nav><a class="pdf-link" href="pdf/PS_C12_Odds_and_Ends_Key.pdf" download>Download PDF</a></div></header>
+<aside class="callout note"><p><strong>Remember: How to mark this set.</strong> One point per correct output line, two for a correct trace, and full marks on the last problem only for a program that compiles without warnings and reproduces the stated output exactly. Every answer block below was pasted from a real run on this machine, not written by hand.</p>
+</aside>
+<h2 id="worked-answers"><a class="anchor" href="#worked-answers" aria-hidden="true">#</a>Worked answers</h2>
+<h4 id="problem-1"><a class="anchor" href="#problem-1" aria-hidden="true">#</a>Problem 1: What does this print? <span class="meta">Level 1 | 6 pts</span></h4>
+<h4 id="answer"><a class="anchor" href="#answer" aria-hidden="true">#</a>Answer</h4>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>main
+finish
+cache dropped
+log closed</code></pre></div>
+<p><strong>Exit status</strong> 3</p>
+<p><strong>Trace.</strong> main prints main and calls finish, which prints finish and calls exit(3). exit does not return, so the printf after finish() never runs. exit then runs the registered handlers in reverse registration order: drop_cache was registered last, so it prints first, then close_log. The process ends with status 3.</p>
+<p><strong>Why.</strong> atexit unwinds in the opposite order to the way resources were set up, the same way local objects are destroyed in reverse order. Handlers run when main returns and when exit is called, but not on abort or a fatal signal. exit takes the status the shell sees, so return 0 in main never happens here.</p>
+<aside class="callout trap"><p><strong>TRAP.</strong> Common wrong answer: Expecting the handlers in registration order, expecting unreachable to be printed, or saying the status is 0 because main never returned.</p>
+</aside>
+<h4 id="problem-2"><a class="anchor" href="#problem-2" aria-hidden="true">#</a>Problem 2: What does this print? <span class="meta">Level 2 | 7 pts</span></h4>
+<h4 id="answer-2"><a class="anchor" href="#answer-2" aria-hidden="true">#</a>Answer</h4>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>int 1984
+ratio 0.75
+word Aha
+16 8</code></pre></div>
+<p><strong>Trace.</strong> Each cell stores a tag and one union member. show switches on the tag, so it always reads the member that was written: 1984 as an int, 0.75 at two decimals, then the word Aha. sizeof(struct cell) is 4 for the enum, 4 bytes of padding so the union starts on a multiple of 8, then 8 for the union, which is 16. The union alone is 8, the size of its largest member, the double.</p>
+<p><strong>Why.</strong> A union holds one member at a time and the tag records which one. Reading a different member from the one last written is undefined behavior, which is why the switch comes first.</p>
+<p>The padding exists so the double inside the union is correctly aligned.</p>
+<aside class="callout trap"><p><strong>TRAP.</strong> Common wrong answer: Expecting sizeof(struct cell) to be 4 + 8 = 12 and forgetting the padding, or printing data.i for every cell.</p>
+</aside>
+<h4 id="problem-3"><a class="anchor" href="#problem-3" aria-hidden="true">#</a>Problem 3: Where is the bug? <span class="meta">Level 3 | 8 pts</span></h4>
+<h4 id="answer-3"><a class="anchor" href="#answer-3" aria-hidden="true">#</a>Answer</h4>
+<h4 id="under-fsanitize-address-undefined"><a class="anchor" href="#under-fsanitize-address-undefined" aria-hidden="true">#</a>Under -fsanitize=address,undefined</h4>
+<div class="code code-bad"><button class="copy" type="button" aria-label="Copy buggy code">Copy</button><pre><code>ps.c:11:21: runtime error: signed integer overflow: 2147483647 - -5 cannot be represented in
+type &#x27;int&#x27;</code></pre></div>
+<h4 id="what-the-program-printed"><a class="anchor" href="#what-the-program-printed" aria-hidden="true">#</a>What the program printed</h4>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>2147483647 max
+-2147483648 min
+-5 neg
+0 zero</code></pre></div>
+<p><strong>Exit status</strong> 0 for the plain build, 0 under the sanitizer build</p>
+<p><strong>Trace.</strong> The first comparison qsort makes is max against neg, and 2147483647 - (-5) is 2147483652, which does not fit in an int, so the subtraction overflows and wraps to a negative number. qsort is therefore told that the largest score is smaller than a score of -5, and it believes the same about min, whose difference also overflows. The array comes out with 2147483647 first, then -2147483648, then -5, then 0, which is not ascending.</p>
+<p><strong>Why.</strong> A comparator must return a negative number, zero or a positive number that describes the order, and the difference of two ints is not such a value when it overflows. (x-&gt;score &gt; y-&gt;score) - (x-&gt;score &lt; y-&gt;score) produces exactly -1, 0 or 1 with no arithmetic that can overflow.</p>
+<aside class="callout trap"><p><strong>TRAP.</strong> Common wrong answer: Believing that subtraction is safe because the values are only compared, or fixing the type to long, which only moves the overflow to a wider boundary.</p>
+</aside>
+<h4 id="problem-4"><a class="anchor" href="#problem-4" aria-hidden="true">#</a>Problem 4: Where is the bug? <span class="meta">Level 4 | 9 pts</span></h4>
+<h4 id="answer-4"><a class="anchor" href="#answer-4" aria-hidden="true">#</a>Answer</h4>
+<h4 id="under-fsanitize-address-undefined-2"><a class="anchor" href="#under-fsanitize-address-undefined-2" aria-hidden="true">#</a>Under -fsanitize=address,undefined</h4>
+<div class="code code-bad"><button class="copy" type="button" aria-label="Copy buggy code">Copy</button><pre><code>==pid==ERROR: LeakSanitizer: detected memory leaks
+Direct leak of 9 byte(s) in 1 object(s) allocated from:
+SUMMARY: AddressSanitizer: 9 byte(s) leaked in 1 allocation(s).</code></pre></div>
+<h4 id="what-the-program-printed-2"><a class="anchor" href="#what-the-program-printed-2" aria-hidden="true">#</a>What the program printed</h4>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>load failed</code></pre></div>
+<h4 id="on-standard-error"><a class="anchor" href="#on-standard-error" aria-hidden="true">#</a>On standard error</h4>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>bad line: gamma x</code></pre></div>
+<p><strong>Exit status</strong> 1 for the plain build, 1 under the sanitizer build</p>
+<p><strong>Trace.</strong> fopen succeeds and the first two lines are copied, parsed and freed. The third line is gamma x: sscanf stores the key but finds no integer, so it returns 1. The program prints bad line: gamma x and returns -1 while copy, nine bytes from malloc, is still allocated and the FILE is still open. main prints load failed and returns 1, so the copy is unreachable and the leak checker names it.</p>
+<p><strong>Why.</strong> Every early return must pass through the same cleanup, which is what a single goto target gives you. Without it each error path has to repeat free(copy) and fclose(f), and one of them will eventually be forgotten, as here. The FILE is leaked too, but glibc keeps its FILE objects on an internal list, so the report names the malloc&#x27;d buffer and not the FILE.</p>
+<aside class="callout trap"><p><strong>TRAP.</strong> Common wrong answer: Thinking the process exit cleans up memory, which the operating system does only for the pages it reclaims, while the leak checker reports every block the program itself never freed.</p>
+</aside>
+<h4 id="problem-5"><a class="anchor" href="#problem-5" aria-hidden="true">#</a>Problem 5: Write the program <span class="meta">Level 5 | 10 pts</span></h4>
+<h4 id="answer-5"><a class="anchor" href="#answer-5" aria-hidden="true">#</a>Answer</h4>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>1. Kim 95
+2. Ahmed 88
+3. Rosa 88
+4. Lena 70</code></pre></div>
+<p><strong>Exit status</strong> 0</p>
+<p><strong>Trace.</strong> Four records are read. qsort compares by score first, so 95 comes first. Ahmed and Rosa both have 88, so strcmp decides and Ahmed goes before Rosa. Lena at 70 is last. Every name was allocated separately, so the loop frees each one before the array itself. In the second test all three scores are equal and strcmp alone orders Ada, Moe, Zoe.</p>
+<p><strong>Why.</strong> The comparator must return a negative number, zero or a positive number, and the difference of two comparisons produces exactly that without overflow. The two allocation failures both jump to cleanup, which frees only what has been stored so far, so no path leaks and no path frees twice.</p>
+<aside class="callout trap"><p><strong>TRAP.</strong> Common wrong answer: Returning a boolean from the comparator, which never produces a negative value, or freeing the array without freeing the names inside it.</p>
+</aside>
+<p><strong>Reference solution</strong> (compiled with gcc -std=c11 -Wall -Wextra, no warnings)</p>
+<div class="code code"><button class="copy" type="button" aria-label="Copy c source">Copy</button><pre><code>#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+#include &lt;string.h&gt;
+
+struct record {
+    char *name;
+    int score;
+};
+
+static int by_score(const void *a, const void *b) {
+    const struct record *x = a;
+    const struct record *y = b;
+
+    if (x-&gt;score != y-&gt;score)
+        return (x-&gt;score &lt; y-&gt;score) - (x-&gt;score &gt; y-&gt;score);
+    return strcmp(x-&gt;name, y-&gt;name);
+}
+
+int main(void) {
+    struct record *rows = NULL;
+    size_t count = 0, cap = 0;
+    char name[64];
+    int score;
+
+    while (scanf(&quot;%63s %d&quot;, name, &amp;score) == 2) {
+        if (count == cap) {
+            size_t want = cap ? cap * 2 : 4;
+            struct record *bigger = realloc(rows, want * sizeof *bigger);
+            if (bigger == NULL) goto cleanup;
+            rows = bigger;
+            cap = want;
+        }
+        char *copy = malloc(strlen(name) + 1);
+        if (copy == NULL) goto cleanup;
+        strcpy(copy, name);
+        rows[count].name = copy;
+        rows[count].score = score;
+        count++;
+    }
+
+    qsort(rows, count, sizeof *rows, by_score);
+    for (size_t i = 0; i &lt; count; i++)
+        printf(&quot;%zu. %s %d\n&quot;, i + 1, rows[i].name, rows[i].score);
+
+    for (size_t i = 0; i &lt; count; i++) free(rows[i].name);
+    free(rows);
+    return 0;
+
+cleanup:
+    for (size_t i = 0; i &lt; count; i++) free(rows[i].name);
+    free(rows);
+    fprintf(stderr, &quot;out of memory\n&quot;);
+    return 1;
+}</code></pre></div>
+<p><strong>Verified runs</strong> (all three runs are clean under -fsanitize=address,undefined)</p>
+<p><strong>four records</strong> | exit status 0</p>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>1. Kim 95
+2. Ahmed 88
+3. Rosa 88
+4. Lena 70</code></pre></div>
+<p><strong>three equal scores</strong> | exit status 0</p>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>1. Ada 50
+2. Moe 50
+3. Zoe 50</code></pre></div>
+<nav class="prevnext"><a class="prev" href="ch11-answers.html"><small>Previous chapter</small>11. Low-Level I/O</a><a class="next" href="ch13-answers.html"><small>Next chapter</small>A. Macros (Appendix A)</a></nav>
+</main>
+<aside class="toc" aria-label="On this page"><div class="toc-inner"><p class="toc-h">On this page</p><ul><li class="l2"><a href="#worked-answers">Worked answers</a></li><li class="l3"><a href="#problem-1">Problem 1: What does this print?</a></li><li class="l3"><a href="#problem-2">Problem 2: What does this print?</a></li><li class="l3"><a href="#problem-3">Problem 3: Where is the bug?</a></li><li class="l3"><a href="#problem-4">Problem 4: Where is the bug?</a></li><li class="l3"><a href="#problem-5">Problem 5: Write the program</a></li></ul></div></aside>
+</div>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

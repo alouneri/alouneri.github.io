@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Answer Key PS_C11 · C Course Library</title>
+<link rel="stylesheet" href="assets/style.css">
+
+</head>
+<body>
+<header class="topbar">
+  <button class="menu-btn" type="button" aria-controls="sidebar" aria-expanded="false" aria-label="Open course menu">&#9776;</button>
+  <a class="brand" href="index.html"><span class="logo">C</span> Course Library</a>
+  <div class="search"><input id="q" type="search" placeholder="Search the course…" autocomplete="off" aria-label="Search the course"><div id="results" class="results" hidden></div></div>
+</header>
+<div class="layout has-toc">
+<nav class="sidebar" id="sidebar" aria-label="Course"><ul><li><a href="index.html">Home</a></li><li><a href="profile.html">Course profile</a></li><li class="ch"><span class="chn">1</span><div><span class="cht">Introduction</span><span class="chlinks"><a href="ch01-guide.html">Guide</a><a href="ch01-practice.html">Practice</a><a href="ch01-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">2</span><div><span class="cht">Variables</span><span class="chlinks"><a href="ch02-guide.html">Guide</a><a href="ch02-practice.html">Practice</a><a href="ch02-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">3</span><div><span class="cht">Strings</span><span class="chlinks"><a href="ch03-guide.html">Guide</a><a href="ch03-practice.html">Practice</a><a href="ch03-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">4</span><div><span class="cht">Expressions</span><span class="chlinks"><a href="ch04-guide.html">Guide</a><a href="ch04-practice.html">Practice</a><a href="ch04-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">5</span><div><span class="cht">Control Flow</span><span class="chlinks"><a href="ch05-guide.html">Guide</a><a href="ch05-practice.html">Practice</a><a href="ch05-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">6</span><div><span class="cht">Pointers</span><span class="chlinks"><a href="ch06-guide.html">Guide</a><a href="ch06-practice.html">Practice</a><a href="ch06-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">7</span><div><span class="cht">Functions</span><span class="chlinks"><a href="ch07-guide.html">Guide</a><a href="ch07-practice.html">Practice</a><a href="ch07-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">8</span><div><span class="cht">Allocating Memory</span><span class="chlinks"><a href="ch08-guide.html">Guide</a><a href="ch08-practice.html">Practice</a><a href="ch08-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">9</span><div><span class="cht">Numbers and Casting</span><span class="chlinks"><a href="ch09-guide.html">Guide</a><a href="ch09-practice.html">Practice</a><a href="ch09-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">10</span><div><span class="cht">Standard I/O</span><span class="chlinks"><a href="ch10-guide.html">Guide</a><a href="ch10-practice.html">Practice</a><a href="ch10-answers.html">Key</a></span></div></li><li class="ch open"><span class="chn">11</span><div><span class="cht">Low-Level I/O</span><span class="chlinks"><a href="ch11-guide.html">Guide</a><a href="ch11-practice.html">Practice</a><a href="ch11-answers.html" aria-current=page>Key</a></span></div></li><li class="ch"><span class="chn">12</span><div><span class="cht">Odds and Ends</span><span class="chlinks"><a href="ch12-guide.html">Guide</a><a href="ch12-practice.html">Practice</a><a href="ch12-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">A</span><div><span class="cht">Macros (Appendix A)</span><span class="chlinks"><a href="ch13-guide.html">Guide</a><a href="ch13-practice.html">Practice</a><a href="ch13-answers.html">Key</a></span></div></li></ul></nav>
+<main id="main">
+<header class="doc-head"><p class="kicker">Chapter 11 · Answer key</p><h1>Answer Key PS_C11</h1><p class="subtitle">Low-Level I/O | Chapter 11 | answers, traces, reference program</p><div class="doc-actions"><nav class="tabs" aria-label="Chapter materials"><a href="ch11-guide.html">Guide</a><a href="ch11-practice.html">Practice set</a><a href="ch11-answers.html" aria-current=page>Answer key</a></nav><a class="pdf-link" href="pdf/PS_C11_Low_Level_IO_Key.pdf" download>Download PDF</a></div></header>
+<aside class="callout note"><p><strong>Remember: How to mark this set.</strong> One point per correct output line, two for a correct trace, and full marks on the last problem only for a program that compiles without warnings and reproduces the stated output exactly. Every answer block below was pasted from a real run on this machine, not written by hand.</p>
+</aside>
+<h2 id="worked-answers"><a class="anchor" href="#worked-answers" aria-hidden="true">#</a>Worked answers</h2>
+<h4 id="problem-1"><a class="anchor" href="#problem-1" aria-hidden="true">#</a>Problem 1: What does this print? <span class="meta">Level 1 | 6 pts</span></h4>
+<h4 id="answer"><a class="anchor" href="#answer" aria-hidden="true">#</a>Answer</h4>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>side A
+side B</code></pre></div>
+<p><strong>Trace.</strong> The literal is s,i,d,e,space,A,newline,s,i,d,e,space,B,newline: fourteen characters plus a terminator. The first call sends 7 bytes starting at msg, which is side A and its newline. msg + 7 points at the second s, and the second call sends the remaining 7 bytes, side B and its newline.</p>
+<p><strong>Why.</strong> write transfers exactly count bytes from the address you give it. There is no format string, no newline handling and no buffering, so the newline appears only because it is part of the data and the two calls land next to each other at the descriptor&#x27;s current offset.</p>
+<aside class="callout trap"><p><strong>TRAP.</strong> Common wrong answer: Expecting write to stop at the newline the way puts does, or to add a newline of its own, which would give three lines instead of two.</p>
+</aside>
+<h4 id="problem-2"><a class="anchor" href="#problem-2" aria-hidden="true">#</a>Problem 2: What does this print? <span class="meta">Level 2 | 7 pts</span></h4>
+<h4 id="answer-2"><a class="anchor" href="#answer-2" aria-hidden="true">#</a>Answer</h4>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>n=4 [DEFG] pos=7
+n=2 [IJ] pos=10</code></pre></div>
+<p><strong>Trace.</strong> The file holds A to J. lseek(fd, 3, SEEK_SET) puts the offset on D, so the read of 4 bytes returns 4, fills D, E, F, G and leaves the offset at 7. lseek(fd, -2, SEEK_END) puts the offset at 8, which is I; read asks for 4 bytes but only 2 remain, so it returns 2 and fills I and J. The offset is now 10, the end of the file, which the second lseek(fd, 0, SEEK_CUR) reports.</p>
+<p><strong>Why.</strong> read returns the number of bytes actually transferred, which can be less than the count you asked for. %.*s prints exactly n bytes, so the stale G left in buf by the first read is not printed and no terminator is needed. SEEK_CUR with an offset of 0 asks where the offset is without moving it.</p>
+<aside class="callout trap"><p><strong>TRAP.</strong> Common wrong answer: Expecting the second read to return 4, or printing buf with %s, which runs past the bytes just read looking for a terminator.</p>
+</aside>
+<h4 id="problem-3"><a class="anchor" href="#problem-3" aria-hidden="true">#</a>Problem 3: Where is the bug? <span class="meta">Level 3 | 8 pts</span></h4>
+<h4 id="answer-3"><a class="anchor" href="#answer-3" aria-hidden="true">#</a>Answer</h4>
+<h4 id="what-the-program-printed"><a class="anchor" href="#what-the-program-printed" aria-hidden="true">#</a>What the program printed</h4>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>fd=-1 wrote=-1</code></pre></div>
+<p><strong>Exit status</strong> 0</p>
+<p>No compiler warning and no sanitizer complaint: the only evidence is the line above and the status, which is the symptom.</p>
+<p><strong>Trace.</strong> open cannot create the file because its directory does not exist, so it returns -1 and sets errno to ENOENT. write then receives -1 as a descriptor, fails with EBADF and returns -1. printf reports fd=-1 wrote=-1, and the program still returns 0, which tells the shell that everything went well.</p>
+<p><strong>Why.</strong> Every open can fail and -1 is not a usable descriptor. The program must test fd == -1, report with perror(&quot;open&quot;) and return a failure code before any read or write. close(-1) fails as well, and this program ignores that too.</p>
+<aside class="callout trap"><p><strong>TRAP.</strong> Common wrong answer: Reading the printf as success because it printed something, or checking only the write and never the open.</p>
+</aside>
+<h4 id="problem-4"><a class="anchor" href="#problem-4" aria-hidden="true">#</a>Problem 4: Where is the bug? <span class="meta">Level 4 | 9 pts</span></h4>
+<h4 id="answer-4"><a class="anchor" href="#answer-4" aria-hidden="true">#</a>Answer</h4>
+<h4 id="gcc-std-c11-wall-wextra-reports"><a class="anchor" href="#gcc-std-c11-wall-wextra-reports" aria-hidden="true">#</a>gcc -std=c11 -Wall -Wextra reports</h4>
+<div class="code code-bad"><button class="copy" type="button" aria-label="Copy buggy code">Copy</button><pre><code>ps.c:7:5: warning: ‘write’ reading 12 bytes from a region of size 11 [-Wstringop-overread]
+/usr/include/unistd.h:378:16: note: in a call to function ‘write’ declared with attribute
+‘access (read_only, 2, 3)’</code></pre></div>
+<h4 id="under-fsanitize-address-undefined"><a class="anchor" href="#under-fsanitize-address-undefined" aria-hidden="true">#</a>Under -fsanitize=address,undefined</h4>
+<div class="code code-bad"><button class="copy" type="button" aria-label="Copy buggy code">Copy</button><pre><code>==pid==ERROR: AddressSanitizer: global-buffer-overflow on address 0xADDR at pc 0xADDR bp 0xADDR
+sp 0xADDR
+READ of size 12 at 0xADDR thread T0
+0xADDR is located 53 bytes to the left of global variable &#x27;*.LC2&#x27; defined in &#x27;ps.c&#x27; (0xADDR) of
+size 23
+0xADDR is located 0 bytes to the right of global variable &#x27;*.LC1&#x27; defined in &#x27;ps.c&#x27; (0xADDR) of
+size 11
+SUMMARY: AddressSanitizer: global-buffer-overflow
+../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1143 in
+__interceptor_write</code></pre></div>
+<p><strong>Exit status</strong> 0 for the plain build, 1 under the sanitizer build</p>
+<p><strong>Trace.</strong> The literal is L,o,w,-,l,e,v,e,l and a newline: 10 characters plus the terminator, so 11 bytes. Asking for 12 makes write read one byte past the end of the object. gcc knows both the count and the size of the literal, so it warns that write reads 12 bytes from a region of size 11.</p>
+<p><strong>Why.</strong> The third argument is a byte count, so for text it is strlen(s), not the size of a pointer and not a guess. Reading past the end of the literal is undefined behavior, and the file receives whatever byte happened to follow it. Under -fsanitize=address the same call is a global-buffer-overflow.</p>
+<aside class="callout trap"><p><strong>TRAP.</strong> Common wrong answer: Using sizeof on a char pointer, which gives 8, or counting the letters and forgetting the newline, which sends one byte too few.</p>
+</aside>
+<h4 id="problem-5"><a class="anchor" href="#problem-5" aria-hidden="true">#</a>Problem 5: Write the program <span class="meta">Level 5 | 10 pts</span></h4>
+<h4 id="answer-5"><a class="anchor" href="#answer-5" aria-hidden="true">#</a>Answer</h4>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>chunk 1: 8 bytes
+chunk 2: 8 bytes
+chunk 3: 1 bytes
+copied 17 bytes in 3 chunks
+size=17</code></pre></div>
+<p><strong>Exit status</strong> 0</p>
+<p><strong>Trace.</strong> in.txt holds Alpha, Beta and Gamma, which is 6 + 5 + 6 = 17 bytes. The first read fills all 8 bytes, the second fills the next 8 and the third returns 1, which is the newline at the end. The fourth returns 0 and ends the loop. lseek(out, 0, SEEK_END) then reports 17. With an empty source the first read returns 0, so the body never runs, the totals are zero and the destination is created empty. A missing source makes the first open return -1, so perror prints the reason and the program returns 1 before the destination exists.</p>
+<p><strong>Why.</strong> The loop condition is the return value of read: positive means bytes were transferred, 0 means end of file, -1 means error. Each open is checked before its descriptor is used and every failure path closes what is already open. The reference solution also runs clean under - fsanitize=address,undefined.</p>
+<aside class="callout trap"><p><strong>TRAP.</strong> Common wrong answer: Looping while read(...) != 0, which never ends after an error, or assuming one read returns the whole file.</p>
+</aside>
+<p><strong>Reference solution</strong> (compiled with gcc -std=c11 -Wall -Wextra, no warnings)</p>
+<div class="code code"><button class="copy" type="button" aria-label="Copy c source">Copy</button><pre><code>#include &lt;fcntl.h&gt;
+#include &lt;unistd.h&gt;
+#include &lt;stdio.h&gt;
+
+int main(int argc, char **argv) {
+    if (argc != 3) { fprintf(stderr, &quot;usage: copy &lt;src&gt; &lt;dst&gt;\n&quot;); return 1; }
+
+    int in = open(argv[1], O_RDONLY);
+    if (in == -1) { perror(&quot;open src&quot;); return 1; }
+    int out = open(argv[2], O_WRONLY | O_CREAT | O_TRUNC, 0644);
+    if (out == -1) { perror(&quot;open dst&quot;); close(in); return 1; }
+
+    char buf[8];
+    ssize_t n;
+    long total = 0;
+    int chunks = 0;
+
+    while ((n = read(in, buf, sizeof buf)) &gt; 0) {
+        chunks++;
+        printf(&quot;chunk %d: %zd bytes\n&quot;, chunks, n);
+        for (ssize_t off = 0; off &lt; n; ) {
+            ssize_t w = write(out, buf + off, (size_t)(n - off));
+            if (w &lt;= 0) { perror(&quot;write&quot;); close(in); close(out); return 1; }
+            off += w;
+        }
+        total += n;
+    }
+    if (n &lt; 0) { perror(&quot;read&quot;); close(in); close(out); return 1; }
+
+    printf(&quot;copied %ld bytes in %d chunks\n&quot;, total, chunks);
+    printf(&quot;size=%ld\n&quot;, (long)lseek(out, 0, SEEK_END));
+    close(in);
+    close(out);
+    return 0;
+}</code></pre></div>
+<p><strong>Verified runs</strong> (all three runs are clean under -fsanitize=address,undefined)</p>
+<p><strong>17 byte source</strong> | command: copy in.txt out.txt | exit status 0</p>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>chunk 1: 8 bytes
+chunk 2: 8 bytes
+chunk 3: 1 bytes
+copied 17 bytes in 3 chunks
+size=17</code></pre></div>
+<p><strong>empty source file</strong> | command: copy in.txt out.txt | exit status 0</p>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>copied 0 bytes in 0 chunks
+size=0</code></pre></div>
+<p><strong>source file that does not exist</strong> | command: copy missing.txt out.txt | exit status 1</p>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>(no output on stdout)</code></pre></div>
+<h4 id="standard-error"><a class="anchor" href="#standard-error" aria-hidden="true">#</a>Standard error</h4>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>open src: No such file or directory</code></pre></div>
+<nav class="prevnext"><a class="prev" href="ch10-answers.html"><small>Previous chapter</small>10. Standard I/O</a><a class="next" href="ch12-answers.html"><small>Next chapter</small>12. Odds and Ends</a></nav>
+</main>
+<aside class="toc" aria-label="On this page"><div class="toc-inner"><p class="toc-h">On this page</p><ul><li class="l2"><a href="#worked-answers">Worked answers</a></li><li class="l3"><a href="#problem-1">Problem 1: What does this print?</a></li><li class="l3"><a href="#problem-2">Problem 2: What does this print?</a></li><li class="l3"><a href="#problem-3">Problem 3: Where is the bug?</a></li><li class="l3"><a href="#problem-4">Problem 4: Where is the bug?</a></li><li class="l3"><a href="#problem-5">Problem 5: Write the program</a></li></ul></div></aside>
+</div>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

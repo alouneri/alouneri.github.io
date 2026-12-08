@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Practice Set C11 · C Course Library</title>
+<link rel="stylesheet" href="assets/style.css">
+
+</head>
+<body>
+<header class="topbar">
+  <button class="menu-btn" type="button" aria-controls="sidebar" aria-expanded="false" aria-label="Open course menu">&#9776;</button>
+  <a class="brand" href="index.html"><span class="logo">C</span> Course Library</a>
+  <div class="search"><input id="q" type="search" placeholder="Search the course…" autocomplete="off" aria-label="Search the course"><div id="results" class="results" hidden></div></div>
+</header>
+<div class="layout has-toc">
+<nav class="sidebar" id="sidebar" aria-label="Course"><ul><li><a href="index.html">Home</a></li><li><a href="profile.html">Course profile</a></li><li class="ch"><span class="chn">1</span><div><span class="cht">Introduction</span><span class="chlinks"><a href="ch01-guide.html">Guide</a><a href="ch01-practice.html">Practice</a><a href="ch01-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">2</span><div><span class="cht">Variables</span><span class="chlinks"><a href="ch02-guide.html">Guide</a><a href="ch02-practice.html">Practice</a><a href="ch02-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">3</span><div><span class="cht">Strings</span><span class="chlinks"><a href="ch03-guide.html">Guide</a><a href="ch03-practice.html">Practice</a><a href="ch03-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">4</span><div><span class="cht">Expressions</span><span class="chlinks"><a href="ch04-guide.html">Guide</a><a href="ch04-practice.html">Practice</a><a href="ch04-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">5</span><div><span class="cht">Control Flow</span><span class="chlinks"><a href="ch05-guide.html">Guide</a><a href="ch05-practice.html">Practice</a><a href="ch05-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">6</span><div><span class="cht">Pointers</span><span class="chlinks"><a href="ch06-guide.html">Guide</a><a href="ch06-practice.html">Practice</a><a href="ch06-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">7</span><div><span class="cht">Functions</span><span class="chlinks"><a href="ch07-guide.html">Guide</a><a href="ch07-practice.html">Practice</a><a href="ch07-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">8</span><div><span class="cht">Allocating Memory</span><span class="chlinks"><a href="ch08-guide.html">Guide</a><a href="ch08-practice.html">Practice</a><a href="ch08-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">9</span><div><span class="cht">Numbers and Casting</span><span class="chlinks"><a href="ch09-guide.html">Guide</a><a href="ch09-practice.html">Practice</a><a href="ch09-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">10</span><div><span class="cht">Standard I/O</span><span class="chlinks"><a href="ch10-guide.html">Guide</a><a href="ch10-practice.html">Practice</a><a href="ch10-answers.html">Key</a></span></div></li><li class="ch open"><span class="chn">11</span><div><span class="cht">Low-Level I/O</span><span class="chlinks"><a href="ch11-guide.html">Guide</a><a href="ch11-practice.html" aria-current=page>Practice</a><a href="ch11-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">12</span><div><span class="cht">Odds and Ends</span><span class="chlinks"><a href="ch12-guide.html">Guide</a><a href="ch12-practice.html">Practice</a><a href="ch12-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">A</span><div><span class="cht">Macros (Appendix A)</span><span class="chlinks"><a href="ch13-guide.html">Guide</a><a href="ch13-practice.html">Practice</a><a href="ch13-answers.html">Key</a></span></div></li></ul></nav>
+<main id="main">
+<header class="doc-head"><p class="kicker">Chapter 11 · Practice set</p><h1>Practice Set C11</h1><p class="subtitle">Low-Level I/O | Chapter 11 of the C course</p><div class="doc-actions"><nav class="tabs" aria-label="Chapter materials"><a href="ch11-guide.html">Guide</a><a href="ch11-practice.html" aria-current=page>Practice set</a><a href="ch11-answers.html">Answer key</a></nav><a class="pdf-link" href="pdf/PS_C11_Low_Level_IO.pdf" download>Download PDF</a></div></header>
+<aside class="callout note"><p><strong>Remember: How to work this set.</strong> Five problems, easiest first, 40 points. Answer on paper before you touch a compiler. Every prediction has exactly one output with gcc - std=c11 -Wall -Wextra on x86-64 Linux; if yours differs, the trace is wrong, not the machine.</p>
+</aside>
+<p>Below stdio sit the system calls: file descriptors, read, write, open, close and lseek. This set drills byte counts, short reads, offset arithmetic, unchecked return values and the descriptors 0, 1 and 2 that every process inherits.</p>
+<div class="table-wrap"><table><thead><tr><th>#</th><th>Level</th><th>Type</th><th>Skill tested</th><th>Points</th></tr></thead><tbody><tr><td>1</td><td>1</td><td>What does this print?</td><td>write sends exactly the bytes you count</td><td>6</td></tr><tr><td>2</td><td>2</td><td>What does this print?</td><td>lseek arithmetic and a short read at end of file</td><td>7</td></tr><tr><td>3</td><td>3</td><td>Where is the bug?</td><td>open failed and nobody checked the return value</td><td>8</td></tr><tr><td>4</td><td>4</td><td>Where is the bug?</td><td>write count one past the end of a literal</td><td>9</td></tr><tr><td>5</td><td>5</td><td>Write the program</td><td>open, read, write, close, lseek and argv</td><td>10</td></tr></tbody></table></div>
+<h2 id="problems"><a class="anchor" href="#problems" aria-hidden="true">#</a>Problems</h2>
+<h4 id="problem-1"><a class="anchor" href="#problem-1" aria-hidden="true">#</a>Problem 1: What does this print? <span class="meta">Level 1 | 6 pts</span> <a class="see-answer" href="ch11-answers.html#problem-1">answer &rarr;</a></h4>
+<p>Give the exact bytes the program writes to standard output, in order. The literal is fourteen characters long.</p>
+<div class="code code"><button class="copy" type="button" aria-label="Copy c source">Copy</button><pre><code>#include &lt;unistd.h&gt;
+
+int main(void) {
+    const char *msg = &quot;side A\nside B\n&quot;;
+
+    write(STDOUT_FILENO, msg, 7);
+    write(STDOUT_FILENO, msg + 7, 7);
+    return 0;
+}</code></pre></div>
+<h4 id="problem-2"><a class="anchor" href="#problem-2" aria-hidden="true">#</a>Problem 2: What does this print? <span class="meta">Level 2 | 7 pts</span> <a class="see-answer" href="ch11-answers.html#problem-2">answer &rarr;</a></h4>
+<p>The program writes a ten byte file, then reads it twice. Give both lines exactly. The file /tmp/ps_c11_scan.txt is created again on every run.</p>
+<div class="code code"><button class="copy" type="button" aria-label="Copy c source">Copy</button><pre><code>#include &lt;fcntl.h&gt;
+#include &lt;unistd.h&gt;
+#include &lt;stdio.h&gt;
+
+int main(void) {
+    int fd = open(&quot;/tmp/ps_c11_scan.txt&quot;, O_WRONLY | O_CREAT | O_TRUNC, 0644);
+    write(fd, &quot;ABCDEFGHIJ&quot;, 10);
+    close(fd);
+
+    fd = open(&quot;/tmp/ps_c11_scan.txt&quot;, O_RDONLY);
+    char buf[8];
+    lseek(fd, 3, SEEK_SET);
+    ssize_t n = read(fd, buf, 4);
+    printf(&quot;n=%zd [%.*s] pos=%ld\n&quot;, n, (int)n, buf, (long)lseek(fd, 0, SEEK_CUR));
+    lseek(fd, -2, SEEK_END);
+    n = read(fd, buf, 4);
+    printf(&quot;n=%zd [%.*s] pos=%ld\n&quot;, n, (int)n, buf, (long)lseek(fd, 0, SEEK_CUR));
+    close(fd);
+    return 0;
+}</code></pre></div>
+<h4 id="problem-3"><a class="anchor" href="#problem-3" aria-hidden="true">#</a>Problem 3: Where is the bug? <span class="meta">Level 3 | 8 pts</span> <a class="see-answer" href="ch11-answers.html#problem-3">answer &rarr;</a></h4>
+<p>The directory /tmp/ps_c11_nodir does not exist, so the open cannot succeed. Give the printed line, say what happened to the data, and name the check that is missing.</p>
+<div class="code code"><button class="copy" type="button" aria-label="Copy c source">Copy</button><pre><code>#include &lt;fcntl.h&gt;
+#include &lt;unistd.h&gt;
+#include &lt;stdio.h&gt;
+
+int main(void) {
+    int fd = open(&quot;/tmp/ps_c11_nodir/report.txt&quot;,
+                  O_WRONLY | O_CREAT | O_TRUNC, 0644);
+    ssize_t n = write(fd, &quot;data\n&quot;, 5);
+    printf(&quot;fd=%d wrote=%zd\n&quot;, fd, n);
+    close(fd);
+    return 0;
+}</code></pre></div>
+<h4 id="problem-4"><a class="anchor" href="#problem-4" aria-hidden="true">#</a>Problem 4: Where is the bug? <span class="meta">Level 4 | 9 pts</span> <a class="see-answer" href="ch11-answers.html#problem-4">answer &rarr;</a></h4>
+<p>The program compiles with one warning and the run is clean. Quote the warning, say how many bytes the literal really occupies, and give the corrected call.</p>
+<div class="code code"><button class="copy" type="button" aria-label="Copy c source">Copy</button><pre><code>#include &lt;fcntl.h&gt;
+#include &lt;unistd.h&gt;
+
+int main(void) {
+    int fd = open(&quot;/tmp/ps_c11_tag.txt&quot;, O_WRONLY | O_CREAT | O_TRUNC, 0644);
+    write(fd, &quot;Low-level\n&quot;, 12);
+    close(fd);
+    return 0;
+}</code></pre></div>
+<h4 id="problem-5"><a class="anchor" href="#problem-5" aria-hidden="true">#</a>Problem 5: Write the program <span class="meta">Level 5 | 10 pts</span> <a class="see-answer" href="ch11-answers.html#problem-5">answer &rarr;</a></h4>
+<p>Write a program that copies the file named by argv[1] to the file named by argv[2] using only open, read, write, close and lseek. Read in chunks of at most 8 bytes. For every read that returns more than zero print chunk K: B bytes, with K starting at 1. After the loop print copied T bytes in C chunks, then print size=S where S is the size of the destination as lseek reports it. If either open fails, report it with perror on standard error, close whatever is already open and return 1.</p>
+<h4 id="file-in-txt-present-before-the-run"><a class="anchor" href="#file-in-txt-present-before-the-run" aria-hidden="true">#</a>File in.txt (present before the run)</h4>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>Alpha
+Beta
+Gamma</code></pre></div>
+<h4 id="command-line"><a class="anchor" href="#command-line" aria-hidden="true">#</a>Command line</h4>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>copy in.txt out.txt</code></pre></div>
+<h4 id="expected-output-on-standard-output"><a class="anchor" href="#expected-output-on-standard-output" aria-hidden="true">#</a>Expected output on standard output</h4>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>chunk 1: 8 bytes
+chunk 2: 8 bytes
+chunk 3: 1 bytes
+copied 17 bytes in 3 chunks
+size=17</code></pre></div>
+<p><strong>Exit status</strong> 0</p>
+<h4 id="hints"><a class="anchor" href="#hints" aria-hidden="true">#</a>Hints</h4>
+<ul><li>Open the source with O_RDONLY and the destination with O_WRONLY | O_CREAT | O_TRUNC and mode 0644.</li><li>Loop while read returns a positive count: 0 is end of file and -1 is an error, so the two failure cases are handled differently.</li><li>write can transfer fewer bytes than asked, so wrap it in an inner loop that advances the pointer by the value it returns.</li><li>lseek(out, 0, SEEK_END) returns the size of what you wrote.</li></ul>
+<aside class="callout tip"><p><strong>TIP.</strong> Compile your work with gcc -std=c11 -Wall -Wextra ps.c -o ps and read every warning. Worked answers, traces and the reference program are in PS_C11_Low_Level_IO_Key.pdf.</p>
+</aside>
+<nav class="prevnext"><a class="prev" href="ch10-practice.html"><small>Previous chapter</small>10. Standard I/O</a><a class="next" href="ch12-practice.html"><small>Next chapter</small>12. Odds and Ends</a></nav>
+</main>
+<aside class="toc" aria-label="On this page"><div class="toc-inner"><p class="toc-h">On this page</p><ul><li class="l2"><a href="#problems">Problems</a></li><li class="l3"><a href="#problem-1">Problem 1: What does this print?</a></li><li class="l3"><a href="#problem-2">Problem 2: What does this print?</a></li><li class="l3"><a href="#problem-3">Problem 3: Where is the bug?</a></li><li class="l3"><a href="#problem-4">Problem 4: Where is the bug?</a></li><li class="l3"><a href="#problem-5">Problem 5: Write the program</a></li></ul></div></aside>
+</div>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

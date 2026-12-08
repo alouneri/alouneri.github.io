@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C Study Guide, Chapter 6: Pointers · C Course Library</title>
+<link rel="stylesheet" href="assets/style.css">
+
+</head>
+<body>
+<header class="topbar">
+  <button class="menu-btn" type="button" aria-controls="sidebar" aria-expanded="false" aria-label="Open course menu">&#9776;</button>
+  <a class="brand" href="index.html"><span class="logo">C</span> Course Library</a>
+  <div class="search"><input id="q" type="search" placeholder="Search the course…" autocomplete="off" aria-label="Search the course"><div id="results" class="results" hidden></div></div>
+</header>
+<div class="layout has-toc">
+<nav class="sidebar" id="sidebar" aria-label="Course"><ul><li><a href="index.html">Home</a></li><li><a href="profile.html">Course profile</a></li><li class="ch"><span class="chn">1</span><div><span class="cht">Introduction</span><span class="chlinks"><a href="ch01-guide.html">Guide</a><a href="ch01-practice.html">Practice</a><a href="ch01-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">2</span><div><span class="cht">Variables</span><span class="chlinks"><a href="ch02-guide.html">Guide</a><a href="ch02-practice.html">Practice</a><a href="ch02-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">3</span><div><span class="cht">Strings</span><span class="chlinks"><a href="ch03-guide.html">Guide</a><a href="ch03-practice.html">Practice</a><a href="ch03-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">4</span><div><span class="cht">Expressions</span><span class="chlinks"><a href="ch04-guide.html">Guide</a><a href="ch04-practice.html">Practice</a><a href="ch04-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">5</span><div><span class="cht">Control Flow</span><span class="chlinks"><a href="ch05-guide.html">Guide</a><a href="ch05-practice.html">Practice</a><a href="ch05-answers.html">Key</a></span></div></li><li class="ch open"><span class="chn">6</span><div><span class="cht">Pointers</span><span class="chlinks"><a href="ch06-guide.html" aria-current=page>Guide</a><a href="ch06-practice.html">Practice</a><a href="ch06-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">7</span><div><span class="cht">Functions</span><span class="chlinks"><a href="ch07-guide.html">Guide</a><a href="ch07-practice.html">Practice</a><a href="ch07-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">8</span><div><span class="cht">Allocating Memory</span><span class="chlinks"><a href="ch08-guide.html">Guide</a><a href="ch08-practice.html">Practice</a><a href="ch08-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">9</span><div><span class="cht">Numbers and Casting</span><span class="chlinks"><a href="ch09-guide.html">Guide</a><a href="ch09-practice.html">Practice</a><a href="ch09-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">10</span><div><span class="cht">Standard I/O</span><span class="chlinks"><a href="ch10-guide.html">Guide</a><a href="ch10-practice.html">Practice</a><a href="ch10-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">11</span><div><span class="cht">Low-Level I/O</span><span class="chlinks"><a href="ch11-guide.html">Guide</a><a href="ch11-practice.html">Practice</a><a href="ch11-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">12</span><div><span class="cht">Odds and Ends</span><span class="chlinks"><a href="ch12-guide.html">Guide</a><a href="ch12-practice.html">Practice</a><a href="ch12-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">A</span><div><span class="cht">Macros (Appendix A)</span><span class="chlinks"><a href="ch13-guide.html">Guide</a><a href="ch13-practice.html">Practice</a><a href="ch13-answers.html">Key</a></span></div></li></ul></nav>
+<main id="main">
+<header class="doc-head"><p class="kicker">Chapter 6 · Guide</p><h1>C Study Guide, Chapter 6: Pointers</h1><p class="subtitle">Addresses, dereferencing, pointer-to-pointer, NULL, array decay, pointer arithmetic and struct pointers. Every program compiled with gcc -Wall -Wextra and run; output boxes are real.</p><div class="doc-actions"><nav class="tabs" aria-label="Chapter materials"><a href="ch06-guide.html" aria-current=page>Guide</a><a href="ch06-practice.html">Practice set</a><a href="ch06-answers.html">Answer key</a></nav><a class="pdf-link" href="pdf/C_G06_Pointers.pdf" download>Download PDF</a></div></header>
+<h2 id="what-this-chapter-teaches-and-why-it-matters"><a class="anchor" href="#what-this-chapter-teaches-and-why-it-matters" aria-hidden="true">#</a>What this chapter teaches, and why it matters</h2>
+<p>Chapter 6 is the hinge of the book. Everything after it assumes it: Chapter 7 changes a caller&#x27;s variable through a pointer parameter, Chapter 8 hands you the block <code>malloc</code> returned as a pointer, Chapter 10 gives you a <code>FILE *</code>, Chapter 11 a file descriptor, and every linked list or growable array in real C is pointers and nothing else. There is no safety net here, because C has none of the C++ machinery you may be used to: no references, no <code>std::unique_ptr</code>, no iterators, no containers. When a C function must change something the caller owns, a pointer is the only mechanism the language has.</p>
+<p>A pointer is not magic: <strong>it is a variable whose value is a memory address</strong>. That one sentence explains the whole chapter. Because a pointer is a variable, it has an address of its own, so you can point at a pointer. Because its value is an address, the compiler needs the <strong>pointed-to type</strong> to know how many bytes to read there and how far <code>+1</code> should move. Nothing else about a pointer is special.</p>
+<ul><li><code>&amp;x</code> gives the address of <code>x</code>; <code>*p</code> gives the value stored at the address <code>p</code> holds.</li><li>An array name decays to a pointer to its first element, and <code>a[i]</code> is exactly <code>*(a + i)</code>.</li><li>Pointer arithmetic moves in units of the pointed-to type, never in bytes.</li><li><code>p-&gt;field</code> is <code>(*p).field</code>.</li></ul>
+<p>Five memory tables follow, one per idea: pointer, pointer-to-pointer, array decay, pointer arithmetic and struct pointer. Each is built from a program printed above it, and every address in every table is a real address from that program&#x27;s run. Read the code, the output and the table together; that triple is the mental model this chapter is asking you to build.</p>
+<aside class="callout note"><p><strong>Remember:</strong> Read any pointer line as three questions: <strong>whose address is stored here</strong>, <strong>what type lives at that address</strong>, and <strong>is it allowed to be NULL</strong>. If you can answer all three, the line is correct.</p>
+</aside>
+<h2 id="1-declaring-pointers-the-star-belongs-to-the-variable"><a class="anchor" href="#1-declaring-pointers-the-star-belongs-to-the-variable" aria-hidden="true">#</a>1. Declaring pointers: the star belongs to the variable</h2>
+<p>A pointer type is written by putting a <code>*</code> after the base type: <code>int *p;</code> is &quot;p is a pointer to int&quot;. The base type is the type of the thing at the far end of the address, and it is what makes <code>*p</code> an <code>int</code> and <code>p + 1</code> a jump of <code>sizeof(int)</code> bytes. Spacing is free: <code>int* p</code>, <code>int *p</code> and <code>int * p</code> are the same declaration. What is not free is where the star binds, which is to the <strong>declarator</strong>, not to the type.</p>
+<aside class="callout trap"><p><strong>TRAP. The <code>*</code> belongs to the variable, not the type.</strong> <code>int *p, q;</code> declares one pointer (<code>p</code>) and one ordinary <code>int</code> (<code>q</code>). Two pointers need two stars: <code>int *p, *q;</code>. The habit that never fails is one declaration per line.</p>
+</aside>
+<p>This is not a pedantic point: the mistake compiles, and the compiler&#x27;s only complaint is a warning about the line where you use <code>q</code> as if it were a pointer.</p>
+<div class="code code"><button class="copy" type="button" aria-label="Copy c source">Copy</button><pre><code>#include &lt;stdio.h&gt;
+int main(void) {
+    int x = 7;
+    int *p, q;              /* p is int *, q is a plain int */
+    p = &amp;x;
+    q = &amp;x;                 /* trying to make q a pointer too */
+    printf(&quot;*p = %d, q = %d\n&quot;, *p, q);
+    return 0;
+}</code></pre></div>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>*p = 7, q = -1591236768</code></pre></div>
+<div class="code code-bad"><button class="copy" type="button" aria-label="Copy buggy code">Copy</button><pre><code>$ gcc -Wall -Wextra ...
+t.c: In function ‘main’:
+t.c:7:7: warning: assignment to ‘int’ from ‘int *’ makes integer from pointer without a cast [-
+Wint-conversion]</code></pre></div>
+<p><code>q</code> now holds the low 32 bits of x&#x27;s 64-bit address, squeezed into an <code>int</code>. It is not an address, and <code>*(int *)q</code> would be undefined behaviour. Note also that the warning names the conversion (<code>-Wint-conversion</code>): reading warnings is cheaper than reading a core dump.</p>
+<h2 id="2-takes-an-address-follows-one"><a class="anchor" href="#2-takes-an-address-follows-one" aria-hidden="true">#</a>2. &amp; takes an address, * follows one</h2>
+<p>In C the unary <code>&amp;</code> means one thing only: address-of. (C++ reuses the symbol for references; C has no references.) The unary <code>*</code> in an expression means &quot;the value at this address&quot;, which is called <strong>dereferencing</strong>. The two are inverses, so <code>*(&amp;x)</code> is <code>x</code> again. The star therefore has two jobs, and only its position separates them: in a <strong>declaration</strong> it says &quot;this variable is a pointer&quot;, in an <strong>expression</strong> it says &quot;follow the pointer&quot;. <code>int *p = &amp;score;</code> uses both meanings in one line.</p>
+<div class="code code"><button class="copy" type="button" aria-label="Copy c source">Copy</button><pre><code>#include &lt;stdio.h&gt;
+int main(void) {
+    int score = 100;
+    int *p = &amp;score;
+
+    printf(&quot;score at %p holds %d\n&quot;, (void *)&amp;score, score);
+    printf(&quot;p     at %p holds %p\n&quot;, (void *)&amp;p, (void *)p);
+    printf(&quot;*p = %d\n&quot;, *p);
+
+    *p = 200;                      /* write through the pointer */
+    printf(&quot;after *p = 200: score = %d\n&quot;, score);
+
+    printf(&quot;sizeof(int) = %zu, sizeof(int *) = %zu\n&quot;,
+           sizeof(int), sizeof(int *));
+    return 0;
+}</code></pre></div>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>score at 0x7f3f646e076c holds 100
+p     at 0x7f3f646e0760 holds 0x7f3f646e076c
+*p = 100
+after *p = 200: score = 200
+sizeof(int) = 4, sizeof(int *) = 8</code></pre></div>
+<h4 id="memory-table-1-one-int-and-one-pointer-to-it"><a class="anchor" href="#memory-table-1-one-int-and-one-pointer-to-it" aria-hidden="true">#</a>Memory table 1: one int and one pointer to it</h4>
+<div class="table-wrap"><table><thead><tr><th>Name</th><th>Its own address</th><th>Value stored there</th><th>How you read it</th></tr></thead><tbody><tr><td><code>score</code>, an <code>int</code></td><td><code>0x7f3f646e076c</code></td><td><code>100</code>, then <code>200</code> after the write</td><td><code>score</code></td></tr><tr><td><code>p</code>, an <code>int *</code></td><td><code>0x7f3f646e0760</code></td><td><code>0x7f3f646e076c</code> = the address of <code>score</code></td><td><code>p</code> gives the address, <code>*p</code> gives the <code>int</code></td></tr></tbody></table></div>
+<p>Read the first two output lines as a pair: <code>&amp;score</code> and the <em>value</em> of <code>p</code> are the same number, which is exactly what &quot;p points at score&quot; means. The table adds the one fact people forget, that <code>p</code> itself lives somewhere: it is an eight-byte object at its own address whose contents happen to be another address. <code>sizeof(int)</code> is 4 and <code>sizeof(int *)</code> is 8, so the pointer is twice the size of the thing it points at, which is normal on a 64-bit machine, which is why passing a struct by pointer is cheap.</p>
+<h2 id="3-pointers-to-pointers"><a class="anchor" href="#3-pointers-to-pointers" aria-hidden="true">#</a>3. Pointers to pointers</h2>
+<p>Since a pointer is a variable, it has an address, and you can store that address in another pointer. <code>int **pp = &amp;p;</code> declares <code>pp</code> as a pointer to a pointer to int. Each <code>*</code> peels one level: <code>*pp</code> is <code>p</code>, <code>**pp</code> is the int. You need this whenever a function must change the caller&#x27;s <em>pointer</em> rather than the caller&#x27;s int, and it is the type of <code>argv</code> in <code>int main(int argc, char **argv)</code>, where each <code>argv[i]</code> is itself a <code>char *</code>.</p>
+<div class="code code"><button class="copy" type="button" aria-label="Copy c source">Copy</button><pre><code>#include &lt;stdio.h&gt;
+int main(void) {
+    int val = 42;
+    int *p = &amp;val;          /* p points to val */
+    int **pp = &amp;p;          /* pp points to p */
+
+    printf(&quot;val at %p holds %d\n&quot;, (void *)&amp;val, val);
+    printf(&quot;p   at %p holds %p\n&quot;, (void *)&amp;p, (void *)p);
+    printf(&quot;pp  at %p holds %p\n&quot;, (void *)&amp;pp, (void *)pp);
+
+    printf(&quot;*p = %d, **pp = %d\n&quot;, *p, **pp);
+    **pp = 99;              /* two hops: pp -&gt; p -&gt; val */
+    printf(&quot;after **pp = 99: val = %d\n&quot;, val);
+    return 0;
+}</code></pre></div>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>val at 0x7f41aa15c76c holds 42
+p   at 0x7f41aa15c760 holds 0x7f41aa15c76c
+pp  at 0x7f41aa15c758 holds 0x7f41aa15c760
+*p = 42, **pp = 42
+after **pp = 99: val = 99</code></pre></div>
+<h4 id="memory-table-2-pointer-pointer-to-pointer-and-the-chain-betw"><a class="anchor" href="#memory-table-2-pointer-pointer-to-pointer-and-the-chain-betw" aria-hidden="true">#</a>Memory table 2: pointer, pointer-to-pointer, and the chain between them</h4>
+<div class="table-wrap"><table><thead><tr><th>Variable</th><th>Own address</th><th>Value stored</th><th>Points at</th><th>What <code>**</code> level gives</th></tr></thead><tbody><tr><td><code>val</code> (<code>int</code>)</td><td><code>0x7f41aa15c76c</code></td><td><code>42</code>, then <code>99</code></td><td>nothing, it holds the number</td><td><code>val</code> = 42</td></tr><tr><td><code>p</code> (<code>int *</code>)</td><td><code>0x7f41aa15c760</code></td><td><code>0x7f41aa15c76c</code></td><td><code>val</code></td><td><code>*p</code> = 42</td></tr><tr><td><code>pp</code> (<code>int</code> <code>**</code>)</td><td><code>0x7f41aa15c758</code></td><td><code>0x7f41aa15c760</code></td><td><code>p</code></td><td><code>**pp</code> = 42</td></tr></tbody></table></div>
+<p>Follow the value column downwards and it is a chain: <code>pp</code> holds the address of <code>p</code>, <code>p</code> holds the address of <code>val</code>, <code>val</code> holds 42. That is all indirection means. <code>**pp = 99</code> walks the chain twice and writes into <code>val</code>, which is why the last line prints 99 even though the assignment never mentions <code>val</code>.</p>
+<h2 id="4-null-and-what-dereferencing-it-really-does"><a class="anchor" href="#4-null-and-what-dereferencing-it-really-does" aria-hidden="true">#</a>4. NULL, and what dereferencing it really does</h2>
+<p>A pointer that does not point anywhere yet should be set to <code>NULL</code>, and checked before every dereference you did not arrange yourself. The check costs one comparison; skipping it costs a crash you will debug at two in the morning.</p>
+<div class="code code"><button class="copy" type="button" aria-label="Copy c source">Copy</button><pre><code>#include &lt;stdio.h&gt;
+int main(void) {
+    int *p = NULL;
+    if (p != NULL) {
+        printf(&quot;Value: %d\n&quot;, *p);
+    } else {
+        printf(&quot;Pointer is NULL, not dereferencing\n&quot;);
+    }
+    printf(&quot;p prints as %p, and NULL == 0 is %d\n&quot;, (void *)p, NULL == 0);
+    return 0;
+}</code></pre></div>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>Pointer is NULL, not dereferencing
+p prints as (nil), and NULL == 0 is 1</code></pre></div>
+<aside class="callout tip"><p><strong>TIP. <code>NULL</code> is typically <code>((void *)0)</code>.</strong> You will also see plain <code>0</code> used as a null pointer constant. C++11 introduced <code>nullptr</code> as a type-safe null pointer; C only picked it up in C23, so in almost all C code you will meet <code>NULL</code>. Include <code>&lt;stdio.h&gt;</code> (or <code>&lt;stddef.h&gt;</code>) and it is defined for you.</p>
+</aside>
+<p>The book says a NULL dereference &quot;usually crashes your program with a segmentation fault&quot;. On this machine it does, and with sanitizers enabled it also names the line. Here is a four line program that does exactly that, built with <code>gcc -g -fsanitize=address,undefined</code>:</p>
+<div class="code code"><button class="copy" type="button" aria-label="Copy c source">Copy</button><pre><code>#include &lt;stdio.h&gt;
+int main(void) {
+    int *p = NULL;
+    printf(&quot;p = %p, about to write through it\n&quot;, (void *)p);
+    fflush(stdout);             /* keep the line if we crash */
+    *p = 5;                     /* write through a NULL pointer */
+    printf(&quot;never reached\n&quot;);
+    return 0;
+}</code></pre></div>
+<div class="code code-bad"><button class="copy" type="button" aria-label="Copy buggy code">Copy</button><pre><code>p = (nil), about to write through it
+t.c:7:8: runtime error: store to null pointer of type &#x27;int&#x27;
+AddressSanitizer:DEADLYSIGNAL
+=================================================================
+==47988==ERROR: AddressSanitizer: SEGV on unknown address 0x000000000000 (pc 0x55851d6a628a bp
+0x7f9cd8907770 sp 0x7f9cd8907760 T0)
+==47988==The signal is caused by a READ memory access.
+==47988==Hint: address points to the zero page.
+    #0 0x55851d6a628a in main t.c:7
+    #1 0x2abc401f3249  (/lib/x86_64-linux-gnu/libc.so.6+0x27249)
+    #2 0x2abc401f3304 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x27304)
+[exit status 1]</code></pre></div>
+<p>Three lines carry the diagnosis. UBSan&#x27;s <code>runtime error: store to null pointer of type &#x27;int&#x27;</code> names the operation and the type; ASan&#x27;s <code>SEGV on unknown address 0x000000000000</code> confirms the address really was zero; and <code>Hint: address points to the zero page</code> explains why the operating system refused. The <code>#0</code> frame gives the file and line. Without a sanitizer the same program prints <code>Segmentation fault (core dumped)</code> and tells you nothing about where. Note that <code>%p</code> prints a null pointer as <code>(nil)</code>: address 0 is never a legal object address.</p>
+<h2 id="5-arrays-decay-to-pointers"><a class="anchor" href="#5-arrays-decay-to-pointers" aria-hidden="true">#</a>5. Arrays decay to pointers</h2>
+<p>An array is a contiguous block of elements. Its name, in almost every expression, is converted to a pointer to the first element; that conversion is called <strong>decay</strong>, and it is why <code>int *q = nums;</code> needs no <code>&amp;</code>. Decay does <strong>not</strong> happen in three places: as the operand of <code>sizeof</code>, as the operand of <code>&amp;</code>, and when a char array is initialised from a string literal.</p>
+<div class="code code"><button class="copy" type="button" aria-label="Copy c source">Copy</button><pre><code>#include &lt;stdio.h&gt;
+int main(void) {
+    int nums[] = {10, 20, 30};
+    int *q = nums;                  /* no &amp; needed: the name decays */
+
+    printf(&quot;nums[0] at %p holds %d\n&quot;, (void *)&amp;nums[0], nums[0]);
+    printf(&quot;nums[1] at %p holds %d\n&quot;, (void *)&amp;nums[1], nums[1]);
+    printf(&quot;nums[2] at %p holds %d\n&quot;, (void *)&amp;nums[2], nums[2]);
+    printf(&quot;nums = %p, q = %p, &amp;nums = %p\n&quot;,
+           (void *)nums, (void *)q, (void *)&amp;nums);
+    printf(&quot;sizeof nums = %zu, sizeof q = %zu, sizeof &amp;nums = %zu\n&quot;,
+           sizeof nums, sizeof q, sizeof &amp;nums);
+    return 0;
+}</code></pre></div>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>nums[0] at 0x7f77ef3ac75c holds 10
+nums[1] at 0x7f77ef3ac760 holds 20
+nums[2] at 0x7f77ef3ac764 holds 30
+nums = 0x7f77ef3ac75c, q = 0x7f77ef3ac75c, &amp;nums = 0x7f77ef3ac75c
+sizeof nums = 12, sizeof q = 8, sizeof &amp;nums = 8</code></pre></div>
+<h4 id="memory-table-3-an-array-and-the-pointer-its-name-decays-to"><a class="anchor" href="#memory-table-3-an-array-and-the-pointer-its-name-decays-to" aria-hidden="true">#</a>Memory table 3: an array, and the pointer its name decays to</h4>
+<div class="table-wrap"><table><thead><tr><th>Slot</th><th>Address</th><th>Value</th><th>Every way to reach it</th></tr></thead><tbody><tr><td><code>nums[0]</code></td><td><code>0x7f77ef3ac75c</code></td><td>10</td><td><code>nums[0]</code>, <code>*nums</code>, <code>q[0]</code>, <code>*q</code></td></tr><tr><td><code>nums[1]</code></td><td><code>0x7f77ef3ac760</code></td><td>20</td><td><code>nums[1]</code>, <code>*(nums+1)</code>, <code>q[1]</code>, <code>*(q+1)</code></td></tr><tr><td><code>nums[2]</code></td><td><code>0x7f77ef3ac764</code></td><td>30</td><td><code>nums[2]</code>, <code>*(nums+2)</code>, <code>q[2]</code>, <code>*(q+2)</code></td></tr></tbody></table></div>
+<p>The addresses step by 4 bytes, the size of an <code>int</code>, and the name <code>nums</code> prints the address of slot 0. But <code>sizeof nums</code> is 12 and <code>sizeof q</code> is 8: the array is still an array where it is visible, and the pointer is a pointer. <code>&amp;nums</code> has the same address with a different type, <code>int (*)[3]</code>, so <code>&amp;nums + 1</code> would jump 12 bytes rather than 4. The moment the array is passed to a function, the parameter <code>int a[]</code> <em>is</em> <code>int *a</code>, the size is gone, and the function must be handed the length. That is the single most common source of C bugs in student code.</p>
+<h2 id="6-pointer-arithmetic-moves-in-elements"><a class="anchor" href="#6-pointer-arithmetic-moves-in-elements" aria-hidden="true">#</a>6. Pointer arithmetic moves in elements</h2>
+<p><code>p + 1</code> does not mean &quot;the next byte&quot;; it means &quot;the next element&quot;, so the compiler adds <code>sizeof(*p)</code> bytes. That is why a <code>char *</code> and an <code>int *</code> holding the same address step differently. Subtracting two pointers gives the number of <strong>elements</strong> between them, of type <code>ptrdiff_t</code>, and printing it needs <code>%td</code>. Valid pointers run from the first element to <strong>one past the last</strong>: that end pointer may be compared and subtracted, but never dereferenced.</p>
+<div class="code code"><button class="copy" type="button" aria-label="Copy c source">Copy</button><pre><code>#include &lt;stdio.h&gt;
+int main(void) {
+    int nums[] = {10, 20, 30, 40, 50};
+    int *p = nums;
+
+    for (int i = 0; i &lt; 5; i++)
+        printf(&quot;nums+%d at %p holds %d\n&quot;, i, (void *)(nums + i), *(nums + i));
+
+    printf(&quot;(p+1) - p = %td element(s)\n&quot;, (p + 1) - p);
+    printf(&quot;bytes between p and p+1 = %td\n&quot;, (char *)(p + 1) - (char *)p);
+    printf(&quot;*(p+2)=%d, p[2]=%d, 2[nums]=%d\n&quot;, *(p + 2), p[2], 2[nums]);
+    return 0;
+}</code></pre></div>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>nums+0 at 0x7f88f3a6f740 holds 10
+nums+1 at 0x7f88f3a6f744 holds 20
+nums+2 at 0x7f88f3a6f748 holds 30
+nums+3 at 0x7f88f3a6f74c holds 40
+nums+4 at 0x7f88f3a6f750 holds 50
+(p+1) - p = 1 element(s)
+bytes between p and p+1 = 4
+*(p+2)=30, p[2]=30, 2[nums]=30</code></pre></div>
+<h4 id="memory-table-4-pointer-arithmetic-moves-in-elements-not-byte"><a class="anchor" href="#memory-table-4-pointer-arithmetic-moves-in-elements-not-byte" aria-hidden="true">#</a>Memory table 4: pointer arithmetic moves in elements, not bytes</h4>
+<div class="table-wrap"><table><thead><tr><th>Index</th><th>Pointer</th><th>Address</th><th>Byte offset</th><th>Value</th></tr></thead><tbody><tr><td>0</td><td><code>nums + 0</code></td><td><code>0x7f88f3a6f740</code></td><td>0</td><td>10</td></tr><tr><td>1</td><td><code>nums + 1</code></td><td><code>0x7f88f3a6f744</code></td><td>+4</td><td>20</td></tr><tr><td>2</td><td><code>nums + 2</code></td><td><code>0x7f88f3a6f748</code></td><td>+8</td><td>30</td></tr><tr><td>3</td><td><code>nums + 3</code></td><td><code>0x7f88f3a6f74c</code></td><td>+12</td><td>40</td></tr><tr><td>4</td><td><code>nums + 4</code></td><td><code>0x7f88f3a6f750</code></td><td>+16</td><td>50</td></tr></tbody></table></div>
+<aside class="callout wut"><p><strong>WUT. <code>nums[i]</code> is defined as <code>*(nums + i)</code>.</strong> Addition is commutative, so <code>*(nums + i)</code> is <code>*(i +</code> <code>nums)</code>, which is <code>i[nums]</code>. That is why <code>2[nums]</code> really does print 30. Never write it; know it, because it proves that an index is nothing but a pointer offset, and it explains why <code>a[i]</code> and <code>*(a + i)</code> can never disagree.</p>
+</aside>
+<p>The <code>(p+1) - p</code> line prints 1, not 4: pointer subtraction counts elements. Cast both sides to <code>char</code> <code>*</code> and the same expression prints 4, the byte distance. <code>nums + 5</code> would be the one-past-the-end pointer, legal to compare against in a <code>p &lt; end</code> loop and illegal to dereference.</p>
+<h2 id="7-pointers-to-structs-and-the-arrow-operator"><a class="anchor" href="#7-pointers-to-structs-and-the-arrow-operator" aria-hidden="true">#</a>7. Pointers to structs and the arrow operator</h2>
+<p>Passing a struct by value copies every byte; passing a pointer copies eight. Real C therefore passes struct pointers almost everywhere. Through a pointer you must dereference before touching a member, and because <code>.</code> binds tighter than <code>*</code>, <code>*p.year</code> means <code>*(p.year)</code> and does not compile at all. The parentheses in <code>(*p).year</code> are mandatory.</p>
+<div class="code code"><button class="copy" type="button" aria-label="Copy c source">Copy</button><pre><code>#include &lt;stdio.h&gt;
+struct song {
+    char title[40];
+    int year;
+};
+
+int main(void) {
+    struct song track = {&quot;Karma Chameleon&quot;, 1983};
+    struct song *p = &amp;track;
+
+    printf(&quot;track at %p holds \&quot;%s\&quot;, %d\n&quot;, (void *)&amp;track, track.title, track.year);
+    printf(&quot;title at %p\n&quot;, (void *)track.title);
+    printf(&quot;year  at %p\n&quot;, (void *)&amp;track.year);
+    printf(&quot;p     at %p holds %p\n&quot;, (void *)&amp;p, (void *)p);
+    printf(&quot;(*p).title = %s, p-&gt;year = %d\n&quot;, (*p).title, p-&gt;year);
+    printf(&quot;sizeof(struct song) = %zu\n&quot;, sizeof(struct song));
+    return 0;
+}</code></pre></div>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>track at 0x7f8a15fad740 holds &quot;Karma Chameleon&quot;, 1983
+title at 0x7f8a15fad740
+year  at 0x7f8a15fad768
+p     at 0x7f8a15fad738 holds 0x7f8a15fad740
+(*p).title = Karma Chameleon, p-&gt;year = 1983
+sizeof(struct song) = 44</code></pre></div>
+<h4 id="memory-table-5-a-struct-its-members-and-a-pointer-to-it"><a class="anchor" href="#memory-table-5-a-struct-its-members-and-a-pointer-to-it" aria-hidden="true">#</a>Memory table 5: a struct, its members, and a pointer to it</h4>
+<div class="table-wrap"><table><thead><tr><th>Part</th><th>Address</th><th>Value</th><th>Both spellings</th></tr></thead><tbody><tr><td><code>track</code> (the struct)</td><td><code>0x7f8a15fad740</code></td><td>the whole 44-byte object</td><td><code>track</code></td></tr><tr><td><code>track.title</code></td><td><code>0x7f8a15fad740</code></td><td><code>&quot;Karma</code><br><code>Chameleon&quot;</code></td><td><code>(*p).title</code> and <code>p-&gt;title</code></td></tr><tr><td><code>track.year</code></td><td><code>0x7f8a15fad768</code></td><td><code>1983</code></td><td><code>(*p).year</code> and <code>p-&gt;year</code></td></tr><tr><td><code>p</code> (the pointer)</td><td><code>0x7f8a15fad738</code></td><td><code>0x7f8a15fad740</code> = address of <code>track</code></td><td><code>p</code></td></tr></tbody></table></div>
+<aside class="callout tip"><p><strong>TIP. The <code>-&gt;</code> operator is simply <code>(*p).field</code> written more clearly.</strong> You will see <code>-&gt;</code> far more often than <code>(*p).</code> in real C code. If you have a pointer to a struct, use <code>-&gt;</code>; if you have the struct itself, use <code>.</code>. Mixing them up is a compile error, which is the good kind of mistake.</p>
+</aside>
+<p>The addresses show the layout the compiler chose: <code>title</code> at offset 0 and <code>year</code> at offset 40, so the struct is 44 bytes with no padding, because the 40-byte array already ends on a 4-byte boundary. The arrow is not a different operation from the dot; it is the same member load with the dereference folded in.</p>
+<h2 id="8-the-chapter-program-swap-indirection-and-an-array-of-strin"><a class="anchor" href="#8-the-chapter-program-swap-indirection-and-an-array-of-strin" aria-hidden="true">#</a>8. The chapter program: swap, indirection and an array of strings</h2>
+<p>This program is the book&#x27;s &quot;Try It&quot; example, trimmed of one address print and split into two halves. The first half is the part that matters most: <code>swap</code> changes the caller&#x27;s <code>x</code> and <code>y</code> because it receives their addresses, so the assignments inside the function land on the caller&#x27;s storage rather than on copies.</p>
+<div class="code code"><button class="copy" type="button" aria-label="Copy c source">Copy</button><pre><code>#include &lt;stdio.h&gt;
+void swap(int *a, int *b) {
+    int temp = *a;
+    *a = *b;
+    *b = temp;
+}
+int main(void) {
+    int x = 10, y = 20;
+    printf(&quot;Before swap: x=%d, y=%d\n&quot;, x, y);
+    swap(&amp;x, &amp;y);
+    printf(&quot;After swap: x=%d, y=%d\n&quot;, x, y);
+    return 0;
+}</code></pre></div>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>Before swap: x=10, y=20
+After swap: x=20, y=10</code></pre></div>
+<p><code>swap</code> cannot be written with plain <code>int</code> parameters in C: <code>void swap(int a, int b)</code> would swap two copies and leave the caller&#x27;s variables untouched. Inside the function <code>*a</code> <em>is</em> the caller&#x27;s <code>x</code>, so <code>*a = *b</code> writes 20 into the caller&#x27;s storage. That is Chapter 7&#x27;s subject, and this is the pattern it builds on. The second half reaches <code>val</code> through two hops and walks an array of pointers, where each element of <code>words</code> is a <code>const char *</code> pointing at a string literal.</p>
+<div class="code code"><button class="copy" type="button" aria-label="Copy c source">Copy</button><pre><code>#include &lt;stdio.h&gt;
+int main(void) {
+    int val = 1985;
+    int *p = &amp;val;
+    int **pp = &amp;p;
+    *p = 1989;
+    printf(&quot;val = %d, *p = %d, **pp = %d\n&quot;, val, *p, **pp);
+
+    const char *words[] = {&quot;Totally&quot;, &quot;Radical&quot;, &quot;Tubular&quot;};
+    for (int i = 0; i &lt; 3; i++)
+        printf(&quot;words[%d] = %s\n&quot;, i, words[i]);
+    return 0;
+}</code></pre></div>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>val = 1989, *p = 1989, **pp = 1989
+words[0] = Totally
+words[1] = Radical
+words[2] = Tubular</code></pre></div>
+<h2 id="9-two-book-exercises-traced"><a class="anchor" href="#9-two-book-exercises-traced" aria-hidden="true">#</a>9. Two book exercises, traced</h2>
+<p>Exercise 2 asks what this prints. Work it out from the decay and arithmetic rules before you read the answer: <code>p</code> points at <code>a[2]</code>, so <code>*p</code> is 30, <code>*(p - 1)</code> steps back one element to 20, and <code>p[1]</code> is <code>*(p + 1)</code>, which is 40.</p>
+<div class="code code"><button class="copy" type="button" aria-label="Copy c source">Copy</button><pre><code>#include &lt;stdio.h&gt;
+int main(void) {
+    int a[] = {10, 20, 30, 40, 50};
+    int *p = a + 2;
+    printf(&quot;%d %d %d\n&quot;, *p, *(p - 1), p[1]);
+    printf(&quot;p - a = %td, so p points at a[%td]\n&quot;, p - a, p - a);
+    return 0;
+}</code></pre></div>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>30 20 40
+p - a = 2, so p points at a[2]</code></pre></div>
+<p>Exercise 5 is the pointer-to-pointer version: <code>int **pp = &amp;p; **pp = 20;</code> writes through two levels into <code>x</code>, so it prints 20. Exercise 4 is the &quot;where is the bug&quot; one: <code>int *get_value(void) { int</code> <code>result = 42; return &amp;result; }</code> hands back the address of a local that dies with the frame, and gcc says so with <code>-Wreturn-local-addr</code>.</p>
+<h2 id="10-common-errors-in-this-chapter"><a class="anchor" href="#10-common-errors-in-this-chapter" aria-hidden="true">#</a>10. Common errors in this chapter</h2>
+<div class="table-wrap"><table><thead><tr><th>What you wrote</th><th>What actually happens</th><th>Fix</th></tr></thead><tbody><tr><td><code>int *p, q;</code></td><td>only <code>p</code> is a pointer; <code>q</code> is an <code>int</code></td><td>one declaration per line, or <code>int</code> <code>*p, *q;</code></td></tr><tr><td><code>int *p; *p = 5;</code></td><td>p is uninitialised, so the write lands at a random address</td><td>initialise: <code>int *p = &amp;x;</code> or <code>=</code> <code>NULL</code></td></tr><tr><td><code>int *p = NULL; *p = 5;</code></td><td>SEGV at address 0, &quot;store to null pointer of type &#x27;int&#x27;&quot;</td><td>test <code>if (p != NULL)</code> before dereferencing</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>What you wrote</th><th>What actually happens</th><th>Fix</th></tr></thead><tbody><tr><td><code>printf(&quot;%d&quot;, p);</code></td><td>prints a truncated address; <code>-</code> <code>Wformat</code> warns</td><td><code>printf(&quot;%p&quot;, (void *)p);</code></td></tr><tr><td><code>*p.title</code></td><td>compile error: <code>p</code> is a pointer, did you mean <code>-&gt;</code>?</td><td><code>(*p).title</code> or <code>p-&gt;title</code></td></tr><tr><td><code>int *q = &amp;nums;</code></td><td>warning: <code>int (*)[3]</code> to <code>int *</code> incompatible pointer type</td><td><code>int *q = nums;</code> or <code>=</code> <code>&amp;nums[0];</code></td></tr><tr><td><code>for (p = nums; p &lt;= nums +</code><br><code>5; p++)</code></td><td>dereferences one past the last element</td><td><code>p &lt; nums + 5</code>, or compare against an <code>end</code> pointer</td></tr><tr><td><code>sizeof(a) / sizeof(a[0])</code> where <code>a</code> is a parameter</td><td>gives 2 on a 64-bit build, not the element count</td><td>pass the length as a separate parameter</td></tr><tr><td><code>int *f(void) { int r = 42;</code><br><code>return &amp;r; }</code></td><td><code>-Wreturn-local-addr</code>: the address dies with the frame</td><td>return the value, or a <code>static</code>/<code>malloc</code> ed object</td></tr><tr><td><code>p + 1</code> assumed to add one byte</td><td>it adds <code>sizeof(*p)</code> bytes</td><td>cast to <code>char *</code> when you really mean bytes</td></tr></tbody></table></div>
+<h2 id="11-night-before-card"><a class="anchor" href="#11-night-before-card" aria-hidden="true">#</a>11. Night-before card</h2>
+<aside class="callout note"><p><strong>Remember: Pointers, in eight lines.</strong> 1. A pointer is a variable holding an address. <code>&amp;x</code> makes one, <code>*p</code> follows one; <code>*(&amp;x)</code> is <code>x</code>. 2. The <code>*</code> binds to the variable: <code>int *p, q;</code> is one pointer and one int. 3. <code>int **pp</code> is a pointer to a pointer: <code>*pp</code> is the middle pointer, <code>**pp</code> is the int. 4. Initialise every pointer you do not set immediately to <code>NULL</code>, and test it before dereferencing. A null dereference is a SEGV at address 0. 5. An array name decays to a pointer to element 0; <code>a[i]</code> is <code>*(a + i)</code> and <code>2[nums]</code> is legal and horrible. 6. <code>p + 1</code> moves one <em>element</em>, <code>sizeof(*p)</code> bytes. <code>p2 - p1</code> counts elements, type <code>ptrdiff_t</code>, printed with <code>%td</code>. 7. Legal range is first element to one past the last; the end pointer may be compared, never dereferenced. 8. <code>p-&gt;field</code> is <code>(*p).field</code>. Use <code>-&gt;</code> for a pointer, <code>.</code> for the struct itself.</p>
+</aside>
+<aside class="callout tip"><p><strong>TIP.</strong> Before you hand in pointer code, walk every pointer variable once and answer: where does it point right now, how many elements are legal there, and could it be NULL? Then build with <code>gcc -std=c11 -Wall -Wextra -fsanitize=address,undefined -g</code> and run the same walk again; the sanitizer will catch the answer you got wrong.</p>
+</aside>
+<nav class="prevnext"><a class="prev" href="ch05-guide.html"><small>Previous chapter</small>5. Control Flow</a><a class="next" href="ch07-guide.html"><small>Next chapter</small>7. Functions</a></nav>
+</main>
+<aside class="toc" aria-label="On this page"><div class="toc-inner"><p class="toc-h">On this page</p><ul><li class="l2"><a href="#what-this-chapter-teaches-and-why-it-matters">What this chapter teaches, and why it matters</a></li><li class="l2"><a href="#1-declaring-pointers-the-star-belongs-to-the-variable">1. Declaring pointers: the star belongs to the variable</a></li><li class="l2"><a href="#2-takes-an-address-follows-one">2. &amp; takes an address, * follows one</a></li><li class="l2"><a href="#3-pointers-to-pointers">3. Pointers to pointers</a></li><li class="l2"><a href="#4-null-and-what-dereferencing-it-really-does">4. NULL, and what dereferencing it really does</a></li><li class="l2"><a href="#5-arrays-decay-to-pointers">5. Arrays decay to pointers</a></li><li class="l2"><a href="#6-pointer-arithmetic-moves-in-elements">6. Pointer arithmetic moves in elements</a></li><li class="l2"><a href="#7-pointers-to-structs-and-the-arrow-operator">7. Pointers to structs and the arrow operator</a></li><li class="l2"><a href="#8-the-chapter-program-swap-indirection-and-an-array-of-strin">8. The chapter program: swap, indirection and an array of strings</a></li><li class="l2"><a href="#9-two-book-exercises-traced">9. Two book exercises, traced</a></li><li class="l2"><a href="#10-common-errors-in-this-chapter">10. Common errors in this chapter</a></li><li class="l2"><a href="#11-night-before-card">11. Night-before card</a></li></ul></div></aside>
+</div>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

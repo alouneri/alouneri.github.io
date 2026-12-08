@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C Guide 9: Numbers and Casting · C Course Library</title>
+<link rel="stylesheet" href="assets/style.css">
+
+</head>
+<body>
+<header class="topbar">
+  <button class="menu-btn" type="button" aria-controls="sidebar" aria-expanded="false" aria-label="Open course menu">&#9776;</button>
+  <a class="brand" href="index.html"><span class="logo">C</span> Course Library</a>
+  <div class="search"><input id="q" type="search" placeholder="Search the course…" autocomplete="off" aria-label="Search the course"><div id="results" class="results" hidden></div></div>
+</header>
+<div class="layout has-toc">
+<nav class="sidebar" id="sidebar" aria-label="Course"><ul><li><a href="index.html">Home</a></li><li><a href="profile.html">Course profile</a></li><li class="ch"><span class="chn">1</span><div><span class="cht">Introduction</span><span class="chlinks"><a href="ch01-guide.html">Guide</a><a href="ch01-practice.html">Practice</a><a href="ch01-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">2</span><div><span class="cht">Variables</span><span class="chlinks"><a href="ch02-guide.html">Guide</a><a href="ch02-practice.html">Practice</a><a href="ch02-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">3</span><div><span class="cht">Strings</span><span class="chlinks"><a href="ch03-guide.html">Guide</a><a href="ch03-practice.html">Practice</a><a href="ch03-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">4</span><div><span class="cht">Expressions</span><span class="chlinks"><a href="ch04-guide.html">Guide</a><a href="ch04-practice.html">Practice</a><a href="ch04-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">5</span><div><span class="cht">Control Flow</span><span class="chlinks"><a href="ch05-guide.html">Guide</a><a href="ch05-practice.html">Practice</a><a href="ch05-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">6</span><div><span class="cht">Pointers</span><span class="chlinks"><a href="ch06-guide.html">Guide</a><a href="ch06-practice.html">Practice</a><a href="ch06-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">7</span><div><span class="cht">Functions</span><span class="chlinks"><a href="ch07-guide.html">Guide</a><a href="ch07-practice.html">Practice</a><a href="ch07-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">8</span><div><span class="cht">Allocating Memory</span><span class="chlinks"><a href="ch08-guide.html">Guide</a><a href="ch08-practice.html">Practice</a><a href="ch08-answers.html">Key</a></span></div></li><li class="ch open"><span class="chn">9</span><div><span class="cht">Numbers and Casting</span><span class="chlinks"><a href="ch09-guide.html" aria-current=page>Guide</a><a href="ch09-practice.html">Practice</a><a href="ch09-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">10</span><div><span class="cht">Standard I/O</span><span class="chlinks"><a href="ch10-guide.html">Guide</a><a href="ch10-practice.html">Practice</a><a href="ch10-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">11</span><div><span class="cht">Low-Level I/O</span><span class="chlinks"><a href="ch11-guide.html">Guide</a><a href="ch11-practice.html">Practice</a><a href="ch11-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">12</span><div><span class="cht">Odds and Ends</span><span class="chlinks"><a href="ch12-guide.html">Guide</a><a href="ch12-practice.html">Practice</a><a href="ch12-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">A</span><div><span class="cht">Macros (Appendix A)</span><span class="chlinks"><a href="ch13-guide.html">Guide</a><a href="ch13-practice.html">Practice</a><a href="ch13-answers.html">Key</a></span></div></li></ul></nav>
+<main id="main">
+<header class="doc-head"><p class="kicker">Chapter 9 · Guide</p><h1>C Guide 9: Numbers and Casting</h1><p class="subtitle">Integer widths and ranges, overflow, promotions, casts, and floating-point precision · based on <em>Gorgo C for C++ Programmers</em> ch. 9 · every program compiled and run</p><div class="doc-actions"><nav class="tabs" aria-label="Chapter materials"><a href="ch09-guide.html" aria-current=page>Guide</a><a href="ch09-practice.html">Practice set</a><a href="ch09-answers.html">Answer key</a></nav><a class="pdf-link" href="pdf/C_G09_Numbers_Casting.pdf" download>Download PDF</a></div></header>
+<p>This is the ninth booklet in the C course library. It covers <strong>Chapter 9 of <em>Gorgo C for C++</em> <em>Programmers</em></strong> (Numbers and Casting): the types that hold numbers, the ranges they really have, what happens when arithmetic leaves those ranges, how C quietly converts between types, and what a cast does and does not do. Every program below was compiled with <code>gcc -std=c11 -Wall -Wextra</code> and run on this machine; the green boxes are the real output, not the book&#x27;s.</p>
+<h2 id="what-this-chapter-teaches-and-why-it-matters"><a class="anchor" href="#what-this-chapter-teaches-and-why-it-matters" aria-hidden="true">#</a>What this chapter teaches, and why it matters</h2>
+<p>In C there is no separate &quot;string&quot; and no separate &quot;character&quot;: there are only numbers of different widths. A <code>char</code> is a small integer, a string is an array of small integers ending in a zero byte, and a pointer is an integer that happens to be an address. The type you write is not a property of the bits; it is an instruction to the compiler about <strong>how many bytes to read</strong> and <strong>how to interpret them</strong>. That single idea explains every surprise in this chapter.</p>
+<ul><li><strong>Widths and ranges.</strong> <code>int</code> is 4 bytes here, <code>long</code> is 8, <code>char</code> is 1 and may be signed or unsigned. The standard only guarantees minimums, so code that assumes a width is a bug waiting for another machine.</li><li><strong>Silent conversions.</strong> Mix a signed and an unsigned value and the signed one is converted, which is why <code>-1 &lt; 1u</code> is false. Subtract two <code>size_t</code> values and a small negative number becomes a huge positive one.</li><li><strong>Overflow.</strong> Unsigned arithmetic wraps, and that is defined. Signed overflow is <strong>undefined behavior</strong>: the optimizer is allowed to assume it never happens, so a check like <code>if (x + 1 &lt; x)</code> can be deleted.</li><li><strong>Precision.</strong> Floating point is binary, so <code>0.1 + 0.2</code> is not <code>0.3</code>, and <code>float f = 1.2;</code> does not compare equal to <code>1.2</code>.</li></ul>
+<aside class="callout note"><p><strong>Remember:</strong> Two tools do most of the work in this guide. <code>gcc -Wall -Wextra</code> already warns about sign comparisons and pointer-to-integer casts; <code>gcc -fsanitize=undefined</code> (UBSan) reports signed overflow, bad shifts and out-of-range float-to-int conversions <strong>at run time</strong>, with the source line. The red boxes below are the messages this machine actually printed.</p>
+</aside>
+<h2 id="part-1-everything-is-a-number"><a class="anchor" href="#part-1-everything-is-a-number" aria-hidden="true">#</a>Part 1. Everything is a number</h2>
+<p>When you write <code>char word[] = &quot;Hola&quot;;</code> the compiler lays out five bytes: the ASCII codes for <code>H</code>, <code>o</code>, <code>l</code>, <code>a</code>, and a zero byte that marks the end. <code>printf(&quot;%s&quot;)</code> does not know about text either; it walks that array printing one number at a time until it reaches the zero. <code>&lt;string.h&gt;</code> is just a set of loops over those numbers. This is why <code>&#x27;A&#x27;</code> can be printed with <code>%d</code> and why <code>&#x27;A&#x27; + 3</code> is <code>&#x27;D&#x27;</code>: the arithmetic happens on the numeric code.</p>
+<div class="code code"><button class="copy" type="button" aria-label="Copy c source">Copy</button><pre><code>#include &lt;stdio.h&gt;
+int main(void) {
+    char word[] = &quot;Hola&quot;;
+    printf(&quot;String: %s\n&quot;, word);
+    printf(&quot;Bytes:&quot;);
+    for (int i = 0; i &lt; (int)sizeof(word); i++)
+        printf(&quot; %d&quot;, word[i]);
+    printf(&quot;\n&quot;);
+    char ch = &#x27;A&#x27;;
+    printf(&quot;&#x27;%c&#x27; is %d\n&quot;, ch, ch);
+    printf(&quot;&#x27;%c&#x27; + 3 = &#x27;%c&#x27; (%d)\n&quot;, ch, ch + 3, ch + 3);
+    return 0;
+}</code></pre></div>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>String: Hola
+Bytes: 72 111 108 97 0
+&#x27;A&#x27; is 65
+&#x27;A&#x27; + 3 = &#x27;D&#x27; (68)</code></pre></div>
+<h2 id="part-2-integer-types-sizes-and-ranges"><a class="anchor" href="#part-2-integer-types-sizes-and-ranges" aria-hidden="true">#</a>Part 2. Integer types, sizes and ranges</h2>
+<p>The book&#x27;s table for a typical 64-bit system is the one worth memorising. The last column is the literal suffix needed when a constant is too big for <code>int</code>.</p>
+<div class="table-wrap"><table><thead><tr><th>Type</th><th>Bytes</th><th>Range</th><th>Suffix</th></tr></thead><tbody><tr><td><code>signed char</code></td><td>1</td><td>-128 to 127</td><td></td></tr><tr><td><code>unsigned char</code></td><td>1</td><td>0 to 255</td><td></td></tr><tr><td><code>short</code></td><td>2</td><td>-32768 to 32767</td><td></td></tr><tr><td><code>unsigned short</code></td><td>2</td><td>0 to 65535</td><td></td></tr><tr><td><code>int</code></td><td>4</td><td>-2147483648 to 2147483647</td><td></td></tr><tr><td><code>unsigned int</code></td><td>4</td><td>0 to 4294967295</td><td><code>U</code></td></tr><tr><td><code>long</code></td><td>8</td><td>-9223372036854775808 to 9223372036854775807</td><td><code>L</code></td></tr><tr><td><code>unsigned long</code></td><td>8</td><td>0 to 18446744073709551615</td><td><code>UL</code></td></tr><tr><td><code>long long</code></td><td>8</td><td>same as <code>long</code> here</td><td><code>LL</code></td></tr><tr><td><code>unsigned long long</code></td><td>8</td><td>same as <code>unsigned long</code> here</td><td><code>ULL</code></td></tr></tbody></table></div>
+<p>Signed integers use <strong>two&#x27;s complement</strong>: the top bit is the sign, and negative values are encoded so that addition and subtraction work the same for signed and unsigned. One consequence is visible in the table: there is one more negative value than positive, and zero has only one representation. The other consequence is that <code>-1</code> and <code>4294967295u</code> have identical bits, which is where Part 5 comes from.</p>
+<div class="code code"><button class="copy" type="button" aria-label="Copy c source">Copy</button><pre><code>#include &lt;stdio.h&gt;
+#include &lt;limits.h&gt;
+int main(void) {
+    printf(&quot;char       %zu byte  %d .. %d\n&quot;, sizeof(char), CHAR_MIN, CHAR_MAX);
+    printf(&quot;short      %zu bytes %d .. %d\n&quot;, sizeof(short), SHRT_MIN, SHRT_MAX);
+    printf(&quot;int        %zu bytes %d .. %d\n&quot;, sizeof(int), INT_MIN, INT_MAX);
+    printf(&quot;unsigned   %zu bytes 0 .. %u\n&quot;, sizeof(unsigned), UINT_MAX);
+    printf(&quot;long       %zu bytes %ld .. %ld\n&quot;, sizeof(long), LONG_MIN, LONG_MAX);
+    printf(&quot;long long  %zu bytes %lld .. %lld\n&quot;, sizeof(long long), LLONG_MIN, LLONG_MAX);
+#if CHAR_MIN &lt; 0
+    printf(&quot;CHAR_MIN is negative, so plain char is signed here\n&quot;);
+#else
+    printf(&quot;CHAR_MIN is zero, so plain char is unsigned here\n&quot;);
+#endif
+    return 0;
+}</code></pre></div>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>char       1 byte  -128 .. 127
+short      2 bytes -32768 .. 32767
+int        4 bytes -2147483648 .. 2147483647
+unsigned   4 bytes 0 .. 4294967295
+long       8 bytes -9223372036854775808 .. 9223372036854775807
+long long  8 bytes -9223372036854775808 .. 9223372036854775807
+CHAR_MIN is negative, so plain char is signed here</code></pre></div>
+<aside class="callout trap"><p><strong>TRAP.</strong> The other integer types are signed by default, but <code>char</code> is different: its signedness is implementation-defined. On x86_64 <code>char</code> is signed, on ARM it is unsigned. So <code>char c = 200;</code> is <code>-56</code> on this machine and <code>200</code> on a phone. If you store bytes, write <code>unsigned char</code> or <code>uint8_t</code> and the question disappears.</p>
+</aside>
+<h2 id="part-3-stdint-h-types-with-a-promised-width"><a class="anchor" href="#part-3-stdint-h-types-with-a-promised-width" aria-hidden="true">#</a>Part 3. stdint.h: types with a promised width</h2>
+<p>Because <code>int</code> may be 2 bytes on a small embedded target, C99 added <code>&lt;stdint.h&gt;</code>: <code>int8_t</code>, <code>uint8_t</code>, <code>int32_t</code>, <code>int64_t</code> and their unsigned partners exist <strong>only if</strong> the machine has a type of exactly that width, which every desktop and phone does. Use them where the byte count is part of a contract: file formats, network packets, hardware registers.</p>
+<p>Keep plain <code>int</code> for counters and loop indices.</p>
+<div class="code code"><button class="copy" type="button" aria-label="Copy c source">Copy</button><pre><code>#include &lt;stdio.h&gt;
+#include &lt;stdint.h&gt;
+#include &lt;inttypes.h&gt;
+int main(void) {
+    int8_t   a = -128;
+    uint8_t  b = 255;
+    int16_t  c = -32768;
+    int32_t  d = -2147483647 - 1;
+    uint64_t e = 18446744073709551615ULL;
+    printf(&quot;int8_t   %&quot; PRId8  &quot;  (%zu byte)\n&quot;, a, sizeof a);
+    printf(&quot;uint8_t  %&quot; PRIu8  &quot;  (%zu byte)\n&quot;, b, sizeof b);
+    printf(&quot;int16_t  %&quot; PRId16 &quot; (%zu bytes)\n&quot;, c, sizeof c);
+    printf(&quot;int32_t  %&quot; PRId32 &quot; (%zu bytes)\n&quot;, d, sizeof d);
+    printf(&quot;uint64_t %&quot; PRIu64 &quot; (%zu bytes)\n&quot;, e, sizeof e);
+    return 0;
+}</code></pre></div>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>int8_t   -128  (1 byte)
+uint8_t  255  (1 byte)
+int16_t  -32768 (2 bytes)
+int32_t  -2147483648 (4 bytes)
+uint64_t 18446744073709551615 (8 bytes)</code></pre></div>
+<p>Printing them is the awkward part: you cannot write <code>%d</code> for an <code>int64_t</code> on every platform, so <code>&lt;inttypes.h&gt;</code> supplies macros that expand to the right conversion, pasted next to the string literal. The macros already include the length modifier, which is why <code>&quot;%&quot; PRId32</code> works with no cast.</p>
+<aside class="callout tip"><p><strong>TIP.</strong> Prefer <code>PRId32</code>/<code>PRIu64</code> to casting every argument to <code>long long</code>: a cast works, but it hides a real width change from the reader.</p>
+</aside>
+<h2 id="part-4-overflow-unsigned-wraps-signed-is-undefined"><a class="anchor" href="#part-4-overflow-unsigned-wraps-signed-is-undefined" aria-hidden="true">#</a>Part 4. Overflow: unsigned wraps, signed is undefined</h2>
+<p>N Unsigned arithmetic wraps modulo 2 , and the standard requires it. Signed overflow is undefined, so the optimizer may assume it cannot happen: it can delete a check that depends on the wrapped value, or produce a different result at <code>-O2</code> than at <code>-O0</code>.</p>
+<div class="code code"><button class="copy" type="button" aria-label="Copy c source">Copy</button><pre><code>#include &lt;stdio.h&gt;
+#include &lt;limits.h&gt;
+int main(void) {
+    unsigned u = UINT_MAX;
+    printf(&quot;UINT_MAX        = %u\n&quot;, u);
+    printf(&quot;UINT_MAX + 1u   = %u\n&quot;, u + 1u);
+    unsigned zero = 0;
+    printf(&quot;0u - 1          = %u\n&quot;, zero - 1);
+    unsigned char c = 255;
+    c = c + 1;              /* promoted to int 256, truncated on store */
+    printf(&quot;(unsigned char)255 + 1 = %u\n&quot;, c);
+    unsigned short s = 65535;
+    s = s + 1;
+    printf(&quot;(unsigned short)65535 + 1 = %u\n&quot;, s);
+    return 0;
+}</code></pre></div>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>UINT_MAX        = 4294967295
+UINT_MAX + 1u   = 0
+0u - 1          = 4294967295
+(unsigned char)255 + 1 = 0
+(unsigned short)65535 + 1 = 0</code></pre></div>
+<p>Now the same shape with a signed type. The program below is the one in the red box: UBSan prints the exact expression, the source line, and the type it could not represent, and then the program carries on with whatever the hardware did.</p>
+<div class="code code"><button class="copy" type="button" aria-label="Copy c source">Copy</button><pre><code>#include &lt;stdio.h&gt;
+#include &lt;limits.h&gt;
+int main(void) {
+    int big = INT_MAX;
+    printf(&quot;before: %d\n&quot;, big);
+    big = big + 1;
+    printf(&quot;after:  %d\n&quot;, big);
+    return 0;
+}</code></pre></div>
+<div class="code code-bad"><button class="copy" type="button" aria-label="Copy buggy code">Copy</button><pre><code>before: 2147483647
+after:  -2147483648
+t.c:6:9: runtime error: signed integer overflow: 2147483647 + 1 cannot be represented in type &#x27;int&#x27;
+[exit status 0]</code></pre></div>
+<aside class="callout trap"><p><strong>TRAP.</strong> Do not test for signed overflow <strong>after</strong> the fact. <code>if (x + 1 &lt; x)</code> is exactly the check the optimizer is allowed to remove, because it assumes <code>x + 1</code> did not overflow. Test before: <code>if (x ==</code> <code>INT_MAX)</code>, or do the arithmetic in a wider type, or use <code>__builtin_add_overflow(a, b, &amp;result)</code>, which is defined and returns whether it overflowed.</p>
+</aside>
+<p>Two flags change the rules: <code>-fwrapv</code> makes signed overflow wrap like unsigned, and <code>-ftrapv</code> aborts instead. Neither is the default, and neither makes the code portable.</p>
+<h2 id="part-5-signed-meets-unsigned"><a class="anchor" href="#part-5-signed-meets-unsigned" aria-hidden="true">#</a>Part 5. Signed meets unsigned</h2>
+<p>The usual arithmetic conversions (Part 6) reduce to one rule: when an <code>int</code> meets an <code>unsigned int</code>, the <code>int</code> becomes unsigned, so negative values become large positives. Thus <code>-1 &lt; 1u</code> is <strong>false</strong> while <code>-1 &lt; 1</code> is true. GCC warns with <code>-Wsign-compare</code>, which <code>-Wextra</code> turns on.</p>
+<div class="code code"><button class="copy" type="button" aria-label="Copy c source">Copy</button><pre><code>#include &lt;stdio.h&gt;
+int main(void) {
+    int neg = -1;
+    unsigned one = 1;
+    printf(&quot;-1 &lt; 1u  -&gt; %s\n&quot;, neg &lt; one ? &quot;true&quot; : &quot;false&quot;);
+    printf(&quot;-1 &lt; 1   -&gt; %s\n&quot;, neg &lt; 1 ? &quot;true&quot; : &quot;false&quot;);
+    printf(&quot;(unsigned)-1 = %u\n&quot;, (unsigned)neg);
+    unsigned count = 3;
+    int limit = -1;
+    printf(&quot;count &lt; limit -&gt; %s\n&quot;, count &lt; limit ? &quot;true&quot; : &quot;false&quot;);
+    return 0;
+}</code></pre></div>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>-1 &lt; 1u  -&gt; false
+-1 &lt; 1   -&gt; true
+(unsigned)-1 = 4294967295
+count &lt; limit -&gt; true</code></pre></div>
+<div class="code code-bad"><button class="copy" type="button" aria-label="Copy buggy code">Copy</button><pre><code>$ gcc -Wall -Wextra ...
+t.c: In function ‘main’:
+t.c:5:36: warning: comparison of integer expressions of different signedness: ‘int’ and ‘unsigned
+int’ [-Wsign-compare]
+    5 |     printf(&quot;-1 &lt; 1u  -&gt; %s\n&quot;, neg &lt; one ? &quot;true&quot; : &quot;false&quot;);</code></pre></div>
+<aside class="callout trap"><p><strong>TRAP.</strong> A related surprise comes from unsigned arithmetic with <code>strlen</code>. <code>strlen</code> returns a <code>size_t</code>, an unsigned type, so subtracting two lengths gives an unsigned result. If the first string is shorter, the answer is a huge positive number instead of a small negative one, and any later comparison or index built from it is wrong.</p>
+</aside>
+<div class="code code"><button class="copy" type="button" aria-label="Copy c source">Copy</button><pre><code>#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+int main(void) {
+    const char *a = &quot;Jump&quot;;        /* strlen = 4 */
+    const char *b = &quot;Jump!!!!&quot;;    /* strlen = 8 */
+    size_t diff = strlen(a) - strlen(b);
+    printf(&quot;size_t difference: %zu\n&quot;, diff);
+    long sdiff = (long)strlen(a) - (long)strlen(b);
+    printf(&quot;signed difference: %ld\n&quot;, sdiff);
+    printf(&quot;is a shorter? %s\n&quot;, strlen(a) &lt; strlen(b) ? &quot;yes&quot; : &quot;no&quot;);
+    return 0;
+}</code></pre></div>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>size_t difference: 18446744073709551612
+signed difference: -4
+is a shorter? yes</code></pre></div>
+<aside class="callout tip"><p><strong>TIP.</strong> When a length difference can be negative, subtract as <code>long</code> or <code>ptrdiff_t</code>, or compare the lengths directly instead of subtracting them. And compile with <code>-Wextra</code>: the sign-compare warning catches most of these before the program runs.</p>
+</aside>
+<h2 id="part-6-integer-promotion-and-the-usual-arithmetic-conversion"><a class="anchor" href="#part-6-integer-promotion-and-the-usual-arithmetic-conversion" aria-hidden="true">#</a>Part 6. Integer promotion and the usual arithmetic conversions</h2>
+<p>Two rules cover every mixed-type expression in C. <strong>Integer promotion</strong> comes first: any type narrower than <code>int</code> (<code>char</code>, <code>short</code>, <code>unsigned char</code>, <code>unsigned short</code>, bit-fields) is converted to <code>int</code> if <code>int</code> can hold all its values, otherwise to <code>unsigned int</code>. That is why <code>sizeof(c + c)</code> is 4 for a <code>char c</code>, and why <code>(unsigned char)255 + 1</code> is the <code>int</code> 256, not 0. The conversion on store is what truncates it back.</p>
+<p><strong>The usual arithmetic conversions</strong> then apply to the two operands: if either is <code>long double</code>, <code>double</code> or <code>float</code>, the other follows; otherwise both are promoted, and if they now differ in signedness, the signed operand becomes unsigned when the unsigned type is at least as wide.</p>
+<div class="code code"><button class="copy" type="button" aria-label="Copy c source">Copy</button><pre><code>#include &lt;stdio.h&gt;
+int main(void) {
+    unsigned short us = 65535;
+    short s = -1;
+    printf(&quot;us + 1        = %u   (int arithmetic, 65536)\n&quot;, us + 1);
+    printf(&quot;sizeof(us+us) = %zu  (int, not short)\n&quot;, sizeof(us + us));
+    printf(&quot;sizeof(&#x27;a&#x27;)   = %zu  (a char literal is an int)\n&quot;, sizeof(&#x27;a&#x27;));
+    printf(&quot;s == -1       -&gt; %s\n&quot;, s == -1 ? &quot;yes&quot; : &quot;no&quot;);
+    int minus = -2;
+    unsigned int ui = 1;
+    printf(&quot;-2 + 1u       = %u\n&quot;, minus + ui);
+    printf(&quot;(long)-2 + 1u = %ld\n&quot;, (long)minus + ui);
+    printf(&quot;7 / 2         = %d, 7.0 / 2 = %.1f\n&quot;, 7 / 2, 7.0 / 2);
+    return 0;
+}</code></pre></div>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>us + 1        = 65536   (int arithmetic, 65536)
+sizeof(us+us) = 4  (int, not short)
+sizeof(&#x27;a&#x27;)   = 4  (a char literal is an int)
+s == -1       -&gt; yes
+-2 + 1u       = 4294967295
+(long)-2 + 1u = -1
+7 / 2         = 3, 7.0 / 2 = 3.5</code></pre></div>
+<aside class="callout wut"><p><strong>WUT.</strong> <code>sizeof(&#x27;a&#x27;)</code> is 4 in C and 1 in C++. A character constant has type <code>int</code> in C, because that is what the language had before prototypes, and the committee never changed it. If you are coming from C++, this is the first place where &quot;the same expression&quot; means something different.</p>
+</aside>
+<h2 id="part-7-casts-type-value"><a class="anchor" href="#part-7-casts-type-value" aria-hidden="true">#</a>Part 7. Casts: (type)value</h2>
+<p>A cast forces the compiler to treat a value as another type. C has one syntax, <code>(type)value</code>, and it works only between scalar types. Floating point to integer <strong>truncates toward zero</strong>, it does not round; integer to a narrower integer keeps the low bits, so 300 becomes 44 in an <code>unsigned char</code>.</p>
+<div class="table-wrap"><table><thead><tr><th>From / to</th><th>Integer</th><th>Floating point</th><th>Pointer</th></tr></thead><tbody><tr><td>Integer</td><td>yes</td><td>yes</td><td>yes, via <code>intptr_t</code></td></tr><tr><td>Floating point</td><td>yes, truncates</td><td>yes</td><td>no</td></tr><tr><td>Pointer</td><td>yes, the address</td><td>no</td><td>yes</td></tr></tbody></table></div>
+<div class="code code"><button class="copy" type="button" aria-label="Copy c source">Copy</button><pre><code>#include &lt;stdio.h&gt;
+int main(void) {
+    double pi = 3.14159;
+    printf(&quot;(int)%.5f = %d\n&quot;, pi, (int)pi);
+    printf(&quot;(int)-3.9 = %d  (toward zero, not down)\n&quot;, (int)-3.9);
+    int big = 300;
+    printf(&quot;(unsigned char)300 = %u  (300 - 256)\n&quot;, (unsigned char)big);
+    short neg = -1;
+    printf(&quot;(unsigned short)-1 = %u\n&quot;, (unsigned short)neg);
+    printf(&quot;(double)7 / 2 = %.1f, 7 / 2 = %d\n&quot;, (double)7 / 2, 7 / 2);
+    int val = 42;
+    void *vp = &amp;val;
+    int *ip = (int *)vp;
+    printf(&quot;void * round trip: %d\n&quot;, *ip);
+    return 0;
+}</code></pre></div>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>(int)3.14159 = 3
+(int)-3.9 = -3  (toward zero, not down)
+(unsigned char)300 = 44  (300 - 256)
+(unsigned short)-1 = 65535
+(double)7 / 2 = 3.5, 7 / 2 = 3
+void * round trip: 42</code></pre></div>
+<p>A cast says &quot;I know what I am doing, suppress the warning&quot;. It does not change the bits beyond the conversion rules, and it does not make a wrong program right. The classic misuse is treating a cast as a parser:</p>
+<div class="code code"><button class="copy" type="button" aria-label="Copy c source">Copy</button><pre><code>#include &lt;stdio.h&gt;
+int main(void) {
+    char *movie_year = &quot;1985&quot;;
+    int bad_year = (int)movie_year;
+    printf(&quot;You got a %d!\n&quot;, bad_year);
+    return 0;
+}</code></pre></div>
+<div class="code code-bad"><button class="copy" type="button" aria-label="Copy buggy code">Copy</button><pre><code>t.c: In function ‘main’:
+t.c:4:20: warning: cast from pointer to integer of different size [-Wpointer-to-int-cast]
+    4 |     int bad_year = (int)movie_year;</code></pre></div>
+<aside class="callout trap"><p><strong>TRAP.</strong> Casting a <code>char *</code> to <code>int</code> does not convert the text <code>&quot;1985&quot;</code> to the number 1985. It takes the <strong>address</strong> of the string and chops it to fit an <code>int</code>. On a 64-bit system the pointer is 8 bytes and the <code>int</code> is 4, so GCC warns that you are casting a pointer to an integer of different size, and the number you print changes with every run. Use <code>strtol</code> (Part 9) to parse text.</p>
+</aside>
+<p><code>void *</code> converts to and from any object pointer without a cast, which is why <code>malloc</code> results need none. Casting to <code>unsigned char *</code> is the blessed way to inspect an object one byte at a time.</p>
+<h2 id="part-8-floating-point-precision-you-can-see"><a class="anchor" href="#part-8-floating-point-precision-you-can-see" aria-hidden="true">#</a>Part 8. Floating point: precision you can see</h2>
+<p>Floating point types are always signed and always approximate. The fraction is stored as a sum of negative powers of two, so 0.5 and 0.25 are exact while 0.1 and 0.2 are not. Rounding gets you the nearest representable value, and every operation can add another half-bit of error.</p>
+<div class="table-wrap"><table><thead><tr><th>Type</th><th>Bytes</th><th>Range</th><th>Digits / suffix</th></tr></thead><tbody><tr><td><code>float</code></td><td>4</td><td>about 3.4e38</td><td>6 to 7 digits, suffix <code>F</code></td></tr><tr><td><code>double</code></td><td>8</td><td>about 1.7e308</td><td>15 to 16 digits, no suffix</td></tr><tr><td><code>long double</code></td><td>16</td><td>about 1.1e4932</td><td>18 to 19 digits, suffix <code>L</code></td></tr></tbody></table></div>
+<div class="code code"><button class="copy" type="button" aria-label="Copy c source">Copy</button><pre><code>#include &lt;stdio.h&gt;
+int main(void) {
+    double a = 0.1, b = 0.2;
+    printf(&quot;0.1 + 0.2 = %.17f\n&quot;, a + b);
+    printf(&quot;0.3       = %.17f\n&quot;, 0.3);
+    printf(&quot;equal?      %s\n&quot;, a + b == 0.3 ? &quot;yes&quot; : &quot;no&quot;);
+    printf(&quot;difference  %.3e\n&quot;, a + b - 0.3);
+    float f = 1.2f;
+    printf(&quot;f              = %.9f\n&quot;, (double)f);
+    printf(&quot;f == 1.2f      -&gt; %s\n&quot;, f == 1.2f ? &quot;yes&quot; : &quot;no&quot;);
+    printf(&quot;(double)f == 1.2 -&gt; %s\n&quot;, (double)f == 1.2 ? &quot;yes&quot; : &quot;no&quot;);
+    printf(&quot;(double)f - 1.2  = %.3e\n&quot;, (double)f - 1.2);
+    return 0;
+}</code></pre></div>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>0.1 + 0.2 = 0.30000000000000004
+0.3       = 0.29999999999999999
+equal?      no
+difference  5.551e-17
+f              = 1.200000048
+f == 1.2f      -&gt; yes
+(double)f == 1.2 -&gt; no
+(double)f - 1.2  = 4.768e-08</code></pre></div>
+<p>The first three lines are the whole story: the sum is not 0.3, it is 0.30000000000000004, and <code>==</code> says no. The <code>float</code> lines show the book&#x27;s <code>1.2</code> example: assigning the <code>double</code> literal 1.2 to a <code>float</code> rounds it, and promoting it back to <code>double</code> for the comparison does not recover the lost bits. Compare against <code>1.2f</code>, which was rounded the same way, and it matches.</p>
+<aside class="callout note"><p><strong>Remember:</strong> Never compare floating point with <code>==</code> unless you mean &quot;the same bits&quot;: compare <code>fabs(x - y) &lt; 1e-9</code>. For money store cents in a <code>long</code>. <code>printf</code> takes a <code>double</code> for <code>%f</code>, but <code>scanf</code> needs <code>%f</code> for <code>float</code> and <code>%lf</code> for <code>double</code>.</p>
+</aside>
+<h2 id="part-9-strings-to-numbers-strtol-and-friends"><a class="anchor" href="#part-9-strings-to-numbers-strtol-and-friends" aria-hidden="true">#</a>Part 9. Strings to numbers: strtol and friends</h2>
+<p>Going from <code>&quot;1986&quot;</code> to <code>1986</code> needs a function: <code>strtol</code> in <code>&lt;stdlib.h&gt;</code>. It takes the string, an optional <code>endptr</code> set to the first character it did not consume, and a base. Base 0 means &quot;guess from the prefix&quot;.</p>
+<div class="code code"><button class="copy" type="button" aria-label="Copy c source">Copy</button><pre><code>#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+#include &lt;errno.h&gt;
+int main(void) {
+    char *year = &quot;1986&quot;;
+    long n = strtol(year, NULL, 10);
+    printf(&quot;strtol(\&quot;1986\&quot;, NULL, 10) = %ld\n&quot;, n);
+    printf(&quot;base 0: \&quot;0x2A\&quot; = %ld, \&quot;052\&quot; = %ld, \&quot;010\&quot; = %ld\n&quot;,
+           strtol(&quot;0x2A&quot;, NULL, 0), strtol(&quot;052&quot;, NULL, 0), strtol(&quot;010&quot;, NULL, 0));
+    printf(&quot;atoi(\&quot;banana\&quot;) = %d  (same as a real zero?)\n&quot;, atoi(&quot;banana&quot;));
+    char *end = NULL;
+    errno = 0;
+    long big = strtol(&quot;99999999999999999999&quot;, &amp;end, 10);
+    printf(&quot;overflow: %ld, errno %d, stopped at \&quot;%s\&quot;\n&quot;, big, errno, end);
+    return 0;
+}</code></pre></div>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>strtol(&quot;1986&quot;, NULL, 10) = 1986
+base 0: &quot;0x2A&quot; = 42, &quot;052&quot; = 42, &quot;010&quot; = 8
+atoi(&quot;banana&quot;) = 0  (same as a real zero?)
+overflow: 9223372036854775807, errno 34, stopped at &quot;&quot;</code></pre></div>
+<aside class="callout trap"><p><strong>TRAP.</strong> Base 0 is handy when you want to accept several formats, but a leading zero silently changes the meaning: <code>strtol(&quot;010&quot;, NULL, 0)</code> returns 8, not 10, because the leading zero means octal. If your input might be zero-padded, like <code>&quot;007&quot;</code> for track 7, pass 10 explicitly.</p>
+</aside>
+<aside class="callout tip"><p><strong>TIP.</strong> Prefer <code>strtol</code>, <code>strtoul</code>, <code>strtoll</code>, <code>strtoull</code> and <code>strtod</code> over <code>atoi</code> and friends. You get base selection, an <code>endptr</code> that tells you exactly what was parsed, and real error reporting through <code>errno</code> on overflow. <code>atoi(&quot;banana&quot;)</code> returns 0 and so does <code>atoi(&quot;0&quot;)</code>; there is no way to tell them apart, and an out-of-range value is undefined behavior. Treat <code>atoi</code> as something you read in other people&#x27;s code, not something you write.</p>
+</aside>
+<p>In the last line the value does not fit in a <code>long</code>, so <code>strtol</code> returns <code>LONG_MAX</code>, sets <code>errno</code> to <code>ERANGE</code> (34 here) and stops at the end of the digits. Set <code>errno</code> to 0 first: a successful call does not clear it.</p>
+<h2 id="part-10-common-errors-in-the-order-you-will-make-them"><a class="anchor" href="#part-10-common-errors-in-the-order-you-will-make-them" aria-hidden="true">#</a>Part 10. Common errors, in the order you will make them</h2>
+<div class="table-wrap"><table><thead><tr><th>Symptom</th><th>Cause</th><th>Fix</th></tr></thead><tbody><tr><td>Loop that never ends</td><td><code>for (unsigned i = n - 1; i &gt;=</code><br><code>0; i--)</code></td><td><code>i &gt; 0</code>, or use a signed index</td></tr><tr><td><code>-1 &lt; 1u</code> is false</td><td><code>int</code> converted to <code>unsigned</code></td><td>make both signed, or cast the unsigned down</td></tr><tr><td>Huge number instead of -4</td><td>subtracting two <code>size_t</code> values</td><td>cast to <code>long</code> or <code>ptrdiff_t</code></td></tr><tr><td>Wrong answer only at <code>-O2</code></td><td>signed overflow, UB</td><td>widen the type, or check before adding</td></tr><tr><td>Check on overflow never fires</td><td><code>if (x + 1 &lt; x)</code> is UB</td><td><code>__builtin_add_overflow</code></td></tr><tr><td>300 becomes 44</td><td>stored in <code>unsigned char</code></td><td>use a wider type, or mask deliberately</td></tr><tr><td>Pointer printed as a number</td><td><code>(int)</code> on a <code>char *</code></td><td><code>strtol</code>; a pointer is an address</td></tr><tr><td><code>0.1 + 0.2 != 0.3</code></td><td>binary fractions cannot represent 0.1</td><td>compare with a tolerance</td></tr><tr><td><code>f == 1.2</code> fails</td><td><code>float</code> rounded on assignment</td><td>compare with <code>1.2f</code> or a tolerance</td></tr><tr><td><code>strtol(&quot;010&quot;, NULL, 0)</code> gives 8</td><td>leading zero means octal</td><td>pass base 10</td></tr><tr><td><code>atoi</code> returns 0 for garbage</td><td>no error reporting</td><td><code>strtol</code> plus <code>errno</code> and <code>endptr</code></td></tr><tr><td>Format prints garbage for <code>int64_t</code></td><td><code>%d</code> on a 64-bit value</td><td><code>&quot;%&quot; PRId64</code></td></tr></tbody></table></div>
+<h2 id="part-11-night-before-card"><a class="anchor" href="#part-11-night-before-card" aria-hidden="true">#</a>Part 11. Night-before card</h2>
+<aside class="callout note"><h4 id="remember-if-you-remember-only-six-things"><a class="anchor" href="#remember-if-you-remember-only-six-things" aria-hidden="true">#</a>Remember: If you remember only six things.</h4>
+<p>1. <strong>A type is a width plus an interpretation.</strong> The bits do not change; what the compiler does with them does. 2. <strong>Unsigned wraps, signed overflow is undefined.</strong> Never test for signed overflow after adding; test before, or use a wider type. 3. <strong>Signed meets unsigned and the signed one loses.</strong> <code>-1 &lt; 1u</code> is false, and a small negative <code>size_t</code> difference is enormous.</p>
+<p>4. <strong>Everything narrower than <code>int</code> is promoted to <code>int</code> first.</strong> That is why <code>(unsigned</code> <code>char)255 + 1</code> is 256 before it is stored back as 0.</p>
+<p>5. <strong>A cast truncates, it does not round and it does not parse.</strong> <code>(int)3.9</code> is 3; <code>(int)&quot;1985&quot;</code> is an address. 6. <strong>Floating point is approximate.</strong> <code>0.1 + 0.2 != 0.3</code>; compare with a tolerance, and keep money in integers.</p>
+</aside>
+<div class="table-wrap"><table><thead><tr><th>Question</th><th>Answer</th><th>One-line reason</th></tr></thead><tbody><tr><td>How many bytes is <code>int</code>?</td><td>4 here, at least 2 by the standard</td><td>use <code>sizeof</code>, never a guess</td></tr><tr><td>Is plain <code>char</code> signed?</td><td>implementation-defined, signed here</td><td>x86_64 signed, ARM unsigned</td></tr><tr><td><code>UINT_MAX + 1u</code>?</td><td>0</td><td>32 unsigned arithmetic is modulo 2</td></tr><tr><td><code>INT_MAX + 1</code>?</td><td>undefined behavior</td><td>UBSan reports it; the optimizer may assume it cannot happen</td></tr><tr><td><code>-1 &lt; 1u</code>?</td><td>false</td><td>-1 converts to 4294967295</td></tr><tr><td><code>(int)3.99</code>?</td><td>3</td><td>truncation toward zero</td></tr><tr><td><code>(unsigned char)300</code>?</td><td>44</td><td>the low 8 bits survive</td></tr><tr><td>Format for <code>int32_t</code>?</td><td><code>&quot;%&quot; PRId32</code></td><td>the width is not always <code>int</code></td></tr><tr><td><code>0.1 + 0.2 == 0.3</code>?</td><td>false</td><td>binary fractions, rounding error</td></tr><tr><td>Parse <code>&quot;010&quot;</code> as ten?</td><td><code>strtol(s, NULL, 10)</code></td><td>base 0 would read octal 8</td></tr></tbody></table></div>
+<aside class="callout tip"><p><strong>TIP.</strong> Ten-minute self test. Write a program that prints <code>sizeof</code> and the limits of every integer type on this machine, then add <code>INT_MAX + 1</code> and run it under <code>-fsanitize=undefined</code> to see the report. Then write <code>int parse_int(const char *s, int *out)</code> using <code>strtol</code> that returns 0 on failure and rejects trailing junk via <code>endptr</code>. If both work, you know this chapter.</p>
+</aside>
+<nav class="prevnext"><a class="prev" href="ch08-guide.html"><small>Previous chapter</small>8. Allocating Memory</a><a class="next" href="ch10-guide.html"><small>Next chapter</small>10. Standard I/O</a></nav>
+</main>
+<aside class="toc" aria-label="On this page"><div class="toc-inner"><p class="toc-h">On this page</p><ul><li class="l2"><a href="#what-this-chapter-teaches-and-why-it-matters">What this chapter teaches, and why it matters</a></li><li class="l2"><a href="#part-1-everything-is-a-number">Part 1. Everything is a number</a></li><li class="l2"><a href="#part-2-integer-types-sizes-and-ranges">Part 2. Integer types, sizes and ranges</a></li><li class="l2"><a href="#part-3-stdint-h-types-with-a-promised-width">Part 3. stdint.h: types with a promised width</a></li><li class="l2"><a href="#part-4-overflow-unsigned-wraps-signed-is-undefined">Part 4. Overflow: unsigned wraps, signed is undefined</a></li><li class="l2"><a href="#part-5-signed-meets-unsigned">Part 5. Signed meets unsigned</a></li><li class="l2"><a href="#part-6-integer-promotion-and-the-usual-arithmetic-conversion">Part 6. Integer promotion and the usual arithmetic conversions</a></li><li class="l2"><a href="#part-7-casts-type-value">Part 7. Casts: (type)value</a></li><li class="l2"><a href="#part-8-floating-point-precision-you-can-see">Part 8. Floating point: precision you can see</a></li><li class="l2"><a href="#part-9-strings-to-numbers-strtol-and-friends">Part 9. Strings to numbers: strtol and friends</a></li><li class="l2"><a href="#part-10-common-errors-in-the-order-you-will-make-them">Part 10. Common errors, in the order you will make them</a></li><li class="l2"><a href="#part-11-night-before-card">Part 11. Night-before card</a></li></ul></div></aside>
+</div>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

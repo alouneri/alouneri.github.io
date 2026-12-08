@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Practice Set 06: Pointers · C Course Library</title>
+<link rel="stylesheet" href="assets/style.css">
+
+</head>
+<body>
+<header class="topbar">
+  <button class="menu-btn" type="button" aria-controls="sidebar" aria-expanded="false" aria-label="Open course menu">&#9776;</button>
+  <a class="brand" href="index.html"><span class="logo">C</span> Course Library</a>
+  <div class="search"><input id="q" type="search" placeholder="Search the course…" autocomplete="off" aria-label="Search the course"><div id="results" class="results" hidden></div></div>
+</header>
+<div class="layout has-toc">
+<nav class="sidebar" id="sidebar" aria-label="Course"><ul><li><a href="index.html">Home</a></li><li><a href="profile.html">Course profile</a></li><li class="ch"><span class="chn">1</span><div><span class="cht">Introduction</span><span class="chlinks"><a href="ch01-guide.html">Guide</a><a href="ch01-practice.html">Practice</a><a href="ch01-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">2</span><div><span class="cht">Variables</span><span class="chlinks"><a href="ch02-guide.html">Guide</a><a href="ch02-practice.html">Practice</a><a href="ch02-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">3</span><div><span class="cht">Strings</span><span class="chlinks"><a href="ch03-guide.html">Guide</a><a href="ch03-practice.html">Practice</a><a href="ch03-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">4</span><div><span class="cht">Expressions</span><span class="chlinks"><a href="ch04-guide.html">Guide</a><a href="ch04-practice.html">Practice</a><a href="ch04-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">5</span><div><span class="cht">Control Flow</span><span class="chlinks"><a href="ch05-guide.html">Guide</a><a href="ch05-practice.html">Practice</a><a href="ch05-answers.html">Key</a></span></div></li><li class="ch open"><span class="chn">6</span><div><span class="cht">Pointers</span><span class="chlinks"><a href="ch06-guide.html">Guide</a><a href="ch06-practice.html" aria-current=page>Practice</a><a href="ch06-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">7</span><div><span class="cht">Functions</span><span class="chlinks"><a href="ch07-guide.html">Guide</a><a href="ch07-practice.html">Practice</a><a href="ch07-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">8</span><div><span class="cht">Allocating Memory</span><span class="chlinks"><a href="ch08-guide.html">Guide</a><a href="ch08-practice.html">Practice</a><a href="ch08-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">9</span><div><span class="cht">Numbers and Casting</span><span class="chlinks"><a href="ch09-guide.html">Guide</a><a href="ch09-practice.html">Practice</a><a href="ch09-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">10</span><div><span class="cht">Standard I/O</span><span class="chlinks"><a href="ch10-guide.html">Guide</a><a href="ch10-practice.html">Practice</a><a href="ch10-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">11</span><div><span class="cht">Low-Level I/O</span><span class="chlinks"><a href="ch11-guide.html">Guide</a><a href="ch11-practice.html">Practice</a><a href="ch11-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">12</span><div><span class="cht">Odds and Ends</span><span class="chlinks"><a href="ch12-guide.html">Guide</a><a href="ch12-practice.html">Practice</a><a href="ch12-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">A</span><div><span class="cht">Macros (Appendix A)</span><span class="chlinks"><a href="ch13-guide.html">Guide</a><a href="ch13-practice.html">Practice</a><a href="ch13-answers.html">Key</a></span></div></li></ul></nav>
+<main id="main">
+<header class="doc-head"><p class="kicker">Chapter 6 · Practice set</p><h1>Practice Set 06: Pointers</h1><p class="subtitle">C for C++ Programmers · Chapter 6 · five problems, levels 1 to 5</p><div class="doc-actions"><nav class="tabs" aria-label="Chapter materials"><a href="ch06-guide.html">Guide</a><a href="ch06-practice.html" aria-current=page>Practice set</a><a href="ch06-answers.html">Answer key</a></nav><a class="pdf-link" href="pdf/PS_C06_Pointers.pdf" download>Download PDF</a></div></header>
+<h2 id="how-to-use-this-set"><a class="anchor" href="#how-to-use-this-set" aria-hidden="true">#</a>How to use this set</h2>
+<p>Five problems, one per level: a pointer and a pointer to a pointer traced through a memory table, array decay and pointer arithmetic, a const-qualifier bug that really crashes, struct pointers walked with <code>-&gt;</code>, and a program that reverses, sums and bounds an array using pointers only. Work each on paper first, then build with <code>gcc -std=c11 -Wall -Wextra</code>. Problem 3 needs the warning and a sanitizer build to show its teeth. Diff your level 5 output character by character against the expected output.</p>
+<h3 id="what-is-in-this-set"><a class="anchor" href="#what-is-in-this-set" aria-hidden="true">#</a>What is in this set</h3>
+<div class="table-wrap"><table><thead><tr><th>#</th><th>Level</th><th>Type</th><th>Focus</th><th>Points</th></tr></thead><tbody><tr><td>1</td><td>1</td><td>What does this print?</td><td>Two stars and a table</td><td>4</td></tr><tr><td>2</td><td>2</td><td>Calculation</td><td>Four lines of pointer arithmetic</td><td>4</td></tr><tr><td>3</td><td>3</td><td>Where is the bug?</td><td>The promise the program breaks</td><td>5</td></tr><tr><td>4</td><td>4</td><td>What does this print?</td><td>Three tracks, one pointer to a pointer</td><td>6</td></tr><tr><td>5</td><td>5</td><td>Write the program</td><td>Reverse, sum and bound an array through pointers</td><td>8</td></tr></tbody></table></div>
+<aside class="callout note"><p><strong>Scoring.</strong> 27 points total; a level is mastered when you get it right without the key. Below 20 points, reread the matching section of the Chapter 6 guide and retry tomorrow.</p>
+</aside>
+<h2 id="problems"><a class="anchor" href="#problems" aria-hidden="true">#</a>Problems</h2>
+<h4 id="problem-1"><a class="anchor" href="#problem-1" aria-hidden="true">#</a>Problem 1 <span class="meta">Level 1 · What does this print? · 4 pts</span> <a class="see-answer" href="ch06-answers.html#problem-1">answer &rarr;</a></h4>
+<p><strong>Two stars and a table.</strong> Complete the memory table, then give the line the program prints. The addresses are illustrative; what matters is which address each pointer stores and what each holds at the end.</p>
+<div class="code code"><button class="copy" type="button" aria-label="Copy c source">Copy</button><pre><code>#include &lt;stdio.h&gt;
+
+int main(void) {
+    int x = 1985;
+    int y = 80;
+    int *p = &amp;x;
+    int **pp = &amp;p;
+
+    *p += 15;
+    **pp = 1999;
+    p = &amp;y;
+    *p = *p + 1;
+
+    printf(&quot;x=%d y=%d *p=%d **pp=%d\n&quot;, x, y, *p, **pp);
+    return 0;
+}</code></pre></div>
+<div class="table-wrap"><table><thead><tr><th>Variable</th><th>Address</th><th>Value at start</th><th>Value at end</th><th>Points to at end</th></tr></thead><tbody><tr><td>x</td><td>0x1000</td><td>1985</td><td>______</td><td>not a pointer</td></tr><tr><td>y</td><td>0x1004</td><td>80</td><td>______</td><td>not a pointer</td></tr><tr><td>p</td><td>0x1008</td><td>0x1000</td><td>______</td><td>______</td></tr><tr><td>pp</td><td>0x1010</td><td>0x1008</td><td>0x1008</td><td>______</td></tr></tbody></table></div>
+<div class="answer-space" aria-label="Space for your answer"><span>Your answer</span></div>
+<h4 id="problem-2"><a class="anchor" href="#problem-2" aria-hidden="true">#</a>Problem 2 <span class="meta">Level 2 · Calculation · 4 pts</span> <a class="see-answer" href="ch06-answers.html#problem-2">answer &rarr;</a></h4>
+<p><strong>Four lines of pointer arithmetic.</strong> Calculate the four lines this program prints, and say why the second line counts elements while the third line reports two different byte sizes.</p>
+<div class="code code"><button class="copy" type="button" aria-label="Copy c source">Copy</button><pre><code>#include &lt;stdio.h&gt;
+
+int main(void) {
+    int a[] = {10, 20, 30, 40, 50};
+    int *p = a + 1;
+    int *q = &amp;a[4];
+
+    printf(&quot;%d %d %d\n&quot;, *p, p[2], *(q - 1));
+    printf(&quot;%td %td\n&quot;, q - p, p - a);
+    printf(&quot;%zu %zu\n&quot;, sizeof a, sizeof(a + 0));
+    printf(&quot;%d\n&quot;, 2[a]);
+    return 0;
+}</code></pre></div>
+<div class="answer-space" aria-label="Space for your answer"><span>Your answer</span></div>
+<h4 id="problem-3"><a class="anchor" href="#problem-3" aria-hidden="true">#</a>Problem 3 <span class="meta">Level 3 · Where is the bug? · 5 pts</span> <a class="see-answer" href="ch06-answers.html#problem-3">answer &rarr;</a></h4>
+<p><strong>The promise the program breaks.</strong> <code>scrub</code> should replace every a with an underscore, so the program should print <code>b_n_n_ split</code>. It compiles with one warning, then dies silently. Quote the warning, name the line it blames, say why gcc only warns, and give the smallest fix.</p>
+<div class="code code-bad"><button class="copy" type="button" aria-label="Copy buggy code">Copy</button><pre><code>#include &lt;stdio.h&gt;
+
+void scrub(char *s) {
+    for (char *p = s; *p != &#x27;\0&#x27;; p++)
+        if (*p == &#x27;a&#x27;)
+            *p = &#x27;_&#x27;;
+}
+
+int main(void) {
+    const char *msg = &quot;banana split&quot;;
+    scrub(msg);
+    printf(&quot;%s\n&quot;, msg);
+    return 0;
+}</code></pre></div>
+<div class="answer-space" aria-label="Space for your answer"><span>Your answer</span></div>
+<h4 id="problem-4"><a class="anchor" href="#problem-4" aria-hidden="true">#</a>Problem 4 <span class="meta">Level 4 · What does this print? · 6 pts</span> <a class="see-answer" href="ch06-answers.html#problem-4">answer &rarr;</a></h4>
+<p><strong>Three tracks, one pointer to a pointer.</strong> What does this program print? Three lines. Track what <code>*pp</code> means at each step; <code>p++</code> on a struct pointer moves by the whole struct.</p>
+<div class="code code"><button class="copy" type="button" aria-label="Copy c source">Copy</button><pre><code>#include &lt;stdio.h&gt;
+
+struct track {
+    char title[16];
+    int seconds;
+};
+
+void bump(struct track *t, int by) {
+    t-&gt;seconds += by;
+}
+
+int main(void) {
+    struct track list[3] = {
+        {&quot;Hysteria&quot;, 227}, {&quot;Africa&quot;, 295}, {&quot;Innuendo&quot;, 391}
+    };
+    struct track *p = list;
+    struct track **pp = &amp;p;
+
+    bump(*pp, 3);
+    p++;
+    bump(p, -5);
+    (*pp)-&gt;seconds += 10;
+
+    printf(&quot;%s %d\n&quot;, p-&gt;title, p-&gt;seconds);
+    printf(&quot;%s %d\n&quot;, list[0].title, list[0].seconds);
+    printf(&quot;%d\n&quot;, (int)(p - list));
+    return 0;
+}</code></pre></div>
+<div class="answer-space" aria-label="Space for your answer"><span>Your answer</span></div>
+<h4 id="problem-5"><a class="anchor" href="#problem-5" aria-hidden="true">#</a>Problem 5 <span class="meta">Level 5 · Write the program · 8 pts</span> <a class="see-answer" href="ch06-answers.html#problem-5">answer &rarr;</a></h4>
+<p><strong>Reverse, sum and bound an array through pointers.</strong> Write one program that reads a count <code>n</code> (1 to 20) and then <code>n</code> integers, and reports on them with pointers only, using exactly these functions: <code>void reverse(int *a, int n)</code> reverses in place with two pointers walking toward each other; <code>int sum_walk(const int *a, int n)</code> adds by walking a <code>const int *</code> from <code>a</code> to <code>a + n</code>; <code>void</code> <code>minmax(const int *a, int n, int *lo, int *hi)</code> writes the smallest and largest through its output parameters. After the input loop do not use <code>a[i]</code>: print the reversed array with a pointer loop. Print <code>Reversed:</code> then one space and each number, then Sum, Min, Max and the span <code>max - min</code>, each on its own line, as in the table.</p>
+<div class="table-wrap"><table><thead><tr><th>Input</th><th>Expected output</th></tr></thead><tbody><tr><td><code>6</code><br><code>4 -7 12 0 9 -3</code></td><td><code>Reversed: -3 9 0 12 -7 4</code><br><code>Sum: 15</code><br><code>Min: -7</code><br><code>Max: 12</code><br><code>Span: 19</code></td></tr></tbody></table></div>
+<div class="code code"><button class="copy" type="button" aria-label="Copy c source">Copy</button><pre><code>#include &lt;stdio.h&gt;
+
+void reverse(int *a, int n);                        /* TODO */
+int sum_walk(const int *a, int n);                  /* TODO */
+void minmax(const int *a, int n, int *lo, int *hi); /* TODO */
+
+int main(void) {
+    int n, a[20];
+    if (scanf(&quot;%d&quot;, &amp;n) != 1 || n &lt; 1 || n &gt; 20)
+        return 1;
+    /* read the n integers, then call your three functions */
+    return 0;
+}</code></pre></div>
+<aside class="callout tip"><p><strong>TIP.</strong> Two pointers walking toward each other need the condition <code>lo &lt; hi</code>, not <code>lo != hi</code>: with an even count they would pass each other and never be equal.</p>
+</aside>
+<div class="answer-space" aria-label="Space for your answer"><span>Your answer</span></div>
+<nav class="prevnext"><a class="prev" href="ch05-practice.html"><small>Previous chapter</small>5. Control Flow</a><a class="next" href="ch07-practice.html"><small>Next chapter</small>7. Functions</a></nav>
+</main>
+<aside class="toc" aria-label="On this page"><div class="toc-inner"><p class="toc-h">On this page</p><ul><li class="l2"><a href="#how-to-use-this-set">How to use this set</a></li><li class="l3"><a href="#what-is-in-this-set">What is in this set</a></li><li class="l2"><a href="#problems">Problems</a></li><li class="l3"><a href="#problem-1">Problem 1</a></li><li class="l3"><a href="#problem-2">Problem 2</a></li><li class="l3"><a href="#problem-3">Problem 3</a></li><li class="l3"><a href="#problem-4">Problem 4</a></li><li class="l3"><a href="#problem-5">Problem 5</a></li></ul></div></aside>
+</div>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Answer Key C05: Control Flow · C Course Library</title>
+<link rel="stylesheet" href="assets/style.css">
+
+</head>
+<body>
+<header class="topbar">
+  <button class="menu-btn" type="button" aria-controls="sidebar" aria-expanded="false" aria-label="Open course menu">&#9776;</button>
+  <a class="brand" href="index.html"><span class="logo">C</span> Course Library</a>
+  <div class="search"><input id="q" type="search" placeholder="Search the course…" autocomplete="off" aria-label="Search the course"><div id="results" class="results" hidden></div></div>
+</header>
+<div class="layout has-toc">
+<nav class="sidebar" id="sidebar" aria-label="Course"><ul><li><a href="index.html">Home</a></li><li><a href="profile.html">Course profile</a></li><li class="ch"><span class="chn">1</span><div><span class="cht">Introduction</span><span class="chlinks"><a href="ch01-guide.html">Guide</a><a href="ch01-practice.html">Practice</a><a href="ch01-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">2</span><div><span class="cht">Variables</span><span class="chlinks"><a href="ch02-guide.html">Guide</a><a href="ch02-practice.html">Practice</a><a href="ch02-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">3</span><div><span class="cht">Strings</span><span class="chlinks"><a href="ch03-guide.html">Guide</a><a href="ch03-practice.html">Practice</a><a href="ch03-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">4</span><div><span class="cht">Expressions</span><span class="chlinks"><a href="ch04-guide.html">Guide</a><a href="ch04-practice.html">Practice</a><a href="ch04-answers.html">Key</a></span></div></li><li class="ch open"><span class="chn">5</span><div><span class="cht">Control Flow</span><span class="chlinks"><a href="ch05-guide.html">Guide</a><a href="ch05-practice.html">Practice</a><a href="ch05-answers.html" aria-current=page>Key</a></span></div></li><li class="ch"><span class="chn">6</span><div><span class="cht">Pointers</span><span class="chlinks"><a href="ch06-guide.html">Guide</a><a href="ch06-practice.html">Practice</a><a href="ch06-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">7</span><div><span class="cht">Functions</span><span class="chlinks"><a href="ch07-guide.html">Guide</a><a href="ch07-practice.html">Practice</a><a href="ch07-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">8</span><div><span class="cht">Allocating Memory</span><span class="chlinks"><a href="ch08-guide.html">Guide</a><a href="ch08-practice.html">Practice</a><a href="ch08-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">9</span><div><span class="cht">Numbers and Casting</span><span class="chlinks"><a href="ch09-guide.html">Guide</a><a href="ch09-practice.html">Practice</a><a href="ch09-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">10</span><div><span class="cht">Standard I/O</span><span class="chlinks"><a href="ch10-guide.html">Guide</a><a href="ch10-practice.html">Practice</a><a href="ch10-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">11</span><div><span class="cht">Low-Level I/O</span><span class="chlinks"><a href="ch11-guide.html">Guide</a><a href="ch11-practice.html">Practice</a><a href="ch11-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">12</span><div><span class="cht">Odds and Ends</span><span class="chlinks"><a href="ch12-guide.html">Guide</a><a href="ch12-practice.html">Practice</a><a href="ch12-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">A</span><div><span class="cht">Macros (Appendix A)</span><span class="chlinks"><a href="ch13-guide.html">Guide</a><a href="ch13-practice.html">Practice</a><a href="ch13-answers.html">Key</a></span></div></li></ul></nav>
+<main id="main">
+<header class="doc-head"><p class="kicker">Chapter 5 · Answer key</p><h1>Answer Key C05: Control Flow</h1><p class="subtitle">Answer key for practice set C05 · Control Flow</p><div class="doc-actions"><nav class="tabs" aria-label="Chapter materials"><a href="ch05-guide.html">Guide</a><a href="ch05-practice.html">Practice set</a><a href="ch05-answers.html" aria-current=page>Answer key</a></nav><a class="pdf-link" href="pdf/PS_C05_Control_Flow_Key.pdf" download>Download PDF</a></div></header>
+<p>Every printed answer below was produced by compiling the program with <code>gcc -std=c11 -Wall -</code> <code>Wextra</code> and running it. For the bug problem the key quotes the diagnostics that gcc actually printed. The reference solution was compiled, run against both stated tests, and its output checked against an independent model of the specification.</p>
+<h2 id="answers"><a class="anchor" href="#answers" aria-hidden="true">#</a>Answers</h2>
+<h4 id="problem-1"><a class="anchor" href="#problem-1" aria-hidden="true">#</a>Problem 1: Fall-through adds up <span class="meta">Level 1 · What does this print?</span></h4>
+<h4 id="answer"><a class="anchor" href="#answer" aria-hidden="true">#</a>Answer</h4>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>1:6 2:5 3:3</code></pre></div>
+<p>The switch jumps to the matching label and then keeps executing downward until it meets a <code>break</code>, so each iteration accumulates everything from its entry point to <code>case 3</code>. The totals are 6, 5 and 3, printed as <code>1:6 2:5 3:3</code>.</p>
+<h4 id="trace"><a class="anchor" href="#trace" aria-hidden="true">#</a>Trace</h4>
+<div class="table-wrap"><table><thead><tr><th>Step</th><th>What happens</th><th>Value / effect</th></tr></thead><tbody><tr><td>1</td><td>d = 1, match <code>case 1</code></td><td>n = 1, no break: falls into case 2 (n = 3) and case 3 (n = 6)</td></tr><tr><td>2</td><td>still inside d = 1</td><td><code>break</code> leaves the switch; print <code>1:6</code></td></tr><tr><td>3</td><td>d = 2, match <code>case 2</code></td><td>n = 2, falls into case 3: n = 5; print <code>2:5</code></td></tr><tr><td>4</td><td>d = 3, match <code>case 3</code></td><td>n = 3; print <code>3:3</code>, then the final newline</td></tr></tbody></table></div>
+<h4 id="why"><a class="anchor" href="#why" aria-hidden="true">#</a>Why</h4>
+<p>A <code>case</code> label is a jump target, not a block. Once execution lands on one, the statements below it run in order and the next label is just another line of text on the way down; only <code>break</code> (or the end of the switch) stops the descent. That is why d = 2 gets 5 rather than 2: entering at <code>case 2</code> still reaches the <code>n += 3</code> below it. The comments are not decoration. gcc&#x27;s <code>-Wimplicit-</code> <code>fallthrough=3</code>, enabled by <code>-Wextra</code>, warns on a case that runs into the next one unless the last statement is followed by a comment containing the words &quot;fall through&quot;, which is exactly what keeps this build clean.</p>
+<h4 id="common-wrong-answer"><a class="anchor" href="#common-wrong-answer" aria-hidden="true">#</a>Common wrong answer</h4>
+<aside class="callout trap"><p><strong>TRAP.</strong> <code>1:1 2:2 3:3</code>, assuming each case is independent and every block ends by itself. <code>1:6</code> <code>2:6 3:6</code>, assuming that once a case falls through, all later cases run no matter where the switch entered. <code>1:6 2:5 3:3</code> without the trailing space, or with the three groups separated by commas.</p>
+</aside>
+<h4 id="problem-2"><a class="anchor" href="#problem-2" aria-hidden="true">#</a>Problem 2: The if that guards nothing <span class="meta">Level 2 · Where is the bug?</span></h4>
+<h4 id="answer-2"><a class="anchor" href="#answer-2" aria-hidden="true">#</a>Answer</h4>
+<p>There is a semicolon between the <code>if</code> condition and the statement it was meant to guard. That semicolon is a complete statement, the empty statement, so the <code>if</code> does nothing either way and <code>total += i;</code> is an ordinary statement that runs on every iteration. The program sums 1+2+3+4+5 and prints <code>total=15</code>. Fix: delete the semicolon, or wrap the body in braces, <code>if (i %</code> <code>2 == 0) { total += i; }</code>.</p>
+<p><strong>Observed compiler output</strong> (gcc -std=c11 -Wall -Wextra):</p>
+<div class="code code-bad"><button class="copy" type="button" aria-label="Copy buggy code">Copy</button><pre><code>t.c: In function ‘main’:
+t.c:6:24: warning: suggest braces around empty body in an ‘if’ statement [-Wempty-body]
+    6 |         if (i % 2 == 0);
+      |                        ^
+t.c:6:9: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+    6 |         if (i % 2 == 0);
+      |         ^~
+t.c:7:13: note: ...this statement, but the latter is misleadingly indented as if it were
+guarded by the ‘if’
+    7 |             total += i;
+      |             ^~~~~</code></pre></div>
+<h4 id="trace-2"><a class="anchor" href="#trace-2" aria-hidden="true">#</a>Trace</h4>
+<div class="table-wrap"><table><thead><tr><th>Step</th><th>What happens</th><th>Value / effect</th></tr></thead><tbody><tr><td>1</td><td>i = 1, <code>1 % 2 == 0</code> is false</td><td>the guarded statement is the empty one; nothing happens</td></tr><tr><td>2</td><td><code>total += i</code> runs anyway</td><td>total = 1, because this line is not inside the if</td></tr><tr><td>3</td><td>i = 2, then 3 and 4</td><td>condition true, empty statement again; total = 3, 6, 10</td></tr><tr><td>4</td><td>i = 5, printf</td><td>total = 15; <code>total=15</code></td></tr></tbody></table></div>
+<h4 id="why-2"><a class="anchor" href="#why-2" aria-hidden="true">#</a>Why</h4>
+<p>A semicolon is not punctuation, it terminates a statement, and a lone semicolon is a legal statement that does nothing. So <code>if (cond);</code> reads as &quot;if cond, do nothing&quot;, and the indented line that follows belongs to the enclosing block, not to the if. The compiler sees the mismatch between the shape of the code and its meaning and warns twice: <code>-Wempty-body</code> names the empty body, and <code>-Wmisleading-indentation</code> points out that the next line is indented as if it were guarded. Both come from plain <code>-Wall</code>, neither is an error, so the binary is still produced and still runs.</p>
+<h4 id="common-wrong-answer-2"><a class="anchor" href="#common-wrong-answer-2" aria-hidden="true">#</a>Common wrong answer</h4>
+<aside class="callout trap"><p><strong>TRAP.</strong> <code>total=6</code>, reading the indentation instead of the semicolons. <code>total=9</code>, summing the odd numbers because the condition looks inverted. <code>It does not compile</code>, when in fact gcc only warns. A frequent near miss is to delete the wrong semicolon, the one after <code>total += i</code>, which turns the printf into part of the loop body.</p>
+</aside>
+<h4 id="problem-3"><a class="anchor" href="#problem-3" aria-hidden="true">#</a>Problem 3: The loop that runs at least once <span class="meta">Level 3 · Calculation</span></h4>
+<h4 id="answer-3"><a class="anchor" href="#answer-3" aria-hidden="true">#</a>Answer</h4>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>digits=3 sum=11 n=0</code></pre></div>
+<p>With <code>int n = 0;</code> instead of <code>int n = 407;</code> the same program prints:</p>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>digits=1 sum=0 n=0</code></pre></div>
+<p>(a) <code>digits=3 sum=11 n=0</code>. (b) <code>digits=1 sum=0 n=0</code>: the body still runs once, so 0 is counted as one digit. (c) A <code>while</code> loop tests first, sees 0 &gt; 0 is false, never runs, and prints <code>digits=0 sum=0 n=0</code>.</p>
+<h4 id="trace-3"><a class="anchor" href="#trace-3" aria-hidden="true">#</a>Trace</h4>
+<div class="table-wrap"><table><thead><tr><th>Step</th><th>What happens</th><th>Value / effect</th></tr></thead><tbody><tr><td>1</td><td>body runs before any test</td><td>the defining property of do-while</td></tr><tr><td>2</td><td>n = 407</td><td>d = 7, sum = 7, digits = 1, n = 40</td></tr><tr><td>3</td><td>40 &gt; 0, then 4 &gt; 0</td><td>d = 0 then d = 4: sum = 11, digits = 3, n = 0</td></tr><tr><td>4</td><td>0 &gt; 0 is false</td><td>loop ends, so (a) is <code>digits=3 sum=11 n=0</code></td></tr><tr><td>5</td><td>n = 0 at the start</td><td>do-while: <code>digits=1 sum=0 n=0</code>; while: body never runs, <code>digits=0 sum=0 n=0</code></td></tr></tbody></table></div>
+<h4 id="why-3"><a class="anchor" href="#why-3" aria-hidden="true">#</a>Why</h4>
+<p><code>do</code> runs the body, then evaluates the condition, so the body executes at least once whatever the condition says. For 407 the two loop forms agree, which is why the difference is easy to miss. For 0 they disagree: <code>while</code> skips the body and reports zero digits, <code>do-while</code> runs it once and reports one digit. That guarantee is what you want for input validation and menu loops, where you must ask before you can test the answer, and it is a trap when the body has side effects such as counting. Note the counting itself is defensible: the number 0 does have one digit.</p>
+<h4 id="common-wrong-answer-3"><a class="anchor" href="#common-wrong-answer-3" aria-hidden="true">#</a>Common wrong answer</h4>
+<aside class="callout trap"><p><strong>TRAP.</strong> <code>digits=0 sum=0 n=0</code> for (b), applying while-loop intuition to a do-while. <code>digits=3 sum=11</code> <code>n=4</code> for (a), forgetting that <code>n /= 10</code> runs a third time and leaves 0. <code>digits=2 sum=11</code>, stopping when n reaches a single digit. Answering (c) with the same line as (b), which misses the entire point of the question.</p>
+</aside>
+<h4 id="problem-4"><a class="anchor" href="#problem-4" aria-hidden="true">#</a>Problem 4: Break, continue, and the number never read <span class="meta">Level 4 · What does this print?</span></h4>
+<h4 id="answer-4"><a class="anchor" href="#answer-4" aria-hidden="true">#</a>Answer</h4>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>reads=4 kept=2 sum=52</code></pre></div>
+<p>Four numbers were consumed (12, -5, 40, 130) and the fifth, 7, was never read, because the loop broke on 130 before reaching it.</p>
+<h4 id="trace-4"><a class="anchor" href="#trace-4" aria-hidden="true">#</a>Trace</h4>
+<div class="table-wrap"><table><thead><tr><th>Step</th><th>What happens</th><th>Value / effect</th></tr></thead><tbody><tr><td>1</td><td>read 12</td><td>reads = 1; valid, so sum = 12, kept = 1; reads &lt; 6 is true</td></tr><tr><td>2</td><td>read -5</td><td>reads = 2; negative, so <code>continue</code> jumps to the condition at the bottom, skipping the sum</td></tr><tr><td>3</td><td>read 40</td><td>reads = 3; sum = 52, kept = 2</td></tr><tr><td>4</td><td>read 130</td><td>reads = 4; 130 &gt; 100, so <code>break</code> leaves the loop before the sum; print <code>reads=4 kept=2 sum=52</code>, and the 7 is never consumed</td></tr></tbody></table></div>
+<h4 id="why-4"><a class="anchor" href="#why-4" aria-hidden="true">#</a>Why</h4>
+<p><code>break</code> leaves the nearest enclosing loop immediately and skips the condition test as well, so the 130 is counted as a read but never added. <code>continue</code> abandons the rest of the body but does not leave the loop: in a <code>do-while</code> it jumps to the condition at the bottom, which is why the loop does not spin here, since <code>reads</code> was already incremented above the continue. Move that increment below the continue and the loop would never advance. The last detail is the one that bites in real programs: a break in the middle of a read loop leaves unread data in the stream, and a later read would pick up the 7 rather than start fresh.</p>
+<h4 id="common-wrong-answer-4"><a class="anchor" href="#common-wrong-answer-4" aria-hidden="true">#</a>Common wrong answer</h4>
+<aside class="callout trap"><p><strong>TRAP.</strong> <code>reads=5 kept=2 sum=52</code>, assuming the loop drains the input. <code>reads=4 kept=2 sum=182</code>, adding the 130 before the break. <code>reads=4 kept=3 sum=59</code>, counting the negative value as kept and then also adding the 7. <code>reads=3</code>, not counting the rejected value as having been read at all.</p>
+</aside>
+<h4 id="problem-5"><a class="anchor" href="#problem-5" aria-hidden="true">#</a>Problem 5: Score summary with one way out <span class="meta">Level 5 · Write the program</span></h4>
+<h4 id="answer-5"><a class="anchor" href="#answer-5" aria-hidden="true">#</a>Answer</h4>
+<p>One buffer, one read loop whose only exits are <code>goto cleanup</code>, one exit path after the label: <code>free(v)</code> runs once.</p>
+<p><strong>Reference solution</strong> (compiles clean under <code>-Wall -Wextra</code>, run on both tests):</p>
+<div class="code code"><button class="copy" type="button" aria-label="Copy c source">Copy</button><pre><code>#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+
+#define MAX 8
+
+int main(void) {
+    int *v = malloc(MAX * sizeof *v);
+    if (v == NULL) {
+        printf(&quot;out of memory\n&quot;);
+        return 1;
+    }
+
+    int n = 0, sum = 0;
+    int bad = 0, badvalue = 0;
+    int value;
+
+    while (n &lt; MAX &amp;&amp; scanf(&quot;%d&quot;, &amp;value) == 1) {
+        if (value == -1)
+            goto cleanup;
+        if (value &lt; 0 || value &gt; 100) {
+            bad = 1;
+            badvalue = value;
+            goto cleanup;
+        }
+        v[n++] = value;
+        sum += value;
+    }
+
+cleanup:
+    if (bad)
+        printf(&quot;error: bad score %d\n&quot;, badvalue);
+    if (n == 0) {
+        printf(&quot;no scores\n&quot;);
+    } else {
+        int max = v[0], min = v[0];
+        for (int i = 1; i &lt; n; i++) {
+            if (v[i] &gt; max) max = v[i];
+            if (v[i] &lt; min) min = v[i];
+        }
+        printf(&quot;count %d\n&quot;, n);
+        printf(&quot;sum %d\n&quot;, sum);
+        printf(&quot;mean %.2f\n&quot;, (double)sum / n);
+        printf(&quot;max %d min %d\n&quot;, max, min);
+    }
+    free(v);
+    return bad ? 2 : 0;
+}</code></pre></div>
+<p><strong>Run 1</strong> on <code>88 95 71 60 -1</code>, exit status 0:</p>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>count 4
+sum 314
+mean 78.50
+max 95 min 60</code></pre></div>
+<p><strong>Run 2</strong> on <code>50 120</code>, exit status 2:</p>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>error: bad score 120
+count 1
+sum 50
+mean 50.00
+max 50 min 50</code></pre></div>
+<h4 id="trace-5"><a class="anchor" href="#trace-5" aria-hidden="true">#</a>Trace</h4>
+<div class="table-wrap"><table><thead><tr><th>Step</th><th>What happens</th><th>Value / effect</th></tr></thead><tbody><tr><td>1</td><td>malloc(8 * sizeof *v)</td><td>one allocation, checked for NULL before use</td></tr><tr><td>2</td><td>read 88, 95, 71, 60</td><td>all valid: v[0..3] filled, n = 4, sum = 314</td></tr><tr><td>3</td><td>read -1</td><td><code>goto cleanup</code>: bad is 0, so the four summary lines print; free(v) once, return 0</td></tr><tr><td>4</td><td>test 2: read 50 then 120</td><td>50 stored, n = 1, sum = 50; 120 is out of range, so bad = 1, badvalue = 120</td></tr><tr><td>5</td><td>cleanup: error line, then summary</td><td><code>error: bad score 120</code>, then count 1, sum 50, mean 50.00, max 50 min 50; free(v); return 2</td></tr></tbody></table></div>
+<h4 id="why-5"><a class="anchor" href="#why-5" aria-hidden="true">#</a>Why</h4>
+<p>This is the one place where <code>goto</code> earns its keep in C. The reading loop has several ways to stop, and each of them has to undo the same work: print whatever was accumulated, then release the buffer. Without the label you either duplicate the cleanup at every exit or you set a flag and test it after the loop, and the second version is easy to get wrong when a new exit is added later. Jumping forward to a label at the end of the function is the safe shape of <code>goto</code>: the label is below every declaration it uses, no initialisation is skipped, and control only ever moves forward, out of the loop. The pattern scales to any number of resources, which is why it survives in C codebases that otherwise avoid <code>goto</code> entirely.</p>
+<h4 id="common-wrong-answer-5"><a class="anchor" href="#common-wrong-answer-5" aria-hidden="true">#</a>Common wrong answer</h4>
+<aside class="callout trap"><p><strong>TRAP.</strong> <code>return</code> inside the loop on the bad-value path, which skips <code>free(v)</code> and leaks the buffer. Printing the error after the summary instead of before it. Forgetting that <code>-1</code> must end input normally, so the sentinel is either counted as a score or reported as a bad one. Allowing 100 but rejecting it with <code>value &gt;= 100</code>, which turns a perfect score into an error. Using <code>scanf(&quot;%d&quot;, &amp;value) != 1</code> as the only loop condition and then reading <code>value</code> even when the call failed.</p>
+</aside>
+<nav class="prevnext"><a class="prev" href="ch04-answers.html"><small>Previous chapter</small>4. Expressions</a><a class="next" href="ch06-answers.html"><small>Next chapter</small>6. Pointers</a></nav>
+</main>
+<aside class="toc" aria-label="On this page"><div class="toc-inner"><p class="toc-h">On this page</p><ul><li class="l2"><a href="#answers">Answers</a></li><li class="l3"><a href="#problem-1">Problem 1: Fall-through adds up</a></li><li class="l3"><a href="#problem-2">Problem 2: The if that guards nothing</a></li><li class="l3"><a href="#problem-3">Problem 3: The loop that runs at least once</a></li><li class="l3"><a href="#problem-4">Problem 4: Break, continue, and the number never read</a></li><li class="l3"><a href="#problem-5">Problem 5: Score summary with one way out</a></li></ul></div></aside>
+</div>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

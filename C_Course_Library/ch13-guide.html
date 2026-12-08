@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Appendix A · Macros · C Course Library</title>
+<link rel="stylesheet" href="assets/style.css">
+
+</head>
+<body>
+<header class="topbar">
+  <button class="menu-btn" type="button" aria-controls="sidebar" aria-expanded="false" aria-label="Open course menu">&#9776;</button>
+  <a class="brand" href="index.html"><span class="logo">C</span> Course Library</a>
+  <div class="search"><input id="q" type="search" placeholder="Search the course…" autocomplete="off" aria-label="Search the course"><div id="results" class="results" hidden></div></div>
+</header>
+<div class="layout has-toc">
+<nav class="sidebar" id="sidebar" aria-label="Course"><ul><li><a href="index.html">Home</a></li><li><a href="profile.html">Course profile</a></li><li class="ch"><span class="chn">1</span><div><span class="cht">Introduction</span><span class="chlinks"><a href="ch01-guide.html">Guide</a><a href="ch01-practice.html">Practice</a><a href="ch01-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">2</span><div><span class="cht">Variables</span><span class="chlinks"><a href="ch02-guide.html">Guide</a><a href="ch02-practice.html">Practice</a><a href="ch02-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">3</span><div><span class="cht">Strings</span><span class="chlinks"><a href="ch03-guide.html">Guide</a><a href="ch03-practice.html">Practice</a><a href="ch03-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">4</span><div><span class="cht">Expressions</span><span class="chlinks"><a href="ch04-guide.html">Guide</a><a href="ch04-practice.html">Practice</a><a href="ch04-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">5</span><div><span class="cht">Control Flow</span><span class="chlinks"><a href="ch05-guide.html">Guide</a><a href="ch05-practice.html">Practice</a><a href="ch05-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">6</span><div><span class="cht">Pointers</span><span class="chlinks"><a href="ch06-guide.html">Guide</a><a href="ch06-practice.html">Practice</a><a href="ch06-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">7</span><div><span class="cht">Functions</span><span class="chlinks"><a href="ch07-guide.html">Guide</a><a href="ch07-practice.html">Practice</a><a href="ch07-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">8</span><div><span class="cht">Allocating Memory</span><span class="chlinks"><a href="ch08-guide.html">Guide</a><a href="ch08-practice.html">Practice</a><a href="ch08-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">9</span><div><span class="cht">Numbers and Casting</span><span class="chlinks"><a href="ch09-guide.html">Guide</a><a href="ch09-practice.html">Practice</a><a href="ch09-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">10</span><div><span class="cht">Standard I/O</span><span class="chlinks"><a href="ch10-guide.html">Guide</a><a href="ch10-practice.html">Practice</a><a href="ch10-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">11</span><div><span class="cht">Low-Level I/O</span><span class="chlinks"><a href="ch11-guide.html">Guide</a><a href="ch11-practice.html">Practice</a><a href="ch11-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">12</span><div><span class="cht">Odds and Ends</span><span class="chlinks"><a href="ch12-guide.html">Guide</a><a href="ch12-practice.html">Practice</a><a href="ch12-answers.html">Key</a></span></div></li><li class="ch open"><span class="chn">A</span><div><span class="cht">Macros (Appendix A)</span><span class="chlinks"><a href="ch13-guide.html" aria-current=page>Guide</a><a href="ch13-practice.html">Practice</a><a href="ch13-answers.html">Key</a></span></div></li></ul></nav>
+<main id="main">
+<header class="doc-head"><p class="kicker">Appendix A · Guide</p><h1>Appendix A · Macros</h1><p class="subtitle">Study guide for <em>C for C++ Programmers</em>. Every program below was compiled with <code>gcc -std=c11</code> <code>-Wall -Wextra</code> and run; every expansion comes from <code>gcc -E</code> on this machine.</p><div class="doc-actions"><nav class="tabs" aria-label="Chapter materials"><a href="ch13-guide.html" aria-current=page>Guide</a><a href="ch13-practice.html">Practice set</a><a href="ch13-answers.html">Answer key</a></nav><a class="pdf-link" href="pdf/C_G13_Appendix_Macros.pdf" download>Download PDF</a></div></header>
+<h2 id="what-this-appendix-teaches-and-why-it-matters"><a class="anchor" href="#what-this-appendix-teaches-and-why-it-matters" aria-hidden="true">#</a>What this appendix teaches, and why it matters</h2>
+<p>C++ answers &quot;I need a constant&quot; with <code>constexpr</code>, &quot;generic code&quot; with templates, and &quot;speed without a call&quot; with <code>inline</code>. C has almost none of that: <code>constexpr</code> only arrived in C23 and <code>inline</code> is a hint. Instead C leans on the <strong>preprocessor</strong>, a text rewriter that runs before the compiler and knows nothing about types, scope, or expressions.</p>
+<p>So macros are the most useful and the most dangerous tool in the language. A function evaluates its arguments once, in a scope, with checked types. A macro evaluates each argument once <em>per appearance</em>, in the caller&#x27;s scope, with no types at all. Every rule below follows from that one sentence.</p>
+<aside class="callout note"><p><strong>Remember:</strong> The preprocessor is a text editor, not a compiler. <code>#define</code> creates no variable and no function: it records a token sequence to paste wherever the name appears. A macro bug is a bug in the text you wrote, reported where the text landed.</p>
+</aside>
+<div class="table-wrap"><table><thead><tr><th>C++</th><th>C, this appendix</th><th>What bites</th></tr></thead><tbody><tr><td><code>constexpr int N = 10;</code></td><td><code>#define N 10</code></td><td>no type, no scope, no debugger symbol</td></tr><tr><td><code>template&lt;class T&gt; T max(T</code><br><code>a, T b)</code></td><td><code>#define MAX(a,b) ((a)&gt;</code><br><code>(b)?(a):(b))</code></td><td>arguments evaluated more than once</td></tr><tr><td>modules, or <code>#pragma once</code></td><td><code>#ifndef</code> include guard</td><td>forget the guard and a header defines things twice</td></tr><tr><td><code>if constexpr (DEBUG)</code></td><td><code>#ifdef DEBUG</code></td><td>the dead branch is not compiled, so it is never checked</td></tr></tbody></table></div>
+<h2 id="1-object-like-macros-and-the-semicolon-that-ruins-everything"><a class="anchor" href="#1-object-like-macros-and-the-semicolon-that-ruins-everything" aria-hidden="true">#</a>1. Object-like macros, and the semicolon that ruins everything</h2>
+<p>An object-like macro has no parameter list: the name is replaced by the rest of the line. That is how C spells a constant, and because the swap happens in the token stream it works inside array sizes, case labels, and <code>#if</code> expressions alike. Nothing is evaluated; <code>gcc -E</code> shows exactly what the compiler receives.</p>
+<div class="code code"><button class="copy" type="button" aria-label="Copy c source">Copy</button><pre><code>#define MAX_BUF 1024
+#define PI 3.14159265
+#define GREETING &quot;Hola, amigo&quot;
+#define TRACKS 12
+#define MAX_TRACKS 10;          /* the semicolon trap */
+
+int sizes[MAX_BUF];
+int playlist[TRACKS];
+double area = PI * 4.0;
+const char *msg = GREETING;
+int total = MAX_BUF * TRACKS;
+int n = MAX_TRACKS * 2;</code></pre></div>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>$ gcc -E -P t.c   (whitespace squeezed)
+int sizes[1024];
+int playlist[12];
+double area = 3.14159265 * 4.0;
+const char *msg = &quot;Hola, amigo&quot;;
+int total = 1024 * 12;
+int n = 10; * 2;</code></pre></div>
+<p>Nothing was computed: <code>1024</code> and <code>12</code> were pasted where the names stood. Look at the last line, which is the trap. The semicolon does not terminate a <code>#define</code>; it becomes part of the replacement, so it lands in the middle of the expression and the parser has to make sense of <code>10;</code> <code>* 2</code>.</p>
+<aside class="callout trap"><p><strong>TRAP.</strong> Never end a <code>#define</code> with a semicolon. gcc&#x27;s only complaint about that last line is <code>invalid type argument of unary &#x27;*&#x27; (have &#x27;int&#x27;)</code>, which names nothing you wrote and points at the <code>*</code>. When a one-line macro produces an error about an operator, look at the replacement text first.</p>
+</aside>
+<h2 id="2-conditional-compilation"><a class="anchor" href="#2-conditional-compilation" aria-hidden="true">#</a>2. Conditional compilation</h2>
+<p><code>#ifdef</code> asks whether a name is defined at all, whatever its value; <code>#ifndef</code> asks the opposite. <code>#if</code> takes a constant expression, so it can compare values, and <code>#elif</code>/<code>#else</code> chain like the runtime <code>if</code>. Losing branches are removed before the compiler sees them, so they are never type-checked: a call to a function that does not exist on this platform is fine inside a false <code>#if</code>. An undefined identifier evaluates to <code>0</code> in a <code>#if</code>, so <code>#if VERBOSE_LEVEL &gt;= 2</code> is safe when nobody defined it, and the switch can live on the command line as <code>-DVERBOSE_LEVEL=2</code>.</p>
+<div class="code code"><button class="copy" type="button" aria-label="Copy c source">Copy</button><pre><code>#define VERBOSE_LEVEL 2
+
+#if VERBOSE_LEVEL &gt;= 2
+printf(&quot;Detailed trace\n&quot;);
+#elif VERBOSE_LEVEL == 1
+printf(&quot;Basic trace\n&quot;);
+#else
+/* no tracing */
+#endif</code></pre></div>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>$ gcc -E -P t.c   (whitespace squeezed)
+printf(&quot;Detailed trace\n&quot;);</code></pre></div>
+<p>One line survived. Set the <code>#define</code> to <code>1</code> and the other branch appears; delete it and the <code>#else</code> wins. That is how one source tree ships a debug and a release build.</p>
+<h2 id="3-include-guards-and-why-pragma-once-is-a-shortcut"><a class="anchor" href="#3-include-guards-and-why-pragma-once-is-a-shortcut" aria-hidden="true">#</a>3. Include guards, and why #pragma once is a shortcut</h2>
+<p>A header declares things. Include it twice in one translation unit and the second copy redeclares them, which for a <code>struct</code> is a hard error: gcc says <code>redefinition of &#x27;struct point&#x27;</code> and points at the first definition. Guards fix that with the conditional compilation above: the first inclusion finds the guard name undefined, defines it, and processes the body; later inclusions find it defined and skip the file.</p>
+<div class="code code"><button class="copy" type="button" aria-label="Copy c source">Copy</button><pre><code>/* ---- point.h ---- */
+#ifndef POINT_H
+#define POINT_H
+
+struct point { int x, y; };
+void draw_point(struct point p);
+
+#endif /* POINT_H */
+
+/* ---- main.c ---- */
+#include &lt;stdio.h&gt;
+#include &quot;point.h&quot;
+#include &quot;point.h&quot;        /* second include is skipped */
+
+void draw_point(struct point p) { printf(&quot;(%d,%d)\n&quot;, p.x, p.y); }
+
+int main(void) {
+    struct point p = { 3, 4 };
+    draw_point(p);
+    return 0;
+}</code></pre></div>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>$ ./prog
+(3,4)</code></pre></div>
+<p>The guard name must be unique across the program, so it is derived from the file path: <code>POINT_H</code>, or <code>MYPROJECT_GEOMETRY_POINT_H</code> in a large tree. Two headers sharing a guard name means the second silently disappears, and the error surfaces as a missing declaration elsewhere.</p>
+<aside class="callout tip"><p><strong>TIP.</strong> <code>#pragma once</code> is shorter and every mainstream compiler supports it, but it is <strong>not standard C</strong>: a compiler may ignore an unknown <code>#pragma</code>, and then the header is included twice. The <code>#ifndef</code> guard is portable to every conforming compiler and costs three lines. When in doubt, use the guard.</p>
+</aside>
+<h2 id="4-function-like-macros-and-the-parenthesization-rules"><a class="anchor" href="#4-function-like-macros-and-the-parenthesization-rules" aria-hidden="true">#</a>4. Function-like macros and the parenthesization rules</h2>
+<p>Put a parameter list immediately after the name and the macro looks like a function. It is not one: arguments are pasted in as raw text, then the result is rescanned. Two rules keep that safe. Parenthesize every use of every parameter, and parenthesize the whole body, because the caller&#x27;s expression continues on both sides of your replacement.</p>
+<div class="code code"><button class="copy" type="button" aria-label="Copy c source">Copy</button><pre><code>#define SQUARE(x)    x * x
+#define SQUARE_OK(x) ((x) * (x))
+#define MAX(a, b)    ((a) &gt; (b) ? (a) : (b))
+#define ABS(x)       ((x) &lt; 0 ? -(x) : (x))
+
+int bad  = SQUARE(1 + 2);
+int good = SQUARE_OK(1 + 2);
+int top  = MAX(3, 7);
+int gap  = ABS(a - b);</code></pre></div>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>$ gcc -E -P t.c   (whitespace squeezed)
+int bad = 1 + 2 * 1 + 2;
+int good = ((1 + 2) * (1 + 2));
+int top = ((3) &gt; (7) ? (3) : (7));
+int gap = ((a - b) &lt; 0 ? -(a - b) : (a - b));</code></pre></div>
+<p>Read the first line as the compiler reads it: <code>1 + 2 * 1 + 2</code>, which is <code>5</code>, not <code>9</code>. The inner parentheses of <code>SQUARE_OK</code> force the addition first; the outer pair protects the product from whatever operator surrounds the call. <code>MAX</code> needs both levels, because the conditional expression binds looser than almost everything.</p>
+<aside class="callout tip"><p><strong>TIP.</strong> Parenthesize twice: every parameter use, and the whole body. <code>#define SQUARE(x) ((x)*</code> <code>(x))</code> is correct; <code>#define SQUARE(x) (x*x)</code> still breaks in <code>2/SQUARE(3)</code>.</p>
+</aside>
+<h2 id="5-the-double-evaluation-trap"><a class="anchor" href="#5-the-double-evaluation-trap" aria-hidden="true">#</a>5. The double-evaluation trap</h2>
+<p>Because the argument text is pasted once per appearance, a macro that mentions its parameter twice evaluates the argument twice. With a plain variable you cannot tell. With <code>i++</code> you can, and the result is undefined behavior: two unsequenced modifications of one object. The output below is what this machine printed; another compiler, or another optimisation level, may print something else.</p>
+<div class="code code"><button class="copy" type="button" aria-label="Copy c source">Copy</button><pre><code>#include &lt;stdio.h&gt;
+
+#define SQUARE(x) ((x) * (x))
+#define MAX(a, b) ((a) &gt; (b) ? (a) : (b))
+
+int main(void) {
+    int i = 3;
+    int sq = SQUARE(i++);          /* i is incremented twice */
+    printf(&quot;sq=%d i=%d\n&quot;, sq, i);
+
+    int j = 5;
+    int m = MAX(j++, 4);           /* condition and branch both step j */
+    printf(&quot;m=%d j=%d\n&quot;, m, j);
+
+    return 0;
+}</code></pre></div>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>sq=12 i=5
+m=6 j=7</code></pre></div>
+<p><code>SQUARE(3)</code> should be 9 and the program prints 12: it squared 3, then squared 4, and the second increment happened while the first value was still in hand. <code>MAX(j++, 4)</code> steps <code>j</code> twice because the condition evaluates one copy and the chosen branch the other, so the value it returns comes from one increment while the counter has already moved twice.</p>
+<aside class="callout trap"><p><strong>TRAP.</strong> Never pass an expression with a side effect (<code>i++</code>, <code>--n</code>, <code>f()</code>, an assignment) to a function-like macro. If the macro names the parameter more than once, the side effect happens more than once, and the standard calls that undefined behavior, not merely surprising. Use an <code>inline</code> function when the argument must be evaluated exactly once.</p>
+</aside>
+<h2 id="6-multi-statement-macros-do-while-0"><a class="anchor" href="#6-multi-statement-macros-do-while-0" aria-hidden="true">#</a>6. Multi-statement macros: do { ... } while (0)</h2>
+<p>A macro whose replacement is several statements must behave like one statement, because callers write a semicolon after it and may use it as the body of an <code>if</code> without braces. Braces alone do not work: the caller&#x27;s semicolon becomes an empty statement, the <code>if</code> ends there, and gcc reports <code>&#x27;else&#x27; without a previous &#x27;if&#x27;</code> for the next line. <code>do { ... } while (0)</code> is one statement that swallows the semicolon.</p>
+<div class="code code"><button class="copy" type="button" aria-label="Copy c source">Copy</button><pre><code>#include &lt;stdio.h&gt;
+
+#define SWAP(a, b) do { \
+    int tmp = (a);      \
+    (a) = (b);          \
+    (b) = tmp;          \
+} while (0)
+
+int main(void) {
+    int x = 20, y = 10;
+    if (x &gt; y)
+        SWAP(x, y);         /* the semicolon belongs to while (0) */
+    else
+        printf(&quot;already sorted\n&quot;);
+    printf(&quot;x=%d y=%d\n&quot;, x, y);
+    return 0;
+}</code></pre></div>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>x=10 y=20</code></pre></div>
+<aside class="callout tip"><p><strong>TIP.</strong> The <code>do { ... } while (0)</code> idiom is the standard way to write a multi-statement macro and you will see it in every C codebase. It looks like a loop that never loops because that is the cheapest single statement C offers. Declare the temporaries inside it, as <code>SWAP</code> does, so they cannot collide with the caller&#x27;s names, and it composes with <code>if</code>/<code>else</code>, <code>while</code>, and the comma operator like a function call.</p>
+</aside>
+<h2 id="7-stringification-token-pasting-and-the-two-level-trick"><a class="anchor" href="#7-stringification-token-pasting-and-the-two-level-trick" aria-hidden="true">#</a>7. Stringification, token pasting, and the two-level trick</h2>
+<p><code>#</code> turns the argument into a string literal, spaces and all; <code>##</code> glues two tokens into one. Both act on the argument <strong>before</strong> any macro expansion, which is the detail that surprises people: the string you get is the text the caller typed, not its value.</p>
+<div class="code code"><button class="copy" type="button" aria-label="Copy c source">Copy</button><pre><code>#define PRINT_VAR(x) printf(#x &quot; = %d\n&quot;, x)
+#define DECLARE_PAIR(t) t t##_first; t t##_second;
+#define MAX_BUF 1024
+#define STRINGIFY(x) #x
+#define XSTRINGIFY(x) STRINGIFY(x)
+
+int main(void) {
+    int score = 42;
+    PRINT_VAR(score);
+    DECLARE_PAIR(int)
+    printf(&quot;%s %s\n&quot;, STRINGIFY(MAX_BUF), XSTRINGIFY(MAX_BUF));
+    return 0;
+}</code></pre></div>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>$ gcc -E -P t.c   (whitespace squeezed)
+int main(void) {
+    int score = 42;
+    printf(&quot;score&quot; &quot; = %d\n&quot;, score);
+    int int_first; int int_second;
+    printf(&quot;%s %s\n&quot;, &quot;MAX_BUF&quot;, &quot;1024&quot;);
+    return 0;
+}</code></pre></div>
+<p><code>PRINT_VAR</code> builds the format string out of the argument text and relies on adjacent literal concatenation to join <code>&quot;score&quot;</code> to <code>&quot; = %d\n&quot;</code>. <code>DECLARE_PAIR(int)</code> pastes <code>int</code> with <code>_first</code> to make two declarations from one line. The last line is the point: <code>STRINGIFY(MAX_BUF)</code> gives <code>&quot;MAX_BUF&quot;</code>, while <code>XSTRINGIFY(MAX_BUF)</code> gives <code>&quot;1024&quot;</code>, because the outer macro does not use <code>#</code> itself, so its argument is expanded before being handed to <code>STRINGIFY</code>.</p>
+<aside class="callout tip"><p><strong>TIP.</strong> When you need a macro&#x27;s <strong>expanded value</strong> as a string, go through two levels: <code>#define</code> <code>STR(x) #x</code> and <code>#define XSTR(x) STR(x)</code>. One level gives the name the programmer typed; two give the value. This comes up whenever a version number or a configured limit is embedded in a string.</p>
+</aside>
+<h2 id="8-variadic-macros-va-args-va-args-va-opt"><a class="anchor" href="#8-variadic-macros-va-args-va-args-va-opt" aria-hidden="true">#</a>8. Variadic macros: __VA_ARGS__, ##__VA_ARGS__, __VA_OPT__</h2>
+<p><code>...</code> in the parameter list and <code>__VA_ARGS__</code> in the body give a variadic macro, the usual way to wrap a <code>printf</code> -style function with a prefix. The catch is the comma in front of <code>__VA_ARGS__</code>: it is part of the replacement text, so when the caller passes no extra arguments the comma stays and the call is malformed. The preprocessor output below puts both spellings side by side.</p>
+<div class="code code"><button class="copy" type="button" aria-label="Copy c source">Copy</button><pre><code>#define LOG_OLD(fmt, ...) printf(&quot;[LOG] &quot; fmt &quot;\n&quot;, __VA_ARGS__)
+#define LOG_NEW(fmt, ...) printf(&quot;[LOG] &quot; fmt &quot;\n&quot; __VA_OPT__(,) __VA_ARGS__)
+
+int main(void) {
+    LOG_OLD(&quot;started&quot;);
+    LOG_NEW(&quot;started&quot;);
+    LOG_NEW(&quot;year is %d&quot;, 1985);
+    return 0;
+}</code></pre></div>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>$ gcc -E -P t.c   (whitespace squeezed)
+int main(void) {
+    printf(&quot;[LOG] &quot; &quot;started&quot; &quot;\n&quot;, );
+    printf(&quot;[LOG] &quot; &quot;started&quot; &quot;\n&quot; );
+    printf(&quot;[LOG] &quot; &quot;year is %d&quot; &quot;\n&quot; , 1985);
+    return 0;
+}</code></pre></div>
+<p>Under C11, <code>LOG_OLD(&quot;started&quot;)</code> does not compile at all: gcc stops with <code>expected expression</code> <code>before &#x27;)&#x27; token</code> and points at the closing parenthesis of the macro definition, because the call became <code>printf(&quot;[LOG] &quot; &quot;started&quot; &quot;\n&quot;, )</code>. GNU C patches this with <code>##__VA_ARGS__</code>, which deletes the comma when the argument list is empty.</p>
+<div class="code code"><button class="copy" type="button" aria-label="Copy c source">Copy</button><pre><code>#include &lt;stdio.h&gt;
+
+#define LOG(fmt, ...) printf(&quot;[LOG] &quot; fmt &quot;\n&quot;, ##__VA_ARGS__)
+
+int main(void) {
+    LOG(&quot;started&quot;);
+    LOG(&quot;year is %d&quot;, 1985);
+    return 0;
+}</code></pre></div>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>[LOG] started
+[LOG] year is 1985</code></pre></div>
+<aside class="callout tip"><p><strong>TIP.</strong> <code>##__VA_ARGS__</code> is a GNU extension: one non-standard token that gcc and clang accept, and it compiles clean under <code>-std=c11</code> but a compiler may warn if you demand strict conformance. <code>__VA_OPT__(...)</code> is standard C23, expands to its contents only when the variadic part is non-empty, allows arbitrary tokens inside the parentheses, and also permits a call with zero variadic arguments. Use <code>##__VA_ARGS__</code> while you must build as C11; use <code>__VA_OPT__</code> in new code that can require C23.</p>
+</aside>
+<h2 id="9-predefined-macros-file-and-line"><a class="anchor" href="#9-predefined-macros-file-and-line" aria-hidden="true">#</a>9. Predefined macros: __FILE__ and __LINE__</h2>
+<p>The preprocessor defines names for you. <code>__FILE__</code> is the source path as the compiler received it, <code>__LINE__</code> is the current line number, <code>__func__</code> is the enclosing function name (a predefined identifier, not a macro), <code>__STDC_VERSION__</code> is <code>201112L</code> for C11, and <code>__DATE__</code> and <code>__TIME__</code> are the moment of compilation. They are the raw material for logging and assertion macros.</p>
+<div class="code code"><button class="copy" type="button" aria-label="Copy c source">Copy</button><pre><code>#include &lt;stdio.h&gt;
+
+#define STR(x) #x
+#define XSTR(x) STR(x)
+#define HERE __FILE__ &quot;:&quot; XSTR(__LINE__)
+
+int main(void) {
+    printf(&quot;file : %s\n&quot;, __FILE__);
+    printf(&quot;line : %d\n&quot;, __LINE__);
+    printf(&quot;here : %s\n&quot;, HERE);
+    return 0;
+}</code></pre></div>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>$ gcc -std=c11 -Wall -Wextra -o p prog.c &amp;&amp; ./p
+file : prog.c
+line : 9
+here : prog.c:10</code></pre></div>
+<p><code>__FILE__</code> is <code>prog.c</code> only because that is the name gcc was given; compile with an absolute path and you get the absolute path, which is why logs are usually filtered to the basename. <code>__LINE__</code> is the line the macro expands on, so <code>HERE</code> reports 12 while the definition sits at line 5: expansion happens at the use site. <code>HERE</code> also needs <code>XSTR</code>, the two-level trick from section 7; with a single <code>STR</code> it would print the word <code>__LINE__</code>.</p>
+<h2 id="10-x-macros-one-list-many-expansions"><a class="anchor" href="#10-x-macros-one-list-many-expansions" aria-hidden="true">#</a>10. X-macros: one list, many expansions</h2>
+<p>An X-macro is a list written once as a macro that calls an unspecified action on each item. You define the action differently for each use: once to build an <code>enum</code>, once to build the matching string table. Add a line to the list and both stay in sync, which is the whole reason the pattern exists.</p>
+<div class="code code"><button class="copy" type="button" aria-label="Copy c source">Copy</button><pre><code>#include &lt;stdio.h&gt;
+
+#define LOG_LEVELS(X) \
+    X(LOG_DEBUG)      \
+    X(LOG_INFO)       \
+    X(LOG_WARN)       \
+    X(LOG_ERROR)      \
+    X(LOG_FATAL)
+
+#define AS_ENUM(name)   name,
+#define AS_STRING(name) #name,
+
+enum log_level { LOG_LEVELS(AS_ENUM) LOG_COUNT };
+const char *log_level_names[] = { LOG_LEVELS(AS_STRING) };
+
+int main(void) {
+    for (int i = 0; i &lt; LOG_COUNT; i++)
+        printf(&quot;%d = %s\n&quot;, i, log_level_names[i]);
+    return 0;
+}</code></pre></div>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>0 = LOG_DEBUG
+1 = LOG_INFO
+2 = LOG_WARN
+3 = LOG_ERROR
+4 = LOG_FATAL</code></pre></div>
+<p><code>LOG_COUNT</code> exists because the enum list ends with a trailing comma: <code>LOG_FATAL,</code> followed by <code>LOG_COUNT</code> gives a count equal to the number of entries, and the string array has exactly that many elements. The same list could feed a <code>switch</code> of case labels, a table of function pointers, or a keyword table.</p>
+<aside class="callout tip"><p><strong>TIP.</strong> X-macros keep one source of truth for a list of items: error codes, opcodes, command tables, state machines, config keys. The alternative is an enum and a string array maintained by hand, and the day they disagree you get a crash in the one place nobody tests.</p>
+</aside>
+<h2 id="common-errors"><a class="anchor" href="#common-errors" aria-hidden="true">#</a>Common errors</h2>
+<div class="table-wrap"><table><thead><tr><th>What you wrote</th><th>What happens</th><th>Fix</th></tr></thead><tbody><tr><td><code>#define MAX 10;</code></td><td>the semicolon is pasted into every expression</td><td>no semicolon on a <code>#define</code></td></tr><tr><td><code>#define SQ(x) x*x</code></td><td><code>SQ(1+2)</code> is 5, not 9</td><td><code>((x)*(x))</code></td></tr><tr><td><code>MAX(i++, j)</code></td><td>undefined behavior; the counter jumps by two</td><td>use an <code>inline</code> function</td></tr><tr><td><code>#define SWAP {t=a;a=b;b=t;}</code></td><td><code>&#x27;else&#x27; without a previous &#x27;if&#x27;</code></td><td><code>do { ... } while (0)</code></td></tr><tr><td>header without a guard</td><td><code>redefinition of &#x27;struct point&#x27;</code></td><td><code>#ifndef</code> guard or <code>#pragma</code> <code>once</code></td></tr><tr><td><code>LOG(&quot;started&quot;)</code> with <code>__VA_ARGS__</code></td><td><code>expected expression before &#x27;)&#x27;</code></td><td><code>##__VA_ARGS__</code> or <code>__VA_OPT__</code></td></tr><tr><td><code>STRINGIFY(MAX_BUF)</code></td><td>prints <code>&quot;MAX_BUF&quot;</code>, not <code>&quot;1024&quot;</code></td><td>two levels: <code>XSTRINGIFY</code></td></tr></tbody></table></div>
+<h2 id="night-before-card"><a class="anchor" href="#night-before-card" aria-hidden="true">#</a>Night-before card</h2>
+<aside class="callout note"><p><strong>Remember: Appendix A in five lines.</strong> Macros are text substitution before compilation: no types, no scope, no single evaluation. No semicolon after <code>#define</code>, and parenthesize every parameter use and the whole body. Arguments are evaluated once per appearance, so never pass <code>i++</code>. Multi-statement macros go in <code>do { ... } while (0)</code>. <code>#</code> stringifies and <code>##</code> pastes, both on unexpanded text, so use the two-level <code>STR</code>/<code>XSTR</code> pair when you want the value.</p>
+</aside>
+<ul><li><strong>Directives:</strong> <code>#define</code>, <code>#undef</code>, <code>#include</code>, <code>#ifdef</code>, <code>#ifndef</code>, <code>#if</code>, <code>#elif</code>, <code>#else</code>, <code>#endif</code>, <code>#pragma</code>, <code>#error</code>. The <code>#</code> must be the first token on the line; the replacement ends at the newline unless you continue with <code>\</code>.</li><li><strong>Operators:</strong> <code>#</code> makes a string literal from the argument text, <code>##</code> joins two tokens, <code>__VA_ARGS__</code> is the variadic part, <code>__VA_OPT__(x)</code> is C23&#x27;s conditional comma. Neither <code>#</code> nor <code>##</code> expands its operand first.</li><li><strong>Predefined and debugging:</strong> <code>__FILE__</code>, <code>__LINE__</code>, <code>__func__</code>, <code>__STDC_VERSION__</code> (201112 for C11), <code>__DATE__</code>, <code>__TIME__</code>; <code>__LINE__</code> is the use site, not the definition. When an error line makes no sense, run <code>gcc -E -P file.c</code> and read the expansion. Prefer <code>enum</code> for named integers and <code>static inline</code> for anything whose argument must be evaluated once.</li></ul>
+<nav class="prevnext"><a class="prev" href="ch12-guide.html"><small>Previous chapter</small>12. Odds and Ends</a></nav>
+</main>
+<aside class="toc" aria-label="On this page"><div class="toc-inner"><p class="toc-h">On this page</p><ul><li class="l2"><a href="#what-this-appendix-teaches-and-why-it-matters">What this appendix teaches, and why it matters</a></li><li class="l2"><a href="#1-object-like-macros-and-the-semicolon-that-ruins-everything">1. Object-like macros, and the semicolon that ruins everything</a></li><li class="l2"><a href="#2-conditional-compilation">2. Conditional compilation</a></li><li class="l2"><a href="#3-include-guards-and-why-pragma-once-is-a-shortcut">3. Include guards, and why #pragma once is a shortcut</a></li><li class="l2"><a href="#4-function-like-macros-and-the-parenthesization-rules">4. Function-like macros and the parenthesization rules</a></li><li class="l2"><a href="#5-the-double-evaluation-trap">5. The double-evaluation trap</a></li><li class="l2"><a href="#6-multi-statement-macros-do-while-0">6. Multi-statement macros: do { ... } while (0)</a></li><li class="l2"><a href="#7-stringification-token-pasting-and-the-two-level-trick">7. Stringification, token pasting, and the two-level trick</a></li><li class="l2"><a href="#8-variadic-macros-va-args-va-args-va-opt">8. Variadic macros: __VA_ARGS__, ##__VA_ARGS__, __VA_OPT__</a></li><li class="l2"><a href="#9-predefined-macros-file-and-line">9. Predefined macros: __FILE__ and __LINE__</a></li><li class="l2"><a href="#10-x-macros-one-list-many-expansions">10. X-macros: one list, many expansions</a></li><li class="l2"><a href="#common-errors">Common errors</a></li><li class="l2"><a href="#night-before-card">Night-before card</a></li></ul></div></aside>
+</div>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C Study Guide, Chapter 5: Control Flow · C Course Library</title>
+<link rel="stylesheet" href="assets/style.css">
+
+</head>
+<body>
+<header class="topbar">
+  <button class="menu-btn" type="button" aria-controls="sidebar" aria-expanded="false" aria-label="Open course menu">&#9776;</button>
+  <a class="brand" href="index.html"><span class="logo">C</span> Course Library</a>
+  <div class="search"><input id="q" type="search" placeholder="Search the course…" autocomplete="off" aria-label="Search the course"><div id="results" class="results" hidden></div></div>
+</header>
+<div class="layout has-toc">
+<nav class="sidebar" id="sidebar" aria-label="Course"><ul><li><a href="index.html">Home</a></li><li><a href="profile.html">Course profile</a></li><li class="ch"><span class="chn">1</span><div><span class="cht">Introduction</span><span class="chlinks"><a href="ch01-guide.html">Guide</a><a href="ch01-practice.html">Practice</a><a href="ch01-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">2</span><div><span class="cht">Variables</span><span class="chlinks"><a href="ch02-guide.html">Guide</a><a href="ch02-practice.html">Practice</a><a href="ch02-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">3</span><div><span class="cht">Strings</span><span class="chlinks"><a href="ch03-guide.html">Guide</a><a href="ch03-practice.html">Practice</a><a href="ch03-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">4</span><div><span class="cht">Expressions</span><span class="chlinks"><a href="ch04-guide.html">Guide</a><a href="ch04-practice.html">Practice</a><a href="ch04-answers.html">Key</a></span></div></li><li class="ch open"><span class="chn">5</span><div><span class="cht">Control Flow</span><span class="chlinks"><a href="ch05-guide.html" aria-current=page>Guide</a><a href="ch05-practice.html">Practice</a><a href="ch05-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">6</span><div><span class="cht">Pointers</span><span class="chlinks"><a href="ch06-guide.html">Guide</a><a href="ch06-practice.html">Practice</a><a href="ch06-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">7</span><div><span class="cht">Functions</span><span class="chlinks"><a href="ch07-guide.html">Guide</a><a href="ch07-practice.html">Practice</a><a href="ch07-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">8</span><div><span class="cht">Allocating Memory</span><span class="chlinks"><a href="ch08-guide.html">Guide</a><a href="ch08-practice.html">Practice</a><a href="ch08-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">9</span><div><span class="cht">Numbers and Casting</span><span class="chlinks"><a href="ch09-guide.html">Guide</a><a href="ch09-practice.html">Practice</a><a href="ch09-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">10</span><div><span class="cht">Standard I/O</span><span class="chlinks"><a href="ch10-guide.html">Guide</a><a href="ch10-practice.html">Practice</a><a href="ch10-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">11</span><div><span class="cht">Low-Level I/O</span><span class="chlinks"><a href="ch11-guide.html">Guide</a><a href="ch11-practice.html">Practice</a><a href="ch11-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">12</span><div><span class="cht">Odds and Ends</span><span class="chlinks"><a href="ch12-guide.html">Guide</a><a href="ch12-practice.html">Practice</a><a href="ch12-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">A</span><div><span class="cht">Macros (Appendix A)</span><span class="chlinks"><a href="ch13-guide.html">Guide</a><a href="ch13-practice.html">Practice</a><a href="ch13-answers.html">Key</a></span></div></li></ul></nav>
+<main id="main">
+<header class="doc-head"><p class="kicker">Chapter 5 · Guide</p><h1>C Study Guide, Chapter 5: Control Flow</h1><p class="subtitle">if, while, do-while, for, switch and goto. Every program compiled with gcc -Wall -Wextra and run; output boxes are real.</p><div class="doc-actions"><nav class="tabs" aria-label="Chapter materials"><a href="ch05-guide.html" aria-current=page>Guide</a><a href="ch05-practice.html">Practice set</a><a href="ch05-answers.html">Answer key</a></nav><a class="pdf-link" href="pdf/C_G05_Control_Flow.pdf" download>Download PDF</a></div></header>
+<h2 id="what-this-chapter-teaches-and-why-it-matters"><a class="anchor" href="#what-this-chapter-teaches-and-why-it-matters" aria-hidden="true">#</a>What this chapter teaches, and why it matters</h2>
+<p>Chapter 5 is short and almost entirely familiar: <code>if</code>, <code>while</code>, <code>do-while</code>, <code>for</code>, <code>switch</code> and <code>goto</code> have the same shapes they had in C++. What changes is what a <strong>condition</strong> is. There is no <code>bool</code> in the core language, so every test is an integer expression with one rule: <strong>0 is false, anything else is true</strong>. Three consequences run through the chapter:</p>
+<ul><li><strong>There is no range-based <code>for</code>.</strong> No <code>for (auto x : vec)</code>, no iterators. You walk an array with an index or a pointer, and you carry the length yourself.</li><li><strong><code>switch</code> labels are compile-time integers.</strong> A <code>const int</code> is a variable in C, so it cannot label a case. And a missing <code>break</code> does not stop: it falls through.</li><li><strong><code>goto</code> is respectable.</strong> In C it is the standard way to release several resources in reverse order on an error path. The Linux kernel is full of it.</li></ul>
+<p>Every loop you write later is one of these four, and the two bugs that survive compilation in real C code are a forgotten <code>break</code> and a loop that runs one time too many. Both are visible in the output if you know what to look for, which is what the traces below are for.</p>
+<aside class="callout note"><p><strong>Remember:</strong> Read any loop as three separate facts: <strong>where it starts</strong>, <strong>what makes it stop</strong>, and <strong>what changes each time round</strong>. If you cannot point at all three in the source, the loop is wrong.</p>
+</aside>
+<h2 id="1-conditions-are-integers-if-else"><a class="anchor" href="#1-conditions-are-integers-if-else" aria-hidden="true">#</a>1. Conditions are integers: if / else</h2>
+<p>The syntax is identical to C++ and braces are optional for a single statement, so <code>if (x)</code>, <code>if (x</code> <code>!= 0)</code> and <code>if (!!x)</code> are the same test. <code>&lt;stdbool.h&gt;</code> gives you the words <code>bool</code>, <code>true</code> and <code>false</code>, but underneath they are still integers: <code>true</code> is 1, and a function that &quot;returns true&quot; may return 42, so <code>if (x == true)</code> can be false while <code>x</code> is true. Test with <code>if (x)</code>. The <code>else if</code> chain is tested top to bottom and the first true branch wins, so order tests from most specific to least.</p>
+<div class="code code"><button class="copy" type="button" aria-label="Copy c source">Copy</button><pre><code>#include &lt;stdio.h&gt;
+#include &lt;stdbool.h&gt;
+int main(void) {
+    int score = 85;
+    if (score &gt;= 90)        printf(&quot;Excelente!\n&quot;);
+    else if (score &gt;= 70)   printf(&quot;Passing\n&quot;);
+    else                    printf(&quot;Try again\n&quot;);
+
+    bool is_hurricane = true;          /* needs &lt;stdbool.h&gt; */
+    if (is_hurricane) printf(&quot;Here I am\n&quot;);
+
+    int level = 5;
+    if (level = 10)                    /* ASSIGNMENT, not comparison */
+        printf(&quot;Max level! (and level is now %d)\n&quot;, level);
+    printf(&quot;any nonzero is true: %d %d %d\n&quot;, !!42, !!-1, !0);
+    return 0;
+}</code></pre></div>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>Passing
+Here I am
+Max level! (and level is now 10)
+any nonzero is true: 1 1 1</code></pre></div>
+<div class="code code-bad"><button class="copy" type="button" aria-label="Copy buggy code">Copy</button><pre><code>$ gcc -Wall -Wextra ...
+t.c: In function ‘main’:
+t.c:14:9: warning: suggest parentheses around assignment used as truth value [-Wparentheses]</code></pre></div>
+<p>The <code>level = 10</code> line compiles with only a warning from <code>-Wparentheses</code>: it stores 10 and then tests 10, so the branch always runs. Inside a condition, put the constant on the left (<code>if (10 ==</code> <code>level)</code>) or build with <code>-Werror</code>.</p>
+<h2 id="2-while-and-do-while"><a class="anchor" href="#2-while-and-do-while" aria-hidden="true">#</a>2. while and do-while</h2>
+<p><code>while</code> tests <strong>before</strong> the body, so a condition that is false at the start means zero iterations. <code>do-</code> <code>while</code> tests <strong>after</strong> the body, so it always runs at least once. That single difference is the whole reason <code>do-while</code> exists: menu loops and input-validation loops need to ask before they can decide whether to ask again.</p>
+<div class="code code"><button class="copy" type="button" aria-label="Copy c source">Copy</button><pre><code>#include &lt;stdio.h&gt;
+int main(void) {
+    int countdown = 5;
+    while (countdown &gt; 0) {
+        printf(&quot;%d... &quot;, countdown);
+        countdown--;
+    }
+    printf(&quot;Vamos!\n&quot;);
+
+    int n = 0;
+    while (n &gt; 0) {                 /* false from the start */
+        printf(&quot;never printed\n&quot;);
+        n--;
+    }
+    printf(&quot;second loop ran %d times\n&quot;, n);
+    return 0;
+}</code></pre></div>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>5... 4... 3... 2... 1... Vamos!
+second loop ran 0 times</code></pre></div>
+<div class="table-wrap"><table><thead><tr><th>Test</th><th>countdown</th><th>Condition</th><th>Body runs?</th><th>Printed</th></tr></thead><tbody><tr><td>1</td><td>5</td><td><code>5 &gt; 0</code> true</td><td>yes</td><td><code>5...</code></td></tr><tr><td>2</td><td>4</td><td>true</td><td>yes</td><td><code>4...</code></td></tr><tr><td>3</td><td>3</td><td>true</td><td>yes</td><td><code>3...</code></td></tr><tr><td>4</td><td>2</td><td>true</td><td>yes</td><td><code>2...</code></td></tr><tr><td>5</td><td>1</td><td><code>1 &gt; 0</code> true</td><td>yes</td><td><code>1...</code></td></tr><tr><td>6</td><td>0</td><td><code>0 &gt; 0</code> <strong>false</strong></td><td>no</td><td>loop exits</td></tr></tbody></table></div>
+<p>The second loop is the same test with the counter already at 0: the body never runs and <code>n</code> stays 0. That is the <code>while</code> contract: the condition is evaluated one more time than the body runs.</p>
+<div class="code code"><button class="copy" type="button" aria-label="Copy c source">Copy</button><pre><code>#include &lt;stdio.h&gt;
+int main(void) {
+    int choice;
+    do {
+        printf(&quot;1) Rock 2) Paper 3) Scissors 0) Quit\n&quot;);
+        printf(&quot;Enter choice: &quot;);
+        scanf(&quot;%d&quot;, &amp;choice);
+        printf(&quot;You picked %d\n&quot;, choice);
+    } while (choice != 0);          /* semicolon REQUIRED */
+    printf(&quot;Adios!\n&quot;);
+    return 0;
+}</code></pre></div>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>1) Rock 2) Paper 3) Scissors 0) Quit
+Enter choice: You picked 2
+1) Rock 2) Paper 3) Scissors 0) Quit
+Enter choice: You picked 0
+Adios!</code></pre></div>
+<p>Trace with input <code>2</code> then <code>0</code>: the body prints the menu, reads 2, prints &quot;picked 2&quot;, and the condition <code>2 != 0</code> sends it round again; it reads 0, prints &quot;picked 0&quot;, and <code>0 != 0</code> ends the loop. &quot;You picked 0&quot; is printed <strong>before</strong> the test, which is the guarantee <code>do-while</code> buys. The semicolon after <code>while (...)</code> is part of the syntax; a stray semicolon after a plain <code>while (...)</code> instead gives an empty body that never ends.</p>
+<aside class="callout tip"><p><strong>TIP. Use <code>do-while</code> when the body must execute at least once.</strong> Menu loops and input validation loops are the classic cases. If you find yourself duplicating code before a <code>while</code> just to set up the first test, a <code>do-while</code> is probably cleaner.</p>
+</aside>
+<h2 id="3-break-and-continue"><a class="anchor" href="#3-break-and-continue" aria-hidden="true">#</a>3. break and continue</h2>
+<p><code>break</code> leaves the nearest enclosing loop or <code>switch</code> immediately; <code>continue</code> abandons the rest of the current iteration and jumps to the loop&#x27;s next test (a <code>for</code> still runs its update expression). Neither one touches an outer loop, so leaving two nested loops needs a flag the outer loop tests, or a <code>goto</code> past the end of the outer loop.</p>
+<div class="code code"><button class="copy" type="button" aria-label="Copy c source">Copy</button><pre><code>#include &lt;stdio.h&gt;
+int main(void) {
+    for (int i = 1; i &lt;= 20; i++) {
+        if (i % 7 == 0) {
+            printf(&quot;Found it: %d\n&quot;, i);
+            break;                  /* leave the loop entirely */
+        }
+    }
+    for (int i = 0; i &lt; 10; i++) {
+        if (i % 2 != 0)
+            continue;               /* skip the rest of this iteration */
+        printf(&quot;%d &quot;, i);
+    }
+    printf(&quot;\n&quot;);
+    return 0;
+}</code></pre></div>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>Found it: 7
+0 2 4 6 8</code></pre></div>
+<p>The first loop would run to 20, but stops at the first multiple of 7 and never prints 14. The second still runs ten times; <code>continue</code> only skips the <code>printf</code>, so the output is the five even digits. In a <code>for</code> loop <code>continue</code> does <strong>not</strong> skip the increment: if it did, the odd case would hang.</p>
+<h2 id="4-for-loops-and-the-size-that-does-not-travel"><a class="anchor" href="#4-for-loops-and-the-size-that-does-not-travel" aria-hidden="true">#</a>4. for loops, and the size that does not travel</h2>
+<p><code>for (init; condition; update)</code> runs <code>init</code> once, tests before each iteration, and runs <code>update</code> after each body. Declaring the counter in the header is C99 and preferred; C89 code declares <code>int i;</code> above the loop, a style you will still meet. Any part may be omitted, and <code>for (;;)</code> is the idiomatic infinite loop, exited by <code>break</code> or <code>return</code>.</p>
+<div class="code code"><button class="copy" type="button" aria-label="Copy c source">Copy</button><pre><code>#include &lt;stdio.h&gt;
+int main(void) {
+    int scores[] = {90, 84, 77, 95, 88};
+    int n = sizeof(scores) / sizeof(scores[0]);
+    for (int i = 0; i &lt; n; i++)
+        printf(&quot;Score %d: %d\n&quot;, i + 1, scores[i]);
+
+    int nums[] = {10, 20, 30, 40, 50};
+    int *end = nums + sizeof(nums) / sizeof(nums[0]);
+    for (int *p = nums; p &lt; end; p++)
+        printf(&quot;%d &quot;, *p);
+    printf(&quot;\n&quot;);
+    return 0;
+}</code></pre></div>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>Score 1: 90
+Score 2: 84
+Score 3: 77
+Score 4: 95
+Score 5: 88
+10 20 30 40 50</code></pre></div>
+<div class="table-wrap"><table><thead><tr><th>Iter</th><th>i</th><th><code>i &lt; 5</code></th><th>Body</th><th><code>i++</code></th></tr></thead><tbody><tr><td>1</td><td>0</td><td>true</td><td><code>Score 1: 90</code></td><td>1</td></tr><tr><td>2</td><td>1</td><td>true</td><td><code>Score 2: 84</code></td><td>2</td></tr><tr><td>3</td><td>2</td><td>true</td><td><code>Score 3: 77</code></td><td>3</td></tr><tr><td>4</td><td>3</td><td>true</td><td><code>Score 4: 95</code></td><td>4</td></tr><tr><td>5</td><td>4</td><td>true</td><td><code>Score 5: 88</code></td><td>5</td></tr><tr><td>6</td><td>5</td><td><strong>false</strong></td><td>none</td><td>none</td></tr></tbody></table></div>
+<p>The second loop is the pointer form of the same walk. <code>nums + 5</code> is a pointer one past the last element: a legal address to <strong>compare</strong> against, never one to dereference. That <code>p &lt; end</code> pattern is the closest C gets to an iterator, and it is what you will write in every array routine.</p>
+<aside class="callout tip"><p><strong>TIP. C has no range-based <code>for</code> loop.</strong> There is no <code>for (auto x : vec)</code>. You always iterate with an index or a pointer. The <code>sizeof(arr) / sizeof(arr[0])</code> idiom gives the element count of a stack-allocated array, but it does <strong>not</strong> work on a pointer: a pointer does not carry size information. This is why C functions that take arrays almost always take a separate <code>size</code> parameter.</p>
+</aside>
+<div class="code code"><button class="copy" type="button" aria-label="Copy c source">Copy</button><pre><code>#include &lt;stdio.h&gt;
+void show(int a[]) {                /* really int *a */
+    printf(&quot;in the function: sizeof a = %zu\n&quot;, sizeof a);
+}
+int main(void) {
+    int nums[5] = {1, 2, 3, 4, 5};
+    printf(&quot;in main: sizeof nums = %zu, count = %zu\n&quot;,
+           sizeof nums, sizeof nums / sizeof nums[0]);
+    show(nums);
+    return 0;
+}</code></pre></div>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>in main: sizeof nums = 20, count = 5
+in the function: sizeof a = 8</code></pre></div>
+<div class="code code-bad"><button class="copy" type="button" aria-label="Copy buggy code">Copy</button><pre><code>$ gcc -Wall -Wextra ...
+t.c: In function ‘show’:
+t.c:4:56: warning: ‘sizeof’ on array function parameter ‘a’ will return size of ‘int *’ [-
+Wsizeof-array-argument]</code></pre></div>
+<p>20 bytes in <code>main</code>, 8 in the function: the parameter <code>int a[]</code> is <code>int *a</code> and the array has already decayed. gcc&#x27;s <code>-Wsizeof-array-argument</code> catches this exact mistake, which is why the warning is worth reading instead of scrolling past.</p>
+<h2 id="5-switch-integer-labels-and-fall-through"><a class="anchor" href="#5-switch-integer-labels-and-fall-through" aria-hidden="true">#</a>5. switch: integer labels and fall-through</h2>
+<p><code>switch (expr)</code> evaluates <code>expr</code> once, jumps to the matching <code>case</code> label, and then executes <strong>everything from there downward</strong> until a <code>break</code> or the end of the block. <code>default</code> catches every value with no matching label and need not be last.</p>
+<div class="code code"><button class="copy" type="button" aria-label="Copy c source">Copy</button><pre><code>#include &lt;stdio.h&gt;
+int main(void) {
+    int winds[] = {0, 5, 9, 12};
+    for (int i = 0; i &lt; 4; i++) {
+        printf(&quot;wind %2d: &quot;, winds[i]);
+        switch (winds[i]) {
+        case 0:  printf(&quot;Calm\n&quot;); break;
+        case 5:  printf(&quot;Fresh breeze\n&quot;); break;
+        case 12: printf(&quot;Huracan!\n&quot;); break;
+        default: printf(&quot;Wind level %d\n&quot;, winds[i]); break;
+        }
+    }
+    return 0;
+}</code></pre></div>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>wind  0: Calm
+wind  5: Fresh breeze
+wind  9: Wind level 9
+wind 12: Huracan!</code></pre></div>
+<p>Each case must be an <strong>integer constant expression</strong>: a literal, a <code>#define</code>, an <code>enum</code> constant, or arithmetic on those. Strings, floats and variables are all rejected. That is the one place where C and C++ genuinely differ on <code>switch</code>:</p>
+<div class="code code"><button class="copy" type="button" aria-label="Copy c source">Copy</button><pre><code>#include &lt;stdio.h&gt;
+int main(void) {
+    const int LIMIT = 2;
+    int x = 2;
+    switch (x) {
+    case LIMIT: printf(&quot;two\n&quot;); break;
+    default:     printf(&quot;other\n&quot;); break;
+    }
+    return 0;
+}</code></pre></div>
+<div class="code code-bad"><button class="copy" type="button" aria-label="Copy buggy code">Copy</button><pre><code>t.c: In function ‘main’:
+t.c:7:5: error: case label does not reduce to an integer constant
+    7 |     case LIMIT: printf(&quot;two\n&quot;); break;
+[exit status 1]</code></pre></div>
+<aside class="callout wut"><p><strong>WUT. A <code>const int</code> is not a constant expression in C.</strong> In C++ it is, so <code>case LIMIT:</code> compiles there and fails here with &quot;case label does not reduce to an integer constant&quot;. <code>const</code> in C means &quot;this object may not be assigned after initialisation&quot;, not &quot;known at compile time&quot;. Use <code>#define</code> or an <code>enum</code> constant instead.</p>
+</aside>
+<div class="code code"><button class="copy" type="button" aria-label="Copy c source">Copy</button><pre><code>#include &lt;stdio.h&gt;
+#define LIMIT 2
+enum { LOW = 1, HIGH = 3 };
+int main(void) {
+    int x = 2;
+    switch (x) {
+    case LIMIT: printf(&quot;#define LIMIT works\n&quot;); break;
+    default:     printf(&quot;other\n&quot;); break;
+    }
+    x = 1;
+    switch (x) {
+    case LOW:  printf(&quot;enum LOW\n&quot;); break;
+    case HIGH: printf(&quot;enum HIGH\n&quot;); break;
+    default:   printf(&quot;no enum case\n&quot;); break;
+    }
+    return 0;
+}</code></pre></div>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>#define LIMIT works
+enum LOW</code></pre></div>
+<p>Fall-through is the part to internalise. Without a <code>break</code>, execution continues into the next case&#x27;s statements, sometimes on purpose and more often by accident:</p>
+<div class="code code"><button class="copy" type="button" aria-label="Copy c source">Copy</button><pre><code>#include &lt;stdio.h&gt;
+int main(void) {
+    for (int x = 1; x &lt;= 2; x++) {
+        printf(&quot;x=%d: &quot;, x);
+        switch (x) {
+        case 1:
+            printf(&quot;one &quot;);
+            /* oops, forgot break - falls into case 2 */
+        case 2:
+            printf(&quot;two &quot;);
+            break;
+        }
+        printf(&quot;\n&quot;);
+    }
+    return 0;
+}</code></pre></div>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>x=1: one two
+x=2: two</code></pre></div>
+<div class="code code-bad"><button class="copy" type="button" aria-label="Copy buggy code">Copy</button><pre><code>$ gcc -Wall -Wextra ...
+t.c: In function ‘main’:</code></pre></div>
+<p><code>x = 1</code> prints both &quot;one&quot; and &quot;two&quot;. gcc&#x27;s <code>-Wimplicit-fallthrough</code> (part of <code>-Wextra</code>) names the line, and it accepts a <code>/* fall through */</code> comment as a deliberate marker. Used on purpose, stacked empty labels are the cleanest way to say &quot;several values, one action&quot;:</p>
+<div class="code code"><button class="copy" type="button" aria-label="Copy c source">Copy</button><pre><code>#include &lt;stdio.h&gt;
+int main(void) {
+    const char *grades = &quot;ABCF&quot;;
+    for (int i = 0; i &lt; 4; i++) {
+        printf(&quot;%c: &quot;, grades[i]);
+        switch (grades[i]) {
+        case &#x27;A&#x27;:
+        case &#x27;B&#x27;:
+        case &#x27;C&#x27;:
+            printf(&quot;Passing\n&quot;);
+            break;              /* deliberate grouping: empty cases */
+        case &#x27;D&#x27;:
+        case &#x27;F&#x27;:
+            printf(&quot;Not passing\n&quot;);
+            break;
+        default:
+            printf(&quot;Invalid grade\n&quot;);
+        }
+    }
+    return 0;
+}</code></pre></div>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>A: Passing
+B: Passing
+C: Passing
+F: Not passing</code></pre></div>
+<aside class="callout trap"><p><strong>TRAP. Every case should end with <code>break</code> unless you want fall-through.</strong> When the fall-through is deliberate, write <code>/* fall through */</code> before the next label so the next reader knows it is intentional and gcc stops warning. A <code>return</code> also ends a case, and so does the end of the <code>switch</code> block, which is why the <code>break</code> after the last case is optional (it is still good style: a case added below it then cannot fall through).</p>
+</aside>
+<h2 id="6-goto-and-the-cleanup-pattern"><a class="anchor" href="#6-goto-and-the-cleanup-pattern" aria-hidden="true">#</a>6. goto and the cleanup pattern</h2>
+<p><code>goto</code> may only jump inside the current function, and it may not jump into the scope of a variable-length array. Jumping forward over an ordinary declaration is allowed in C, but the initialiser never runs, so the variable holds garbage at the label. Its serious use is the one below: acquire resources in order, release them in reverse order on every error path.</p>
+<div class="code code"><button class="copy" type="button" aria-label="Copy c source">Copy</button><pre><code>#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+
+static int process(const char *path, int simulate_oom) {
+    int status = -1;
+    FILE *f = fopen(path, &quot;r&quot;);
+    if (!f) return -1;
+    char *buf = simulate_oom ? NULL : malloc(1024);
+    if (!buf) goto close_file;      /* release only what was acquired */
+    /* ... work with f and buf ... */
+    status = 0;
+    free(buf);
+close_file:
+    fclose(f);
+    return status;
+}
+
+int main(void) {
+    FILE *w = fopen(&quot;g05_tmp.txt&quot;, &quot;w&quot;);
+    fputs(&quot;data\n&quot;, w);
+    fclose(w);
+    printf(&quot;normal path:   %d\n&quot;, process(&quot;g05_tmp.txt&quot;, 0));
+    printf(&quot;malloc failed: %d\n&quot;, process(&quot;g05_tmp.txt&quot;, 1));
+    printf(&quot;open failed:   %d\n&quot;, process(&quot;missing.txt&quot;, 0));
+    remove(&quot;g05_tmp.txt&quot;);
+    return 0;
+}</code></pre></div>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>normal path:   0
+malloc failed: -1
+open failed:   -1</code></pre></div>
+<div class="table-wrap"><table><thead><tr><th>Call</th><th>Path</th><th>What runs</th><th>Returns</th></tr></thead><tbody><tr><td><code>process(file, 0)</code></td><td>success</td><td>fopen, malloc, work, free, label, fclose</td><td>0</td></tr><tr><td><code>process(file, 1)</code></td><td>malloc fails</td><td>fopen, <code>goto close_file</code>, fclose</td><td>-1</td></tr><tr><td><code>process(missing, 0)</code></td><td>fopen fails</td><td>early <code>return -1</code></td><td>-1</td></tr></tbody></table></div>
+<p>Without the <code>goto</code> you would need three nested <code>if</code> s or three copies of <code>fclose(f)</code>, and one would eventually be forgotten. The label does nothing by itself: the success path falls onto it too, which is what you want, because <code>free(buf)</code> must happen before <code>fclose(f)</code> only when <code>buf</code> exists.</p>
+<aside class="callout tip"><p><strong>TIP. The <code>goto</code> cleanup pattern is good C.</strong> <code>goto</code> in C is not the taboo it is in C++. Restricted to forward jumps to labels at the end of a function, it makes resource management clearer, not messier, and production code including the Linux kernel uses it everywhere. What you should never do is <code>goto</code> backwards to build a loop.</p>
+</aside>
+<aside class="callout note"><p><strong>Remember:</strong> Order matters: acquire <code>f</code> then <code>buf</code>, release <code>buf</code> then <code>f</code>, and give each stage its own label (<code>close_file</code>, <code>free_buf</code>) as the function grows. Each <code>goto</code> then names exactly how much cleanup is still owed.</p>
+</aside>
+<h2 id="7-full-reference-program-the-chapter-starter"><a class="anchor" href="#7-full-reference-program-the-chapter-starter" aria-hidden="true">#</a>7. Full reference program: the chapter starter</h2>
+<p>The book&#x27;s &quot;Try It&quot; program, compiled and run as written (the guess prompt is fed <code>7</code>). It exercises all five statements; read the source and the output side by side, then retype it from memory.</p>
+<div class="code code"><button class="copy" type="button" aria-label="Copy c source">Copy</button><pre><code>#include &lt;stdio.h&gt;
+int main(void) {
+    int wind = 74;                      /* mph */
+    if (wind &gt;= 74)      printf(&quot;Rock you like a hurricane!\n&quot;);
+    else if (wind &gt;= 39) printf(&quot;Tropical storm\n&quot;);
+    else                 printf(&quot;Calm seas\n&quot;);
+
+    int n = 1;
+    while (n &lt;= 5) { printf(&quot;%d &quot;, n); n++; }
+    printf(&quot;\n&quot;);
+
+    int guess;
+    do {
+        printf(&quot;Guess (1-10): &quot;);
+        scanf(&quot;%d&quot;, &amp;guess);
+    } while (guess &lt; 1 || guess &gt; 10);
+    printf(&quot;You guessed %d\n&quot;, guess);
+
+    printf(&quot;Even numbers up to 20: &quot;);
+    for (int i = 1; i &lt;= 100; i++) {
+        if (i &gt; 20) break;
+        if (i % 2 != 0) continue;
+        printf(&quot;%d &quot;, i);
+    }
+    printf(&quot;\n&quot;);
+
+    int track = 3;
+    printf(&quot;Side B, Track %d: &quot;, track);
+    switch (track) {
+    case 1: printf(&quot;Big City Nights\n&quot;); break;
+    case 2: printf(&quot;Still Loving You\n&quot;); break;
+    case 3: printf(&quot;Rock You Like a Hurricane\n&quot;); break;
+    default: printf(&quot;Unknown track\n&quot;); break;
+    }
+    return 0;
+}</code></pre></div>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>Rock you like a hurricane!
+1 2 3 4 5
+Guess (1-10): You guessed 7
+Even numbers up to 20: 2 4 6 8 10 12 14 16 18 20
+Side B, Track 3: Rock You Like a Hurricane</code></pre></div>
+<h2 id="8-common-errors-in-this-chapter"><a class="anchor" href="#8-common-errors-in-this-chapter" aria-hidden="true">#</a>8. Common errors in this chapter</h2>
+<div class="table-wrap"><table><thead><tr><th>What you wrote</th><th>What actually happens</th><th>Fix</th></tr></thead><tbody><tr><td><code>case LIMIT:</code> with <code>const int</code> <code>LIMIT = 2;</code></td><td>compile error: case label does not reduce to an integer constant</td><td><code>#define LIMIT 2</code> or <code>enum {</code> <code>LIMIT = 2 };</code></td></tr><tr><td><code>case 1: printf(&quot;one&quot;);</code> then <code>case 2:</code></td><td>falls through, prints both</td><td>add <code>break</code>, or <code>/* fall</code> <code>through */</code> if deliberate</td></tr><tr><td><code>while (choice != 0);</code> before the body</td><td>empty body, infinite loop</td><td>delete the stray semicolon</td></tr><tr><td><code>do { ... } while (x &lt; 3)</code></td><td>compile error: expected &#x27;;&#x27;</td><td>the semicolon after <code>while</code> <code>(...)</code> is required</td></tr><tr><td><code>for (int i = 0; i &lt;= 5; i++)</code> on a 5-element array</td><td>reads <code>a[5]</code>, one past the end</td><td><code>i &lt; n</code>, or <code>p &lt; nums + n</code></td></tr><tr><td><code>sizeof(a) / sizeof(a[0])</code> where <code>a</code> is <code>int a[]</code></td><td>gives 2 on a 64-bit build, not the count</td><td>pass the length as a parameter</td></tr><tr><td><code>break</code> in a nested loop</td><td>leaves only the inner loop</td><td>flag tested by the outer loop, or <code>goto</code></td></tr><tr><td><code>continue</code> before <code>i++</code> in a <code>while</code></td><td>counter never advances: infinite loop</td><td>use <code>for</code>, whose update still runs</td></tr><tr><td><code>if (x = 0)</code></td><td>assigns 0, so the branch never runs</td><td><code>if (x == 0)</code> or <code>if (0 ==</code> <code>x)</code></td></tr></tbody></table></div>
+<h2 id="9-night-before-card"><a class="anchor" href="#9-night-before-card" aria-hidden="true">#</a>9. Night-before card</h2>
+<aside class="callout note"><p><strong>Remember: Control flow, in eight lines.</strong> 1. A condition is an <code>int</code>: 0 false, anything else true. <code>bool</code> needs <code>&lt;stdbool.h&gt;</code> and is an integer underneath. 2. <code>while</code> tests first (maybe 0 iterations); <code>do-while</code> tests last (at least 1) and needs the trailing semicolon. 3. <code>break</code> leaves the nearest loop or <code>switch</code>; <code>continue</code> skips to the next iteration. Neither affects an outer loop. 4. <code>for (init; test; update)</code>: init once, test before each pass, update after each body. No range-based <code>for</code> exists in C. 5. <code>sizeof(arr)/sizeof(arr[0])</code> works only where the array is visible, never through a pointer parameter. 6. <code>switch</code> labels must be integer <strong>constants</strong>: <code>const int</code> is rejected, use <code>#define</code> or <code>enum</code>. 7. No <code>break</code> means fall-through; stacked empty labels are the deliberate version of it. 8. <code>goto</code> is for forward jumps to cleanup labels: acquire in order, release in reverse.</p>
+</aside>
+<aside class="callout tip"><p><strong>TIP.</strong> Three checks before you call a loop finished: does the counter start where the data starts, does the test use <code>&lt;</code> rather than <code>&lt;=</code> against the count, and does every path through the body reach the update? Those three catch most off-by-one and hang bugs in C.</p>
+</aside>
+<nav class="prevnext"><a class="prev" href="ch04-guide.html"><small>Previous chapter</small>4. Expressions</a><a class="next" href="ch06-guide.html"><small>Next chapter</small>6. Pointers</a></nav>
+</main>
+<aside class="toc" aria-label="On this page"><div class="toc-inner"><p class="toc-h">On this page</p><ul><li class="l2"><a href="#what-this-chapter-teaches-and-why-it-matters">What this chapter teaches, and why it matters</a></li><li class="l2"><a href="#1-conditions-are-integers-if-else">1. Conditions are integers: if / else</a></li><li class="l2"><a href="#2-while-and-do-while">2. while and do-while</a></li><li class="l2"><a href="#3-break-and-continue">3. break and continue</a></li><li class="l2"><a href="#4-for-loops-and-the-size-that-does-not-travel">4. for loops, and the size that does not travel</a></li><li class="l2"><a href="#5-switch-integer-labels-and-fall-through">5. switch: integer labels and fall-through</a></li><li class="l2"><a href="#6-goto-and-the-cleanup-pattern">6. goto and the cleanup pattern</a></li><li class="l2"><a href="#7-full-reference-program-the-chapter-starter">7. Full reference program: the chapter starter</a></li><li class="l2"><a href="#8-common-errors-in-this-chapter">8. Common errors in this chapter</a></li><li class="l2"><a href="#9-night-before-card">9. Night-before card</a></li></ul></div></aside>
+</div>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 2. Variables · C Course Library</title>
+<link rel="stylesheet" href="assets/style.css">
+
+</head>
+<body>
+<header class="topbar">
+  <button class="menu-btn" type="button" aria-controls="sidebar" aria-expanded="false" aria-label="Open course menu">&#9776;</button>
+  <a class="brand" href="index.html"><span class="logo">C</span> Course Library</a>
+  <div class="search"><input id="q" type="search" placeholder="Search the course…" autocomplete="off" aria-label="Search the course"><div id="results" class="results" hidden></div></div>
+</header>
+<div class="layout has-toc">
+<nav class="sidebar" id="sidebar" aria-label="Course"><ul><li><a href="index.html">Home</a></li><li><a href="profile.html">Course profile</a></li><li class="ch"><span class="chn">1</span><div><span class="cht">Introduction</span><span class="chlinks"><a href="ch01-guide.html">Guide</a><a href="ch01-practice.html">Practice</a><a href="ch01-answers.html">Key</a></span></div></li><li class="ch open"><span class="chn">2</span><div><span class="cht">Variables</span><span class="chlinks"><a href="ch02-guide.html" aria-current=page>Guide</a><a href="ch02-practice.html">Practice</a><a href="ch02-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">3</span><div><span class="cht">Strings</span><span class="chlinks"><a href="ch03-guide.html">Guide</a><a href="ch03-practice.html">Practice</a><a href="ch03-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">4</span><div><span class="cht">Expressions</span><span class="chlinks"><a href="ch04-guide.html">Guide</a><a href="ch04-practice.html">Practice</a><a href="ch04-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">5</span><div><span class="cht">Control Flow</span><span class="chlinks"><a href="ch05-guide.html">Guide</a><a href="ch05-practice.html">Practice</a><a href="ch05-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">6</span><div><span class="cht">Pointers</span><span class="chlinks"><a href="ch06-guide.html">Guide</a><a href="ch06-practice.html">Practice</a><a href="ch06-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">7</span><div><span class="cht">Functions</span><span class="chlinks"><a href="ch07-guide.html">Guide</a><a href="ch07-practice.html">Practice</a><a href="ch07-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">8</span><div><span class="cht">Allocating Memory</span><span class="chlinks"><a href="ch08-guide.html">Guide</a><a href="ch08-practice.html">Practice</a><a href="ch08-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">9</span><div><span class="cht">Numbers and Casting</span><span class="chlinks"><a href="ch09-guide.html">Guide</a><a href="ch09-practice.html">Practice</a><a href="ch09-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">10</span><div><span class="cht">Standard I/O</span><span class="chlinks"><a href="ch10-guide.html">Guide</a><a href="ch10-practice.html">Practice</a><a href="ch10-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">11</span><div><span class="cht">Low-Level I/O</span><span class="chlinks"><a href="ch11-guide.html">Guide</a><a href="ch11-practice.html">Practice</a><a href="ch11-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">12</span><div><span class="cht">Odds and Ends</span><span class="chlinks"><a href="ch12-guide.html">Guide</a><a href="ch12-practice.html">Practice</a><a href="ch12-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">A</span><div><span class="cht">Macros (Appendix A)</span><span class="chlinks"><a href="ch13-guide.html">Guide</a><a href="ch13-practice.html">Practice</a><a href="ch13-answers.html">Key</a></span></div></li></ul></nav>
+<main id="main">
+<header class="doc-head"><p class="kicker">Chapter 2 · Guide</p><h1>Chapter 2. Variables</h1><p class="subtitle">Types, memory layout, arrays, const, structs and typedef · based on <em>Gorgo C for C++ Programmers</em> ch. 2 · every example compiled with gcc -std=c11 -Wall -Wextra and run</p><div class="doc-actions"><nav class="tabs" aria-label="Chapter materials"><a href="ch02-guide.html" aria-current=page>Guide</a><a href="ch02-practice.html">Practice set</a><a href="ch02-answers.html">Answer key</a></nav><a class="pdf-link" href="pdf/C_G02_Variables.pdf" download>Download PDF</a></div></header>
+<h2 id="what-this-chapter-teaches-and-why-it-matters"><a class="anchor" href="#what-this-chapter-teaches-and-why-it-matters" aria-hidden="true">#</a>What this chapter teaches, and why it matters</h2>
+<p>In C++ a declaration is a request: <code>auto x = 42;</code> asks the compiler to pick a type, and <code>std::string</code> hides a heap buffer behind a class. In C a declaration is a contract about bytes. <code>int</code> <code>year;</code> means &quot;reserve four bytes on the stack and call them <code>year</code> &quot;, and nothing else happens. No constructor runs, no zero is written, no destructor will ever come.</p>
+<p>That is why this chapter matters more than it looks. Every later topic is byte arithmetic over these declarations: <code>malloc(n * sizeof(int))</code>, <code>memcpy</code>, <code>fread</code>, passing an array to a function, reading a struct off a socket. If you cannot say how many bytes a declaration reserves and where the padding goes, those chapters are guesswork.</p>
+<p>By the end of this guide you should be able to:</p>
+<ul><li>name the size of every basic type on this machine, and say which ones are platform dependent;</li><li>predict <code>sizeof</code> for an array, a pointer, and a struct with mixed members;</li><li>explain why an array name is not a pointer but behaves like one in almost every expression;</li><li>read a <code>const</code> pointer declaration right to left and say what is protected;</li><li>write a struct, initialise it by name, copy it, and print it from a standalone function.</li></ul>
+<h2 id="types-a-small-set-and-the-sizes-are-not-all-guaranteed"><a class="anchor" href="#types-a-small-set-and-the-sizes-are-not-all-guaranteed" aria-hidden="true">#</a>Types: a small set, and the sizes are not all guaranteed</h2>
+<div class="table-wrap"><table><thead><tr><th>Type</th><th>Size here</th><th>Guarantee</th><th>Note</th></tr></thead><tbody><tr><td><code>char</code></td><td>1</td><td>exactly 1 byte, always</td><td>a small integer; <code>&#x27;A&#x27;</code> is 65</td></tr><tr><td><code>short</code></td><td>2</td><td>at least 2</td><td>rarely needed</td></tr><tr><td><code>int</code></td><td>4</td><td>at least 2, usually 4</td><td>the default integer</td></tr><tr><td><code>long</code></td><td>8</td><td>at least 4</td><td>8 on Linux/macOS, <strong>4 on 64-bit Windows</strong></td></tr><tr><td><code>long long</code></td><td>8</td><td>at least 8</td><td>the portable 64-bit choice</td></tr><tr><td><code>float</code></td><td>4</td><td>usually IEEE single</td><td>about 7 significant digits</td></tr><tr><td><code>double</code></td><td>8</td><td>usually IEEE double</td><td>use this by default</td></tr><tr><td><code>_Bool</code>/<code>bool</code></td><td>1</td><td>at least 1</td><td><code>bool</code> needs <code>&lt;stdbool.h&gt;</code> before C23</td></tr><tr><td>any pointer</td><td>8</td><td>not fixed</td><td>same size whatever it points at</td></tr><tr><td><code>size_t</code></td><td>8</td><td>unsigned, holds any object size</td><td>what <code>sizeof</code> returns</td></tr></tbody></table></div>
+<p>Every integer type has an <code>unsigned</code> twin that drops negatives and doubles the positive range: <code>signed char</code> is -128 to 127, <code>unsigned char</code> is 0 to 255. The program below asks the compiler for the sizes on this machine:</p>
+<div class="code code"><button class="copy" type="button" aria-label="Copy c source">Copy</button><pre><code>#include &lt;stdio.h&gt;
+#include &lt;stdbool.h&gt;
+
+int main(void) {
+    char letter = &#x27;J&#x27;;
+    int year = 1981;
+    double rating = 9.5;
+    bool ok = true;
+    int *p = &amp;year;
+
+    printf(&quot;char %zu  short %zu  int %zu\n&quot;, sizeof(letter), sizeof(short), sizeof(year));
+    printf(&quot;long %zu  double %zu  bool %zu\n&quot;, sizeof(long), sizeof(rating), sizeof(ok));
+    printf(&quot;ptr %zu  size_t %zu\n&quot;, sizeof(p), sizeof(size_t));
+    return 0;
+}</code></pre></div>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>char 1  short 2  int 4
+long 8  double 8  bool 1
+ptr 8  size_t 8</code></pre></div>
+<aside class="callout tip"><p><strong>TIP.</strong> The book&#x27;s Tip on <code>&lt;stdbool.h&gt;</code>: the header defines <code>bool</code>, <code>true</code> and <code>false</code>. Before C23 you otherwise write <code>_Bool</code> and use the integers 0 and 1. C23 made all three keywords, so the newest compilers no longer need the header, but including it is harmless and keeps older compilers happy. <code>sizeof(bool)</code> is 1 byte, and any nonzero value assigned to a <code>bool</code> becomes 1.</p>
+</aside>
+<aside class="callout tip"><p><strong>TIP.</strong> The book&#x27;s Tip on <code>sizeof</code>: it returns <code>size_t</code>, an unsigned type, so print it with <code>%zu</code>. Using <code>%d</code> is technically undefined behaviour even though it usually appears to work on 64-bit machines where the low half of the register happens to line up.</p>
+</aside>
+<h2 id="a-variable-is-named-memory-and-the-compiler-adds-padding"><a class="anchor" href="#a-variable-is-named-memory-and-the-compiler-adds-padding" aria-hidden="true">#</a>A variable is named memory, and the compiler adds padding</h2>
+<p>A declaration does two things: it reserves a region of memory big enough for the type, and it binds a name to that region. For a struct the region is the sum of the members <strong>plus padding</strong>, inserted so that each member starts at an address that is a multiple of its own alignment. This is the single most useful memory diagram in the whole book, because it explains why <code>sizeof</code> is often larger than the sum of the parts.</p>
+<h4 id="byte-level-trace-of-struct-rec"><a class="anchor" href="#byte-level-trace-of-struct-rec" aria-hidden="true">#</a>Byte-level trace of <code>struct rec</code></h4>
+<p>The program below poisons every byte of the struct with <code>0xAA</code>, then assigns the members. Any byte still reading <code>AA</code> afterwards is padding that no assignment touched:</p>
+<div class="code code"><button class="copy" type="button" aria-label="Copy c source">Copy</button><pre><code>#include &lt;stdio.h&gt;
+#include &lt;stddef.h&gt;
+#include &lt;string.h&gt;
+
+struct rec { char tag; int id; char name[6]; double score; };
+int main(void) {
+    struct rec r;
+    memset(&amp;r, 0xAA, sizeof r);        /* poison every byte first */
+    r.tag = &#x27;A&#x27;; r.id = 1981;
+    strcpy(r.name, &quot;Sting&quot;);
+    r.score = 9.5;
+    printf(&quot;sizeof=%zu tag=%zu id=%zu name=%zu score=%zu\n&quot;, sizeof r,
+           offsetof(struct rec, tag), offsetof(struct rec, id),
+           offsetof(struct rec, name), offsetof(struct rec, score));
+    unsigned char *b = (unsigned char *)&amp;r;
+    for (size_t i = 0; i &lt; sizeof r; i++) printf(&quot;%02X%c&quot;, b[i], i % 8 == 7 ? &#x27;\n&#x27; : &#x27; &#x27;);
+    return 0;
+}</code></pre></div>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>sizeof=24 tag=0 id=4 name=8 score=16
+41 AA AA AA BD 07 00 00
+53 74 69 6E 67 00 AA AA
+00 00 00 00 00 00 23 40</code></pre></div>
+<div class="table-wrap"><table><thead><tr><th>Offset</th><th>Bytes</th><th>What lives there</th></tr></thead><tbody><tr><td>0</td><td><code>41</code></td><td><code>tag</code> = <code>&#x27;A&#x27;</code> (0x41)</td></tr><tr><td>1 to 3</td><td><code>AA AA AA</code></td><td><strong>padding</strong>, so that <code>id</code> starts on a 4-byte boundary</td></tr><tr><td>4 to 7</td><td><code>BD 07 00 00</code></td><td><code>id</code> = 1981, little endian: 0x07BD</td></tr><tr><td>8 to 13</td><td><code>53 74 69 6E 67 00</code></td><td><code>name</code> = <code>&quot;Sting&quot;</code> plus its <code>&#x27;\0&#x27;</code></td></tr><tr><td>14 to 15</td><td><code>AA AA</code></td><td><strong>padding</strong>, so <code>score</code> starts on an 8-byte boundary</td></tr><tr><td>16 to 23</td><td><code>00 00 00 00 00 00 23 40</code></td><td><code>score</code> = 9.5 as IEEE-754 double</td></tr></tbody></table></div>
+<p>Five bytes of the 24 are padding. Two consequences you will meet again: <code>memcmp</code> on two structs with the same member values can report a difference (the padding is uninitialised), and writing a struct to a file and reading it on another machine is not portable.</p>
+<aside class="callout note"><p><strong>Remember:</strong> Never compute a struct&#x27;s layout by hand. <code>sizeof</code> gives the total, <code>offsetof(struct T, member)</code> from <code>&lt;stddef.h&gt;</code> gives each member&#x27;s offset, and both are correct for whatever the compiler actually did.</p>
+</aside>
+<h2 id="arrays-contiguous-fixed-size-and-quietly-a-pointer"><a class="anchor" href="#arrays-contiguous-fixed-size-and-quietly-a-pointer" aria-hidden="true">#</a>Arrays: contiguous, fixed size, and quietly a pointer</h2>
+<p>An array is one contiguous block. <code>primes</code> is 20 bytes: <code>primes[0]</code> at offset 0, <code>primes[1]</code> at offset 4, and so on, each element four bytes after the last. Indexing is not a lookup, it is arithmetic: <code>primes[i]</code> means <code>*(primes + i)</code>, which is why the first index is 0 and why nothing checks the upper bound.</p>
+<div class="code code"><button class="copy" type="button" aria-label="Copy c source">Copy</button><pre><code>#include &lt;stdio.h&gt;
+
+int main(void) {
+    int primes[5] = {2, 3, 5, 7, 11};   /* fully initialised */
+    int totals[10] = {1, 2, 3};         /* totals[3..9] are 0 */
+    int zeros[100] = {0};               /* all 100 are 0 */
+    char greeting[] = &quot;Hola&quot;;           /* compiler counts 5 bytes */
+    int *p = primes;                    /* decay: no &amp; needed */
+
+    printf(&quot;sizeof(primes) = %zu\n&quot;, sizeof(primes));
+    printf(&quot;sizeof(p)      = %zu\n&quot;, sizeof(p));
+    printf(&quot;elements       = %zu\n&quot;, sizeof(primes) / sizeof(primes[0]));
+    printf(&quot;totals[9] = %d, zeros[99] = %d\n&quot;, totals[9], zeros[99]);
+    printf(&quot;greeting: %zu bytes, \&quot;%s\&quot;\n&quot;, sizeof(greeting), greeting);
+    printf(&quot;p[0]=%d  *p=%d  *(p+3)=%d  3[primes]=%d\n&quot;,
+           p[0], *p, *(p + 3), 3[primes]);
+    return 0;
+}</code></pre></div>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>sizeof(primes) = 20
+sizeof(p)      = 8
+elements       = 5
+totals[9] = 0, zeros[99] = 0
+greeting: 5 bytes, &quot;Hola&quot;
+p[0]=2  *p=2  *(p+3)=7  3[primes]=7</code></pre></div>
+<aside class="callout wut"><p><strong>WUT.</strong> The book&#x27;s Wut: <code>sizeof</code> is one of the few places an array does <strong>not</strong> decay. <code>sizeof(primes)</code> is 20, the whole array; <code>sizeof(p)</code> is 8, one pointer. Inside a function an array parameter is just a pointer, so <code>sizeof</code> there is 8 no matter how big the caller&#x27;s array was. That is why every function that takes an array also takes a length.</p>
+</aside>
+<aside class="callout trap"><p><strong>TRAP.</strong> Uninitialised local variables and arrays hold whatever was on the stack. C does not zero them (globals and statics are the exception: those are zeroed before <code>main</code>). The compiler may warn <code>&#x27;u&#x27; is used uninitialized</code>, and sometimes the garbage happens to be 0, which is worse: the bug disappears in testing and returns in the demo.</p>
+</aside>
+<aside class="callout trap"><p><strong>TRAP.</strong> C does no bounds checking. <code>a[5]</code> on a five-element array compiles and runs. With the address sanitizer on, reading <code>a[5]</code> from <code>int a[5]</code> produced: <code>runtime error: index 5 out of</code> <code>bounds for type &#x27;int [5]&#x27;</code> followed by <code>AddressSanitizer: stack-buffer-overflow ... READ of</code> <code>size 4</code> and <code>[32, 52) &#x27;a&#x27; (line 3) &lt;== Memory access at offset 52 overflows this variable</code>. Without the sanitizer the same program printed <code>a[5] = 0</code> and carried on, because the bytes after the array happened to be zero.</p>
+</aside>
+<h2 id="two-dimensions-one-row-after-another"><a class="anchor" href="#two-dimensions-one-row-after-another" aria-hidden="true">#</a>Two dimensions, one row after another</h2>
+<p>C has no real multidimensional arrays. <code>int grid[3][4]</code> is an array of three elements, each of which is an <code>int[4]</code>. The whole thing is 48 contiguous bytes in <strong>row-major</strong> order: row 0 first, then row 1, then row 2. <code>grid[r][c]</code> is <code>*(*(grid + r) + c)</code>, and the compiler computes the offset as <code>r</code> <code>* 4 + c</code> elements.</p>
+<div class="code code"><button class="copy" type="button" aria-label="Copy c source">Copy</button><pre><code>#include &lt;stdio.h&gt;
+
+int main(void) {
+    int grid[3][4] = {{1, 2, 3, 4}, {5, 6, 7, 8}, {9, 10, 11, 12}};
+
+    printf(&quot;sizeof(grid) = %zu\n&quot;, sizeof(grid));
+    printf(&quot;row stride   = %td bytes\n&quot;, (char *)&amp;grid[1][0] - (char *)&amp;grid[0][0]);
+
+    for (int r = 0; r &lt; 3; r++) {
+        for (int c = 0; c &lt; 4; c++) printf(&quot;%3d&quot;, grid[r][c]);
+        printf(&quot;\n&quot;);
+    }
+    printf(&quot;flat: &quot;);
+    for (int i = 0; i &lt; 12; i++) printf(&quot;%d &quot;, ((int *)grid)[i]);
+    printf(&quot;\n&quot;);
+    return 0;
+}</code></pre></div>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>sizeof(grid) = 48
+row stride   = 16 bytes
+  1  2  3  4
+  5  6  7  8
+  9 10 11 12
+flat: 1 2 3 4 5 6 7 8 9 10 11 12</code></pre></div>
+<aside class="callout note"><p><strong>Remember:</strong> 48 bytes is 3 * 4 * 4, and the row stride is 16 bytes because one row is four ints. Casting the array to <code>int *</code> and walking twelve elements prints exactly the same numbers in the same order, which is the definition of row-major.</p>
+</aside>
+<aside class="callout trap"><p><strong>TRAP.</strong> When passing a multidimensional array to a function you must give every dimension except the first. The compiler needs the column count to compute <code>r * 4 + c</code>. Writing <code>void</code> <code>print_grid(int grid[][], int rows)</code> produced the real error <code>array type has incomplete</code> <code>element type &#x27;int[]&#x27;</code> with the note <code>declaration of &#x27;grid&#x27; as multidimensional array must</code> <code>have bounds for all dimensions except the first</code>.</p>
+</aside>
+<h2 id="const-read-the-declaration-right-to-left"><a class="anchor" href="#const-read-the-declaration-right-to-left" aria-hidden="true">#</a>const: read the declaration right to left</h2>
+<p><code>const</code> marks a region of memory read-only <strong>through that name</strong>. It is a compile-time promise, not a runtime lock, and it matters most when it appears next to a <code>*</code>. The trick is to start at the variable name and read outwards to the left:</p>
+<div class="table-wrap"><table><thead><tr><th>Declaration</th><th>Read as</th><th><code>*p = 10</code></th><th><code>p = &amp;y</code></th></tr></thead><tbody><tr><td><code>const int *p</code></td><td>p is a pointer to an int that is const</td><td>error</td><td>ok</td></tr><tr><td><code>int *const p</code></td><td>p is a const pointer to an int</td><td>ok</td><td>error</td></tr><tr><td><code>const int *const p</code></td><td>p is a const pointer to a const int</td><td>error</td><td>error</td></tr><tr><td><code>int *p</code></td><td>p is a pointer to an int</td><td>ok</td><td>ok</td></tr></tbody></table></div>
+<div class="code code"><button class="copy" type="button" aria-label="Copy c source">Copy</button><pre><code>void demo(void) {
+    int x = 1, y = 2;
+    const int MAX = 100;
+    MAX = 200;              /* error: read-only variable &#x27;MAX&#x27; */
+    const int *p = &amp;x;
+    *p = 10;                /* error: read-only location &#x27;*p&#x27; */
+    p = &amp;y;                 /* ok: the pointer is not const */
+    int *const q = &amp;x;
+    *q = 10;                /* ok: the data is not const */
+    q = &amp;y;                 /* error: read-only variable &#x27;q&#x27; */
+    const char *msg = &quot;hi&quot;;
+    msg = &quot;bye&quot;;            /* ok */
+    msg[0] = &#x27;H&#x27;;           /* error: read-only location &#x27;*msg&#x27; */
+}</code></pre></div>
+<div class="code code-bad"><button class="copy" type="button" aria-label="Copy buggy code">Copy</button><pre><code>$ gcc -std=c11 -Wall -Wextra -c demo.c
+demo.c:4:9: error: assignment of read-only variable &#x27;MAX&#x27;
+demo.c:6:8: error: assignment of read-only location &#x27;*p&#x27;
+demo.c:10:7: error: assignment of read-only variable &#x27;q&#x27;
+demo.c:13:12: error: assignment of read-only location &#x27;*msg&#x27;</code></pre></div>
+<p>All four messages above are the real text from gcc 12. Each is a hard error, so the compiler is genuinely on your side here. The next one is where it is not:</p>
+<div class="code code"><button class="copy" type="button" aria-label="Copy c source">Copy</button><pre><code>#include &lt;stdio.h&gt;
+
+int main(void) {
+    const int MAX = 100;
+    const int MIN = 0;
+    const char *label = &quot;limits&quot;;
+    int *p = &amp;MAX;      /* discards const: warning only */
+    *p = 200;
+    printf(&quot;%s: MAX = %d\n&quot;, label, MAX);
+    printf(&quot;MIN = %d\n&quot;, MIN);
+    printf(&quot;sizeof MAX = %zu, sizeof label = %zu\n&quot;, sizeof MAX, sizeof label);
+    for (int i = 0; i &lt; 2; i++)
+        printf(&quot;read %d: %d\n&quot;, i, MAX);
+    return 0;
+}</code></pre></div>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>limits: MAX = 200
+MIN = 0
+sizeof MAX = 4, sizeof label = 8
+read 0: 200
+read 1: 200</code></pre></div>
+<aside class="callout trap"><p><strong>TRAP.</strong> The cast away from <code>const</code> above compiled with only <code>warning: initialization discards</code> <code>&#x27;const&#x27; qualifier from pointer target type</code>, and the program printed <code>MAX = 200</code>. Because <code>MAX</code> is a local <code>const</code>, the compiler had put it on the stack, where it is writable. Had it been a global, the write would have hit a read-only page and crashed. Either way the code is undefined behaviour, and the warning was the only notice you got.</p>
+</aside>
+<aside class="callout tip"><p><strong>TIP.</strong> The book&#x27;s Tip: the most common form is <code>const int *p</code>, a pointer through which you promise not to modify the data. You will see it constantly in function parameters, as in <code>const</code> <code>char *msg</code>, where the function reads the string but does not change it. Make every pointer parameter <code>const</code> unless the function must write through it, and the compiler will catch your mistakes at the call site.</p>
+</aside>
+<h2 id="structs-grouped-data-with-no-behaviour-attached"><a class="anchor" href="#structs-grouped-data-with-no-behaviour-attached" aria-hidden="true">#</a>Structs: grouped data with no behaviour attached</h2>
+<p>A struct is a named block of members laid out in declaration order, with padding as shown earlier. That is the whole feature. There are no member functions, no constructors, no destructors, no access specifiers, no inheritance. What C++ gives you as a class, C gives you as a struct plus free functions that take a pointer to it.</p>
+<div class="code code"><button class="copy" type="button" aria-label="Copy c source">Copy</button><pre><code>#include &lt;stdio.h&gt;
+
+struct song {
+    char title[40];
+    int year;
+};
+
+int main(void) {
+    struct song track = {&quot;I Love Rock &#x27;n&#x27; Roll&quot;, 1981};
+    printf(&quot;Title: %s\n&quot;, track.title);
+    printf(&quot;Year: %d\n&quot;, track.year);
+    printf(&quot;sizeof(struct song) = %zu\n&quot;, sizeof(struct song));
+
+    struct song copy = track;        /* copies all 44 bytes */
+    copy.year = 1999;
+    printf(&quot;%d %d\n&quot;, track.year, copy.year);
+    return 0;
+}</code></pre></div>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>Title: I Love Rock &#x27;n&#x27; Roll
+Year: 1981
+sizeof(struct song) = 44
+1981 1999</code></pre></div>
+<aside class="callout wut"><p><strong>WUT.</strong> The book&#x27;s Wut: there is no copy constructor and no <code>operator=</code> to customise assignment. C copies the raw bytes, period. If the struct holds a <code>char *</code> that points at <code>malloc</code> ed memory, both copies point at the <em>same</em> buffer: freeing one leaves the other dangling, and freeing both is a double free. The fix is a function that allocates a new buffer and copies the contents, which you have to write yourself.</p>
+</aside>
+<aside class="callout tip"><p><strong>TIP.</strong> The book&#x27;s Tip: a common C pattern is to prefix functions with the struct name they operate on, <code>song_print</code>, <code>song_init</code>, <code>song_compare</code>. It gives you something like namespaced methods, and the reader can find every operation on a <code>song</code> by grepping for the prefix. Function pointers stored in the struct can even simulate virtual functions, which is how C codebases have done polymorphism for forty years.</p>
+</aside>
+<h3 id="designated-initialisers"><a class="anchor" href="#designated-initialisers" aria-hidden="true">#</a>Designated initialisers</h3>
+<div class="code code"><button class="copy" type="button" aria-label="Copy c source">Copy</button><pre><code>#include &lt;stdio.h&gt;
+
+struct album { char title[40]; int year; int tracks; };
+
+int main(void) {
+    struct album a = {.title = &quot;Hysteria&quot;, .year = 1987};
+    printf(&quot;%s %d tracks=%d\n&quot;, a.title, a.year, a.tracks);
+    printf(&quot;sizeof a = %zu\n&quot;, sizeof a);
+
+    int flags[8] = {[0] = 1, [4] = 1, [7] = 1};
+    for (int i = 0; i &lt; 8; i++) printf(&quot;%d&quot;, flags[i]);
+    printf(&quot;\n&quot;);
+    return 0;
+}</code></pre></div>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>Hysteria 1987 tracks=0
+sizeof a = 48
+10001001</code></pre></div>
+<aside class="callout tip"><p><strong>TIP.</strong> The book&#x27;s Tip: prefer designated initialisers over positional ones. They are self-documenting, they let you skip members (which are then zero), and they survive someone reordering the struct. They work on arrays too, by index, as the <code>flags</code> example shows.</p>
+</aside>
+<aside class="callout wut"><p><strong>WUT.</strong> The book&#x27;s Wut: C++ did not support designated initialisers until C++20, and even then the initialisers must appear in declaration order. C has no such restriction: <code>{.year =</code> <code>1984, .title = &quot;I Can&#x27;t Drive 55&quot;}</code> is legal C11, and the members are initialised in the order you write them, which is a subtle difference if two initialisers refer to each other.</p>
+</aside>
+<h3 id="typedef-an-alias-not-a-new-type"><a class="anchor" href="#typedef-an-alias-not-a-new-type" aria-hidden="true">#</a>typedef: an alias, not a new type</h3>
+<div class="code code"><button class="copy" type="button" aria-label="Copy c source">Copy</button><pre><code>#include &lt;stdio.h&gt;
+
+typedef unsigned long ulong;
+typedef unsigned char byte;
+typedef struct { double x; double y; } Point;
+
+int main(void) {
+    ulong population = 4000000000UL;
+    byte channel = 83;
+    Point origin = {0.0, 0.0};       /* no &quot;struct&quot; keyword needed */
+    printf(&quot;%lu %u %.2f\n&quot;, population, channel, origin.x);
+    printf(&quot;sizeof(Point) = %zu\n&quot;, sizeof(Point));
+    return 0;
+}</code></pre></div>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>4000000000 83 0.00
+sizeof(Point) = 16</code></pre></div>
+<aside class="callout tip"><p><strong>TIP.</strong> The book&#x27;s Tip: in C++ you can use a struct name directly as a type. In C you cannot, and the error is explicit: <code>unknown type name &#x27;point&#x27;; use &#x27;struct&#x27; keyword to refer to the</code> <code>type</code>. You either write <code>struct point</code> every time or create a <code>typedef</code> alias. Most C codebases typedef every struct that appears more than twice, which is why you rarely see the <code>struct</code> keyword in modern C.</p>
+</aside>
+<h2 id="code-reference-the-try-it-program-from-the-book"><a class="anchor" href="#code-reference-the-try-it-program-from-the-book" aria-hidden="true">#</a>Code reference: the Try It program from the book</h2>
+<div class="code code"><button class="copy" type="button" aria-label="Copy c source">Copy</button><pre><code>#include &lt;stdio.h&gt;
+
+struct song { char title[40]; int year; };
+
+int main(void) {
+    int year = 1981;
+    double rating = 9.5;
+    int scores[] = {95, 87, 92, 78, 100};
+    int n = sizeof scores / sizeof scores[0];
+    struct song track = {&quot;I Love Rock &#x27;n&#x27; Roll&quot;, 1981};
+
+    printf(&quot;int %zu, double %zu\n&quot;, sizeof year, sizeof rating);
+    printf(&quot;scores: %zu bytes, %d elements\n&quot;, sizeof scores, n);
+    printf(&quot;%s (%d), struct %zu bytes\n&quot;, track.title, track.year, sizeof track);
+    return 0;
+}</code></pre></div>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>int 4, double 8
+scores: 20 bytes, 5 elements
+I Love Rock &#x27;n&#x27; Roll (1981), struct 44 bytes</code></pre></div>
+<aside class="callout note"><p><strong>Remember:</strong> <code>int n = sizeof(scores) / sizeof(scores[0]);</code> is the idiom for &quot;how many elements&quot;. It works only where the array is still an array: in <code>main</code>, or in the scope of the declaration. Pass <code>scores</code> to a function and it decays to a pointer, so the same expression would divide 8 by 4 and give 2.</p>
+</aside>
+<h2 id="common-errors-in-this-chapter"><a class="anchor" href="#common-errors-in-this-chapter" aria-hidden="true">#</a>Common errors in this chapter</h2>
+<div class="table-wrap"><table><thead><tr><th>Symptom</th><th>Cause</th><th>Fix</th></tr></thead><tbody><tr><td><code>unknown type name &#x27;point&#x27;</code></td><td>used a struct tag as if it were a type name</td><td><code>struct point</code> every time, or <code>typedef struct {...} Point;</code></td></tr><tr><td><code>sizeof</code> gives 8 inside a function</td><td>the array parameter decayed to a pointer</td><td>pass the element count as a second argument</td></tr><tr><td>Loop reads garbage after the last element</td><td><code>i &lt;= n</code> instead of <code>i &lt; n</code></td><td>last valid index is <code>n - 1</code></td></tr><tr><td>Struct copy and original change together</td><td>the struct holds a pointer; the copy shares the target</td><td>copy the pointed-to data explicitly, or use fixed arrays</td></tr><tr><td><code>sizeof(struct)</code> is not the sum of members</td><td>alignment padding</td><td>expected; reorder members (largest first) to shrink it</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>Symptom</th><th>Cause</th><th>Fix</th></tr></thead><tbody><tr><td><code>memcmp</code> says two equal structs differ</td><td>padding bytes are uninitialised</td><td>compare member by member</td></tr><tr><td><code>array type has incomplete</code><br><code>element type</code></td><td><code>int g[][]</code> as a parameter</td><td>give every dimension except the first</td></tr><tr><td><code>assignment of read-only</code><br><code>variable</code></td><td>writing to a <code>const</code></td><td>that is the point of <code>const</code>; remove it or copy the value</td></tr><tr><td><code>discards &#x27;const&#x27; qualifier</code></td><td><code>int *p = &amp;const_var</code></td><td><code>const int *p</code></td></tr><tr><td>Unsigned counter wraps to a huge number</td><td><code>i &gt;= 0</code> on an unsigned loop variable</td><td>count down with <code>i-- &gt; 0</code>, or use a signed type</td></tr><tr><td><code>%d</code> prints a negative size</td><td><code>size_t</code> printed with <code>%d</code></td><td><code>%zu</code></td></tr><tr><td>Struct is 44 bytes but the file is 41</td><td>wrote members individually, read the struct whole</td><td>be consistent; never dump a struct to a portable file format</td></tr></tbody></table></div>
+<h2 id="night-before-card-chapter-2"><a class="anchor" href="#night-before-card-chapter-2" aria-hidden="true">#</a>Night-before card: Chapter 2</h2>
+<div class="table-wrap"><table><thead><tr><th>Declaration</th><th>Bytes here</th><th>Say it out loud</th></tr></thead><tbody><tr><td><code>char c</code></td><td>1</td><td>one byte, a small integer</td></tr><tr><td><code>int n</code></td><td>4</td><td>four bytes, usually</td></tr><tr><td><code>double d</code></td><td>8</td><td>eight bytes, IEEE-754</td></tr><tr><td><code>int a[5]</code></td><td>20</td><td>five ints, contiguous, no length stored</td></tr><tr><td><code>int *p</code></td><td>8</td><td>one address, whatever it points at</td></tr><tr><td><code>int g[3][4]</code></td><td>48</td><td>three rows of four, row-major</td></tr><tr><td><code>struct song</code></td><td>44</td><td>members plus padding</td></tr></tbody></table></div>
+<aside class="callout note"><p><strong>Remember: Sizes.</strong> <code>sizeof</code> returns <code>size_t</code>; print it with <code>%zu</code>. Array: <code>sizeof a / sizeof a[0]</code> gives the element count, but only while it is still an array. Pointer: always the machine word. Struct: <code>sizeof</code> and <code>offsetof</code> are the only honest answers.</p>
+</aside>
+<p>1. A declaration reserves bytes and binds a name. Nothing is initialised, nothing is constructed.</p>
+<p>2. An array name decays to <code>&amp;a[0]</code> in every context except <code>sizeof</code>, <code>&amp;</code>, and a string literal initialiser.</p>
+<p>3. Struct assignment copies every byte. If a member is a pointer, both copies now own the same memory.</p>
+<p>4. <code>const int *p</code> protects the data; <code>int *const p</code> protects the pointer; read right to left.</p>
+<p>5. Padding is real: five of the 24 bytes in <code>struct rec</code> were never assigned.</p>
+<aside class="callout trap"><p><strong>TRAP.</strong> The two mistakes that cost marks: <code>sizeof</code> on a function parameter (always 8, never the array size) and treating a copied struct as independent when it holds a pointer. Both compile without a warning on a good day.</p>
+</aside>
+<nav class="prevnext"><a class="prev" href="ch01-guide.html"><small>Previous chapter</small>1. Introduction</a><a class="next" href="ch03-guide.html"><small>Next chapter</small>3. Strings</a></nav>
+</main>
+<aside class="toc" aria-label="On this page"><div class="toc-inner"><p class="toc-h">On this page</p><ul><li class="l2"><a href="#what-this-chapter-teaches-and-why-it-matters">What this chapter teaches, and why it matters</a></li><li class="l2"><a href="#types-a-small-set-and-the-sizes-are-not-all-guaranteed">Types: a small set, and the sizes are not all guaranteed</a></li><li class="l2"><a href="#a-variable-is-named-memory-and-the-compiler-adds-padding">A variable is named memory, and the compiler adds padding</a></li><li class="l2"><a href="#arrays-contiguous-fixed-size-and-quietly-a-pointer">Arrays: contiguous, fixed size, and quietly a pointer</a></li><li class="l2"><a href="#two-dimensions-one-row-after-another">Two dimensions, one row after another</a></li><li class="l2"><a href="#const-read-the-declaration-right-to-left">const: read the declaration right to left</a></li><li class="l2"><a href="#structs-grouped-data-with-no-behaviour-attached">Structs: grouped data with no behaviour attached</a></li><li class="l3"><a href="#designated-initialisers">Designated initialisers</a></li><li class="l3"><a href="#typedef-an-alias-not-a-new-type">typedef: an alias, not a new type</a></li><li class="l2"><a href="#code-reference-the-try-it-program-from-the-book">Code reference: the Try It program from the book</a></li><li class="l2"><a href="#common-errors-in-this-chapter">Common errors in this chapter</a></li><li class="l2"><a href="#night-before-card-chapter-2">Night-before card: Chapter 2</a></li></ul></div></aside>
+</div>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

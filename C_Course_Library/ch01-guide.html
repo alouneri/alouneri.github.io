@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 1. Introduction · C Course Library</title>
+<link rel="stylesheet" href="assets/style.css">
+
+</head>
+<body>
+<header class="topbar">
+  <button class="menu-btn" type="button" aria-controls="sidebar" aria-expanded="false" aria-label="Open course menu">&#9776;</button>
+  <a class="brand" href="index.html"><span class="logo">C</span> Course Library</a>
+  <div class="search"><input id="q" type="search" placeholder="Search the course…" autocomplete="off" aria-label="Search the course"><div id="results" class="results" hidden></div></div>
+</header>
+<div class="layout has-toc">
+<nav class="sidebar" id="sidebar" aria-label="Course"><ul><li><a href="index.html">Home</a></li><li><a href="profile.html">Course profile</a></li><li class="ch open"><span class="chn">1</span><div><span class="cht">Introduction</span><span class="chlinks"><a href="ch01-guide.html" aria-current=page>Guide</a><a href="ch01-practice.html">Practice</a><a href="ch01-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">2</span><div><span class="cht">Variables</span><span class="chlinks"><a href="ch02-guide.html">Guide</a><a href="ch02-practice.html">Practice</a><a href="ch02-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">3</span><div><span class="cht">Strings</span><span class="chlinks"><a href="ch03-guide.html">Guide</a><a href="ch03-practice.html">Practice</a><a href="ch03-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">4</span><div><span class="cht">Expressions</span><span class="chlinks"><a href="ch04-guide.html">Guide</a><a href="ch04-practice.html">Practice</a><a href="ch04-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">5</span><div><span class="cht">Control Flow</span><span class="chlinks"><a href="ch05-guide.html">Guide</a><a href="ch05-practice.html">Practice</a><a href="ch05-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">6</span><div><span class="cht">Pointers</span><span class="chlinks"><a href="ch06-guide.html">Guide</a><a href="ch06-practice.html">Practice</a><a href="ch06-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">7</span><div><span class="cht">Functions</span><span class="chlinks"><a href="ch07-guide.html">Guide</a><a href="ch07-practice.html">Practice</a><a href="ch07-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">8</span><div><span class="cht">Allocating Memory</span><span class="chlinks"><a href="ch08-guide.html">Guide</a><a href="ch08-practice.html">Practice</a><a href="ch08-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">9</span><div><span class="cht">Numbers and Casting</span><span class="chlinks"><a href="ch09-guide.html">Guide</a><a href="ch09-practice.html">Practice</a><a href="ch09-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">10</span><div><span class="cht">Standard I/O</span><span class="chlinks"><a href="ch10-guide.html">Guide</a><a href="ch10-practice.html">Practice</a><a href="ch10-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">11</span><div><span class="cht">Low-Level I/O</span><span class="chlinks"><a href="ch11-guide.html">Guide</a><a href="ch11-practice.html">Practice</a><a href="ch11-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">12</span><div><span class="cht">Odds and Ends</span><span class="chlinks"><a href="ch12-guide.html">Guide</a><a href="ch12-practice.html">Practice</a><a href="ch12-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">A</span><div><span class="cht">Macros (Appendix A)</span><span class="chlinks"><a href="ch13-guide.html">Guide</a><a href="ch13-practice.html">Practice</a><a href="ch13-answers.html">Key</a></span></div></li></ul></nav>
+<main id="main">
+<header class="doc-head"><p class="kicker">Chapter 1 · Guide</p><h1>Chapter 1. Introduction</h1><p class="subtitle">Getting a C program built and running, printf and scanf · based on <em>Gorgo C for C++ Programmers</em> ch. 1 · every example compiled with gcc -std=c11 -Wall -Wextra and run</p><div class="doc-actions"><nav class="tabs" aria-label="Chapter materials"><a href="ch01-guide.html" aria-current=page>Guide</a><a href="ch01-practice.html">Practice set</a><a href="ch01-answers.html">Answer key</a></nav><a class="pdf-link" href="pdf/C_G01_Introduction.pdf" download>Download PDF</a></div></header>
+<h2 id="what-this-chapter-teaches-and-why-it-matters"><a class="anchor" href="#what-this-chapter-teaches-and-why-it-matters" aria-hidden="true">#</a>What this chapter teaches, and why it matters</h2>
+<p>Chapter 1 is not about syntax. It is about the two mechanical facts that everything else in C rests on: <strong>a program is text that a compiler turns into a process</strong>, and <strong>the only built-in way to talk to the outside world is a format string</strong>. Get those two right and the rest of the language is detail.</p>
+<p>C is not &quot;C++ with the good parts removed&quot;. It has no <code>std::string</code>, no <code>std::vector</code>, no <code>std::cout</code>, no <code>new</code>/<code>delete</code>, no references, no exceptions, no templates, no classes. What it does have is ubiquity: kernels, firmware, database engines and language runtimes are written in C, and every foreign-function boundary you will ever cross is expressed in C types. Reading C is a career skill even if you write C++ for a living.</p>
+<p>By the end of this guide you should be able to:</p>
+<ul><li>turn a <code>.c</code> file into a running process with one command, and read what the compiler says;</li><li>choose the right <code>printf</code> conversion for every type you will meet this week;</li><li>control width, precision and zero padding well enough to align a table by eye;</li><li>read input with <code>scanf</code> without handing the program a garbage pointer;</li><li>explain why <code>printf(&quot;%d&quot;, 3.14)</code> prints a number that has nothing to do with 3.14.</li></ul>
+<div class="table-wrap"><table><thead><tr><th>C++ habit</th><th>What you write in C</th><th>Chapter</th></tr></thead><tbody><tr><td><code>std::string</code></td><td><code>char</code> array ending in <code>&#x27;\0&#x27;</code></td><td>3</td></tr><tr><td><code>std::vector</code></td><td>raw array, or <code>malloc</code>/<code>free</code></td><td>2, 8</td></tr><tr><td><code>std::cout</code>, <code>std::println</code></td><td><code>printf</code> from <code>&lt;stdio.h&gt;</code></td><td>1</td></tr><tr><td><code>std::cin &gt;&gt; x</code></td><td><code>scanf(&quot;%d&quot;, &amp;x)</code></td><td>1, 10</td></tr><tr><td><code>new</code>/<code>delete</code></td><td><code>malloc</code>/<code>free</code></td><td>8</td></tr><tr><td>smart pointers</td><td>raw pointers, which are the only option</td><td>6</td></tr><tr><td>class with methods</td><td><code>struct</code> plus standalone functions</td><td>2, 7</td></tr><tr><td>references <code>T&amp;</code></td><td>pointers <code>T *</code></td><td>6</td></tr><tr><td><code>bool</code> built in</td><td><code>_Bool</code>, or <code>bool</code> via <code>&lt;stdbool.h&gt;</code></td><td>2</td></tr><tr><td><code>//</code> comments</td><td><code>//</code> works; <code>/* */</code> is common in older code</td><td>1</td></tr><tr><td><code>.cpp</code> compiled with <code>c++</code></td><td><code>.c</code> compiled with <code>cc</code></td><td>1</td></tr></tbody></table></div>
+<aside class="callout note"><p><strong>Remember:</strong> The whole chapter in one line: <strong>output is a format string plus arguments, input is a format string plus addresses</strong>. Everything that goes wrong in this chapter is one of those two halves being wrong.</p>
+</aside>
+<h2 id="the-five-steps-from-text-file-to-running-process"><a class="anchor" href="#the-five-steps-from-text-file-to-running-process" aria-hidden="true">#</a>The five steps from text file to running process</h2>
+<p>When you type <code>cc hello.c</code>, four programs run in sequence and the shell then starts a fifth. Knowing the order tells you what a given error message is actually complaining about.</p>
+<div class="table-wrap"><table><thead><tr><th>#</th><th>Step</th><th>Program</th><th>What it does</th><th>Typical failure</th></tr></thead><tbody><tr><td>1</td><td>preprocess</td><td><code>cpp</code></td><td>pastes in <code>#include</code> files, expands macros, strips comments</td><td><code>No such file or directory:</code><br><code>stdio.h</code></td></tr><tr><td>2</td><td>compile</td><td><code>cc1</code></td><td>C text becomes assembly; all type checking happens here</td><td><code>error: expected &#x27;;&#x27;</code>, <code>warning:</code> <code>format &#x27;%d&#x27; expects int *</code></td></tr><tr><td>3</td><td>assemble</td><td><code>as</code></td><td>assembly becomes machine code in an object file <code>hello.o</code></td><td>almost never fails by hand</td></tr><tr><td>4</td><td>link</td><td><code>ld</code></td><td>joins your object file with libc, resolves <code>printf</code>, writes <code>a.out</code></td><td><code>undefined reference to &#x27;foo&#x27;</code></td></tr><tr><td>5</td><td>load and run</td><td>kernel + loader</td><td>maps the executable, jumps to <code>_start</code>, which calls <code>main</code></td><td>segmentation fault, wrong output</td></tr></tbody></table></div>
+<p>Steps 1 to 4 are the compiler; step 5 is the operating system. That split is why a program can compile perfectly and still crash: the compiler only ever sees one translation unit of text, never your data.</p>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>$ cc -std=c11 -Wall -Wextra -o hello hello.c
+$ ./hello
+hello, world</code></pre></div>
+<aside class="callout tip"><p><strong>TIP.</strong> Habit to build now: always pass <code>-std=c11 -Wall -Wextra</code>. Without <code>-Wall</code> the compiler stays quiet about the exact bugs this chapter is about, and quiet feels like correct.</p>
+</aside>
+<h3 id="the-1988-listing-and-what-a-2026-compiler-says-about-it"><a class="anchor" href="#the-1988-listing-and-what-a-2026-compiler-says-about-it" aria-hidden="true">#</a>The 1988 listing, and what a 2026 compiler says about it</h3>
+<p>The book opens with the <code>hello, world</code> from Kernighan and Ritchie, which is the program that taught a generation of programmers what a C program looks like. It is printed below exactly as it appears there, with no return type and no <code>#include</code>:</p>
+<div class="code code"><button class="copy" type="button" aria-label="Copy c source">Copy</button><pre><code>main()
+{
+    printf(&quot;hello, world\n&quot;);
+}</code></pre></div>
+<p>That is the text this guide actually fed to gcc 12.2 on Debian, and it still produces a working binary. What it does not do is compile silently:</p>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>t.c:1:1: warning: return type defaults to &#x27;int&#x27; [-Wimplicit-int]
+t.c:3:5: warning: implicit declaration of function &#x27;printf&#x27; [-Wimplicit-function-declaration]
+t.c:3:5: warning: incompatible implicit declaration of built-in function &#x27;printf&#x27;
+t.c:1:1: note: include &#x27;&lt;stdio.h&gt;&#x27; or provide a declaration of &#x27;printf&#x27;</code></pre></div>
+<p>Then the binary ran and printed <code>hello, world</code>. So the honest version of the book&#x27;s claim is: in C11 mode this is <strong>two warnings</strong>, not an error, and it only becomes an error with <code>-Werror</code> or a C23 compiler. The program is wrong in a way the compiler is polite about, which is exactly the kind of wrong that survives into production.</p>
+<aside class="callout trap"><p><strong>TRAP.</strong> The book&#x27;s Trap here says bare <code>main()</code> is now an error. On gcc 12 with <code>-std=c11</code> it is a warning (<code>-Wimplicit-int</code>) and the binary still runs, so do not rely on the compiler to stop you. Write <code>int main(void)</code>. The <code>void</code> matters too: it promises the function takes no arguments, where empty parentheses in C mean &quot;unspecified arguments&quot;.</p>
+</aside>
+<div class="code code"><button class="copy" type="button" aria-label="Copy c source">Copy</button><pre><code>#include &lt;stdio.h&gt;
+
+int main(void) {
+    printf(&quot;hello, world\n&quot;);
+    return 0;
+}</code></pre></div>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>hello, world</code></pre></div>
+<aside class="callout note"><p><strong>Remember:</strong> <code>int main(void)</code>, <code>#include &lt;stdio.h&gt;</code>, <code>return 0</code>. Three lines of boilerplate that cost nothing and silence every diagnostic above. The return value is the process exit status: 0 means success, and the shell can test it with <code>echo $?</code>.</p>
+</aside>
+<h2 id="printf-a-tiny-interpreter-that-runs-on-your-format-string"><a class="anchor" href="#printf-a-tiny-interpreter-that-runs-on-your-format-string" aria-hidden="true">#</a>printf: a tiny interpreter that runs on your format string</h2>
+<p><code>printf</code> is variadic: its only declared parameter is <code>const char *format</code>, and the rest of the arguments arrive with no type information at all. The function therefore walks the format string one byte at a time and, each time it sees <code>%</code>, pops the next argument off the list and trusts you about what type it is. That trust is the source of half the bugs in this chapter.</p>
+<h4 id="step-by-step-trace-of-printf-year-d-n-1984"><a class="anchor" href="#step-by-step-trace-of-printf-year-d-n-1984" aria-hidden="true">#</a>Step-by-step trace of <code>printf(&quot;Year: %d\n&quot;, 1984)</code></h4>
+<div class="table-wrap"><table><thead><tr><th>Step</th><th>Format cursor</th><th>Action</th><th>Output so far</th></tr></thead><tbody><tr><td>1</td><td><code>Y</code></td><td>not <code>%</code>, copy it</td><td><code>Y</code></td></tr><tr><td>2 to 5</td><td><code>ear:</code></td><td>copy each byte</td><td><code>Year:</code></td></tr><tr><td>6</td><td></td><td>copy the space</td><td><code>Year:</code></td></tr><tr><td>7</td><td><code>%</code></td><td>start a conversion, read the next byte as the specifier</td><td><code>Year:</code></td></tr><tr><td>8</td><td><code>d</code></td><td>pop 4 bytes, interpret as <code>int</code>, render decimal</td><td><code>Year: 1984</code></td></tr><tr><td>9</td><td><code>\n</code></td><td>copy a newline byte (0x0A)</td><td><code>Year: 1984</code> + newline</td></tr><tr><td>10</td><td>end</td><td>return the number of bytes written</td><td>11</td></tr></tbody></table></div>
+<p>Two consequences follow directly. First, the newline is a byte in the format string, so nothing gets one for free: without <code>\n</code> the next prompt lands on the same line. Second, because the arguments are untyped, the compiler can only check them when the format string is a literal it can see, which is why <code>printf(str)</code> is dangerous and <code>printf(&quot;%s&quot;, str)</code> is not.</p>
+<div class="table-wrap"><table><thead><tr><th>Specifier</th><th>Argument type</th><th>Example</th><th>Prints</th></tr></thead><tbody><tr><td><code>%d</code></td><td><code>int</code></td><td><code>printf(&quot;%d&quot;, 42)</code></td><td><code>42</code></td></tr><tr><td><code>%x</code>/<code>%X</code></td><td><code>int</code>, unsigned hex</td><td><code>printf(&quot;%x&quot;, 255)</code></td><td><code>ff</code>/<code>FF</code></td></tr><tr><td><code>%f</code></td><td><code>double</code></td><td><code>printf(&quot;%f&quot;, 3.14)</code></td><td><code>3.140000</code></td></tr><tr><td><code>%e</code></td><td><code>double</code></td><td><code>printf(&quot;%e&quot;, 3.14)</code></td><td><code>3.140000e+00</code></td></tr><tr><td><code>%c</code></td><td><code>char</code> (promoted to <code>int</code>)</td><td><code>printf(&quot;%c&quot;, &#x27;A&#x27;)</code></td><td><code>A</code></td></tr><tr><td><code>%s</code></td><td><code>char *</code></td><td><code>printf(&quot;%s&quot;, &quot;hola&quot;)</code></td><td><code>hola</code></td></tr><tr><td><code>%p</code></td><td><code>void *</code></td><td><code>printf(&quot;%p&quot;, (void *)&amp;x)</code></td><td><code>0x7ffd...</code></td></tr><tr><td><code>%zu</code></td><td><code>size_t</code></td><td><code>printf(&quot;%zu&quot;, sizeof(int))</code></td><td><code>4</code></td></tr><tr><td><code>%%</code></td><td>no argument</td><td><code>printf(&quot;95%%&quot;)</code></td><td><code>95%</code></td></tr></tbody></table></div>
+<aside class="callout trap"><p><strong>TRAP.</strong> The first argument to <code>printf</code> should always be a string literal. Passing a variable, as in <code>printf(str)</code>, is a format-string vulnerability: if the text contains <code>%s</code> or <code>%n</code>, printf will happily read arguments that were never passed. To print a string variable, write <code>printf(&quot;%s&quot;, str)</code>.</p>
+</aside>
+<h2 id="code-reference-every-program-below-was-compiled-and-run"><a class="anchor" href="#code-reference-every-program-below-was-compiled-and-run" aria-hidden="true">#</a>Code reference: every program below was compiled and run</h2>
+<h3 id="1-the-format-specifier-tour"><a class="anchor" href="#1-the-format-specifier-tour" aria-hidden="true">#</a>1. The format specifier tour</h3>
+<div class="code code"><button class="copy" type="button" aria-label="Copy c source">Copy</button><pre><code>#include &lt;stdio.h&gt;
+
+int main(void) {
+    int year = 1984;
+    printf(&quot;Year: %d\n&quot;, year);
+    printf(&quot;%d %x %X\n&quot;, 255, 255, 255);
+    printf(&quot;[%f] [%.2f] [%e]\n&quot;, 3.14, 3.14, 3.14);
+    printf(&quot;%c %s %zu\n&quot;, &#x27;A&#x27;, &quot;hola&quot;, sizeof(int));
+    printf(&quot;[%5d] [%-5d] [%05d]\n&quot;, 42, 42, 42);
+    printf(&quot;[%8.3f]\n&quot;, 3.14159);
+    printf(&quot;Color: 0x%06X\n&quot;, 0xFF8800);
+    printf(&quot;Score: %d%%\n&quot;, 95);
+    return 0;
+}</code></pre></div>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>Year: 1984
+255 ff FF
+[3.140000] [3.14] [3.140000e+00]
+A hola 4
+[   42] [42   ] [00042]
+[   3.142]
+Color: 0xFF8800
+Score: 95%</code></pre></div>
+<aside class="callout note"><p><strong>Remember:</strong> Read that output column by column: <code>%f</code> defaults to 6 decimals, <code>%5d</code> and <code>%-5d</code> are the same width with opposite alignment, <code>%06X</code> gives a 6-digit zero-filled hex colour, and <code>%%</code> is how you print a literal percent sign without printf trying to read an argument.</p>
+</aside>
+<h3 id="width-precision-zero-fill"><a class="anchor" href="#width-precision-zero-fill" aria-hidden="true">#</a>Width, precision, zero fill</h3>
+<p>Between the <code>%</code> and the conversion letter you can put a minimum field width (a number), a precision (a dot and a number), and flags such as <code>0</code> for zero fill or <code>-</code> for left alignment. Width is a <strong>minimum</strong>: the value is never truncated, the field just grows.</p>
+<div class="table-wrap"><table><thead><tr><th>Format</th><th>Meaning</th><th>42 becomes</th><th>3.14159 becomes</th></tr></thead><tbody><tr><td><code>%5d</code></td><td>at least 5 wide, right aligned</td><td><code>[ 42]</code></td><td>n/a</td></tr><tr><td><code>%-5d</code></td><td>at least 5 wide, left aligned</td><td><code>[42 ]</code></td><td>n/a</td></tr><tr><td><code>%05d</code></td><td>pad with zeros to 5</td><td><code>[00042]</code></td><td>n/a</td></tr><tr><td><code>%8.3f</code></td><td>8 wide, 3 decimals</td><td>n/a</td><td><code>[ 3.142]</code></td></tr><tr><td><code>%.2f</code></td><td>2 decimals, natural width</td><td>n/a</td><td><code>3.14</code></td></tr><tr><td><code>%.3s</code></td><td>at most 3 characters</td><td>n/a</td><td><code>&quot;abcdef&quot;</code> becomes <code>abc</code></td></tr></tbody></table></div>
+<h3 id="2-zero-padding-the-one-formatting-trick-you-will-use-daily"><a class="anchor" href="#2-zero-padding-the-one-formatting-trick-you-will-use-daily" aria-hidden="true">#</a>2. Zero padding, the one formatting trick you will use daily</h3>
+<div class="code code"><button class="copy" type="button" aria-label="Copy c source">Copy</button><pre><code>#include &lt;stdio.h&gt;
+
+int main(void) {
+    for (int i = 1; i &lt;= 5; i++)
+        printf(&quot;Track %02d\n&quot;, i);
+    return 0;
+}</code></pre></div>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>Track 01
+Track 02
+Track 03
+Track 04
+Track 05</code></pre></div>
+<aside class="callout tip"><p><strong>TIP.</strong> Two digits, zero filled, is the difference between a list that sorts correctly as text and one that does not: <code>Track 10</code> sorts before <code>Track 2</code>, <code>Track 10</code> after <code>Track 09</code>.</p>
+</aside>
+<h3 id="3-reading-two-fields-with-scanf-and-checking-that-you-did"><a class="anchor" href="#3-reading-two-fields-with-scanf-and-checking-that-you-did" aria-hidden="true">#</a>3. Reading two fields with scanf, and checking that you did</h3>
+<div class="code code"><button class="copy" type="button" aria-label="Copy c source">Copy</button><pre><code>#include &lt;stdio.h&gt;
+
+int main(void) {
+    int track;
+    char name[50];
+
+    if (scanf(&quot;%d %s&quot;, &amp;track, name) != 2) {
+        printf(&quot;I needed a number and a name\n&quot;);
+        return 1;
+    }
+    printf(&quot;Got %s for track %d\n&quot;, name, track);
+    return 0;
+}</code></pre></div>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>$ echo &#x27;7 Sting&#x27; | ./read
+Got Sting for track 7</code></pre></div>
+<p>And with input that does not match, the same binary takes the other branch:</p>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>$ echo &#x27;Sting 7&#x27; | ./read
+I needed a number and a name</code></pre></div>
+<aside class="callout note"><p><strong>Remember:</strong> <code>scanf</code> returns the number of items it successfully filled. Compare it with what you asked for. At end of input it returns <code>EOF</code> (a negative value), which is also not 2, so the same check covers both cases.</p>
+</aside>
+<h3 id="4-the-try-it-program-from-the-book"><a class="anchor" href="#4-the-try-it-program-from-the-book" aria-hidden="true">#</a>4. The Try It program from the book</h3>
+<div class="code code"><button class="copy" type="button" aria-label="Copy c source">Copy</button><pre><code>#include &lt;stdio.h&gt;
+
+int main(void) {
+    int num;
+    printf(&quot;Enter a number: &quot;);
+    scanf(&quot;%d&quot;, &amp;num);
+
+    printf(&quot;Integer: %d\n&quot;, num);
+    printf(&quot;Hex: %x (lowercase) %X (uppercase)\n&quot;, num, num);
+    printf(&quot;Char: %c\n&quot;, num);
+    printf(&quot;Float: %f\n&quot;, 3.14);
+    printf(&quot;Sci: %e\n&quot;, 3.14);
+    printf(&quot;String: %s\n&quot;, &quot;Hola&quot;);
+
+    printf(&quot;\nFormatted output:\n&quot;);
+    for (int i = 1; i &lt;= 3; i++)
+        printf(&quot;  Track %02d\n&quot;, i);
+    printf(&quot;  Pi: %.2f\n&quot;, 3.14159);
+    printf(&quot;  100%% complete\n&quot;);
+    return 0;
+}</code></pre></div>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>Enter a number: 65
+Integer: 65
+Hex: 41 (lowercase) 41 (uppercase)
+Char: A
+Float: 3.140000
+Sci: 3.140000e+00
+String: Hola
+
+Formatted output:
+  Track 01
+  Track 02
+  Track 03
+  Pi: 3.14
+  100% complete</code></pre></div>
+<aside class="callout wut"><p><strong>WUT.</strong> <code>%c</code> with 65 printed <code>A</code> because a <code>char</code> in C is just a small integer and 65 is the code for A. This is the same fact that makes <code>&#x27;A&#x27; + 1</code> equal <code>&#x27;B&#x27;</code>, and it is why the input above needed no conversion: you typed a number, printf rendered it as a character.</p>
+</aside>
+<h2 id="scanf-the-same-idea-but-it-needs-addresses"><a class="anchor" href="#scanf-the-same-idea-but-it-needs-addresses" aria-hidden="true">#</a>scanf: the same idea, but it needs addresses</h2>
+<p><code>printf</code> reads values <strong>out</strong> of your variables. <code>scanf</code> has to write values <strong>into</strong> them, so it cannot receive the value, only the location. C has no references, so the location is passed explicitly with <code>&amp;</code>. The book calls this the one genuinely confusing thing about <code>scanf</code>, because <code>&amp;</code> is also the C++ reference sigil and here it means something completely different: <em>address of</em>.</p>
+<h4 id="memory-layout-of-the-two-variables-and-what-scanf-writes-whe"><a class="anchor" href="#memory-layout-of-the-two-variables-and-what-scanf-writes-whe" aria-hidden="true">#</a>Memory layout of the two variables, and what scanf writes where</h4>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>int  track;          char name[50];
+scanf(&quot;%d %s&quot;, &amp;track, name);
+
+Stack, as this compiler laid it out on the run below:
+
+  higher address
+  +---------------------------+  &amp;track      0x...78c   [ 4 bytes: the int 7 ]
+  | padding, 10 bytes         |
+  +---------------------------+  name        0x...750   [ 50 bytes: &quot;Sting\0...&quot; ]
+  | name[49] ... name[0]      |
+  |                           |
+  +---------------------------+  &amp;name[0]    0x...750
+  lower address
+
+  %d writes 4 bytes at &amp;track.   %s writes bytes starting at name[0],
+  and a &#x27;\0&#x27; after the last character it read.</code></pre></div>
+<p>Those addresses are from a real run; the absolute values change every time because of address space randomisation, but the shape does not. The <code>int</code> sits 60 bytes above <code>name</code>: 50 bytes of array plus 10 bytes of padding the compiler inserted to keep the frame aligned.</p>
+<aside class="callout trap"><p><strong>TRAP.</strong> Without the <code>&amp;</code>, <code>scanf</code> receives the current, uninitialised <em>value</em> of the variable and treats it as an address. gcc warns (<code>format &#x27;%d&#x27; expects argument of type &#x27;int *&#x27;, but</code> <code>argument 2 has type &#x27;int&#x27;</code>) and compiles anyway. Here is the real result of running it with the sanitizer on, input <code>5</code>:</p>
+</aside>
+<div class="code code-bad"><button class="copy" type="button" aria-label="Copy buggy code">Copy</button><pre><code>AddressSanitizer:DEADLYSIGNAL
+==3170==ERROR: AddressSanitizer: SEGV on unknown address 0x000000000000
+==3170==The signal is caused by a READ memory access.
+==3170==Hint: address points to the zero page.
+    #0 ... in __isoc99_vscanf
+    #3 0x55c1045641a9 in main a1.c:4
+SUMMARY: AddressSanitizer: SEGV in main a1.c:4</code></pre></div>
+<p>The uninitialised <code>count</code> happened to hold 0, so scanf tried to write 5 to address 0. On another run, or another compiler, it holds something else and the failure is silent corruption instead of a clean crash. Both outcomes are undefined behaviour; only one is easy to debug.</p>
+<aside class="callout trap"><p><strong>TRAP.</strong> <code>scanf</code> does no bounds checking. <code>%s</code> will keep writing until it sees whitespace, however long that is. With <code>char name[8]</code> and 26 characters of input, the real report was <code>WRITE</code> <code>of size 27</code> and <code>AddressSanitizer: stack-buffer-overflow</code>, with the frame note <code>[32, 40)</code> <code>&#x27;name&#x27; (line 4)</code>. Cap the field: <code>scanf(&quot;%7s&quot;, name)</code> for an 8-byte buffer, always one less than the buffer size to leave room for the terminator.</p>
+</aside>
+<aside class="callout note"><p><strong>Remember:</strong> <code>%s</code> stops at the first whitespace character, so <code>scanf(&quot;%s&quot;, name)</code> on input <code>Rick</code> <code>James</code> stores only <code>Rick</code> and leaves <code>James</code> in the input stream for the next read. Reading a whole line is a different function (<code>fgets</code>), covered in the Standard I/O chapter.</p>
+</aside>
+<aside class="callout tip"><p><strong>TIP.</strong> Arrays are the exception to the <code>&amp;</code> rule: an array name in an expression evaluates to the address of its first element (array decay), so <code>scanf(&quot;%s&quot;, name)</code> is already correct and <code>&amp;name</code> would be the wrong type. One rule, one exception, and the exception is the one you will type most often.</p>
+</aside>
+<h2 id="common-errors-in-this-chapter"><a class="anchor" href="#common-errors-in-this-chapter" aria-hidden="true">#</a>Common errors in this chapter</h2>
+<div class="table-wrap"><table><thead><tr><th>Symptom</th><th>Cause</th><th>Fix</th></tr></thead><tbody><tr><td><code>warning: return type</code><br><code>defaults to &#x27;int&#x27;</code></td><td>bare <code>main()</code></td><td><code>int main(void)</code></td></tr><tr><td><code>warning: implicit</code><br><code>declaration of function</code><br><code>&#x27;printf&#x27;</code></td><td>missing <code>#include &lt;stdio.h&gt;</code></td><td>add the include; in C99+ an implicit declaration is a bug, not a shortcut</td></tr><tr><td>Everything prints on one line</td><td><code>printf</code> never adds a newline</td><td>end the format string with <code>\n</code></td></tr><tr><td><code>Pi is 1597405320</code></td><td><code>%d</code> used for a <code>double</code></td><td><code>%f</code> for double, <code>%d</code> for int</td></tr><tr><td><code>printf(&quot;%d&quot;, 3.14)</code> prints 0 or junk</td><td>variadic arguments are not converted to the declared type</td><td>match the specifier, or cast: <code>(int)3.14</code></td></tr><tr><td>Segfault inside <code>scanf</code></td><td>missing <code>&amp;</code> on a scalar</td><td><code>scanf(&quot;%d&quot;, &amp;n)</code></td></tr><tr><td><code>scanf(&quot;%d&quot;, &amp;name)</code> reads garbage</td><td><code>&amp;</code> on an array gives the wrong type</td><td>drop it: <code>scanf(&quot;%s&quot;, name)</code></td></tr><tr><td>Crash or corruption after reading a long word</td><td><code>%s</code> has no width limit</td><td><code>%49s</code> into <code>char[50]</code></td></tr><tr><td>Only the first word of a name is stored</td><td><code>%s</code> stops at whitespace</td><td>use <code>fgets</code> for a line, or read word by word deliberately</td></tr><tr><td><code>if (scanf(...) != 2)</code> never fires on bad input</td><td>return value ignored or compared wrongly</td><td>compare against the number of items you asked for; <code>EOF</code> is negative</td></tr><tr><td><code>printf(str)</code> works until the text contains <code>%</code></td><td>format string taken from data</td><td><code>printf(&quot;%s&quot;, str)</code></td></tr><tr><td><code>undefined reference to</code><br><code>&#x27;printf&#x27;</code></td><td>compiled with <code>-nostdlib</code> or a bad link line</td><td>let <code>cc</code> drive the link; do not call <code>ld</code> yourself</td></tr><tr><td><code>a.out</code> not found</td><td><code>cc hello.c</code> writes <code>a.out</code> in the current directory, which may not be on <code>PATH</code></td><td><code>./a.out</code>, or name the output with <code>-o</code></td></tr></tbody></table></div>
+<h2 id="night-before-card-chapter-1"><a class="anchor" href="#night-before-card-chapter-1" aria-hidden="true">#</a>Night-before card: Chapter 1</h2>
+<aside class="callout note"><p><strong>Remember: Build.</strong> <code>cc -std=c11 -Wall -Wextra -o prog prog.c &amp;&amp; ./prog</code>. Source is <code>.c</code>, compiler is <code>cc</code>, entry point is <code>int main(void)</code>, success is <code>return 0</code>. Steps: preprocess, compile, assemble, link, load.</p>
+</aside>
+<div class="table-wrap"><table><thead><tr><th>You want</th><th>You write</th></tr></thead><tbody><tr><td>print an int</td><td><code>printf(&quot;%d\n&quot;, n)</code></td></tr><tr><td>print a double, 2 decimals</td><td><code>printf(&quot;%.2f\n&quot;, x)</code></td></tr><tr><td>print a size or length</td><td><code>printf(&quot;%zu\n&quot;, sizeof x)</code></td></tr><tr><td>print a string</td><td><code>printf(&quot;%s\n&quot;, s)</code>, never <code>printf(s)</code></td></tr><tr><td>print a percent sign</td><td><code>printf(&quot;95%%\n&quot;)</code></td></tr><tr><td>pad a number to 2 digits</td><td><code>printf(&quot;%02d\n&quot;, i)</code></td></tr><tr><td>hex with 6 digits</td><td><code>printf(&quot;0x%06X\n&quot;, c)</code></td></tr><tr><td>read an int</td><td><code>scanf(&quot;%d&quot;, &amp;n)</code></td></tr><tr><td>read a word into <code>char[50]</code></td><td><code>scanf(&quot;%49s&quot;, buf)</code></td></tr><tr><td>know whether input worked</td><td><code>if (scanf(&quot;%d&quot;, &amp;n) != 1) { /* handle */ }</code></td></tr></tbody></table></div>
+<h4 id="five-sentences-to-say-to-yourself-in-the-exam"><a class="anchor" href="#five-sentences-to-say-to-yourself-in-the-exam" aria-hidden="true">#</a>Five sentences to say to yourself in the exam</h4>
+<p>1. <code>printf</code> does not add a newline; <code>\n</code> is a byte I put in the format string.</p>
+<p>2. The format string is code. A specifier that does not match its argument is undefined behaviour, not a warning to ignore.</p>
+<p>3. <code>scanf</code> needs an address, so scalars take <code>&amp;</code> and arrays do not, because an array name already decays to its first element&#x27;s address.</p>
+<p>4. <code>%s</code> in <code>scanf</code> has no width limit; without one it will happily write past the end of the buffer.</p>
+<p>5. Check <code>scanf</code>&#x27;s return value. It is the only signal that the input matched the format.</p>
+<aside class="callout trap"><p><strong>TRAP.</strong> The two traps that actually bite in the lab: forgetting <code>&amp;</code> on <code>scanf</code> (crashes inside libc, so the stack trace points at code you did not write), and using <code>%d</code> for a <code>double</code> (prints a plausible-looking integer, so it survives review). Both are compiler warnings you were shown and did not read.</p>
+</aside>
+<aside class="callout tip"><p><strong>TIP.</strong> When a printf result looks impossible, print the type&#x27;s size next to it: <code>printf(&quot;%zu %zu\n&quot;,</code> <code>sizeof x, sizeof(int))</code>. If the sizes disagree with your mental model, the bug is in your model, not in printf.</p>
+</aside>
+<nav class="prevnext"><span></span><a class="next" href="ch02-guide.html"><small>Next chapter</small>2. Variables</a></nav>
+</main>
+<aside class="toc" aria-label="On this page"><div class="toc-inner"><p class="toc-h">On this page</p><ul><li class="l2"><a href="#what-this-chapter-teaches-and-why-it-matters">What this chapter teaches, and why it matters</a></li><li class="l2"><a href="#the-five-steps-from-text-file-to-running-process">The five steps from text file to running process</a></li><li class="l3"><a href="#the-1988-listing-and-what-a-2026-compiler-says-about-it">The 1988 listing, and what a 2026 compiler says about it</a></li><li class="l2"><a href="#printf-a-tiny-interpreter-that-runs-on-your-format-string">printf: a tiny interpreter that runs on your format string</a></li><li class="l2"><a href="#code-reference-every-program-below-was-compiled-and-run">Code reference: every program below was compiled and run</a></li><li class="l3"><a href="#1-the-format-specifier-tour">1. The format specifier tour</a></li><li class="l3"><a href="#width-precision-zero-fill">Width, precision, zero fill</a></li><li class="l3"><a href="#2-zero-padding-the-one-formatting-trick-you-will-use-daily">2. Zero padding, the one formatting trick you will use daily</a></li><li class="l3"><a href="#3-reading-two-fields-with-scanf-and-checking-that-you-did">3. Reading two fields with scanf, and checking that you did</a></li><li class="l3"><a href="#4-the-try-it-program-from-the-book">4. The Try It program from the book</a></li><li class="l2"><a href="#scanf-the-same-idea-but-it-needs-addresses">scanf: the same idea, but it needs addresses</a></li><li class="l2"><a href="#common-errors-in-this-chapter">Common errors in this chapter</a></li><li class="l2"><a href="#night-before-card-chapter-1">Night-before card: Chapter 1</a></li></ul></div></aside>
+</div>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

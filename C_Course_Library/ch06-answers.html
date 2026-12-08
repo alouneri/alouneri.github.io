@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Answer Key 06: Pointers · C Course Library</title>
+<link rel="stylesheet" href="assets/style.css">
+
+</head>
+<body>
+<header class="topbar">
+  <button class="menu-btn" type="button" aria-controls="sidebar" aria-expanded="false" aria-label="Open course menu">&#9776;</button>
+  <a class="brand" href="index.html"><span class="logo">C</span> Course Library</a>
+  <div class="search"><input id="q" type="search" placeholder="Search the course…" autocomplete="off" aria-label="Search the course"><div id="results" class="results" hidden></div></div>
+</header>
+<div class="layout has-toc">
+<nav class="sidebar" id="sidebar" aria-label="Course"><ul><li><a href="index.html">Home</a></li><li><a href="profile.html">Course profile</a></li><li class="ch"><span class="chn">1</span><div><span class="cht">Introduction</span><span class="chlinks"><a href="ch01-guide.html">Guide</a><a href="ch01-practice.html">Practice</a><a href="ch01-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">2</span><div><span class="cht">Variables</span><span class="chlinks"><a href="ch02-guide.html">Guide</a><a href="ch02-practice.html">Practice</a><a href="ch02-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">3</span><div><span class="cht">Strings</span><span class="chlinks"><a href="ch03-guide.html">Guide</a><a href="ch03-practice.html">Practice</a><a href="ch03-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">4</span><div><span class="cht">Expressions</span><span class="chlinks"><a href="ch04-guide.html">Guide</a><a href="ch04-practice.html">Practice</a><a href="ch04-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">5</span><div><span class="cht">Control Flow</span><span class="chlinks"><a href="ch05-guide.html">Guide</a><a href="ch05-practice.html">Practice</a><a href="ch05-answers.html">Key</a></span></div></li><li class="ch open"><span class="chn">6</span><div><span class="cht">Pointers</span><span class="chlinks"><a href="ch06-guide.html">Guide</a><a href="ch06-practice.html">Practice</a><a href="ch06-answers.html" aria-current=page>Key</a></span></div></li><li class="ch"><span class="chn">7</span><div><span class="cht">Functions</span><span class="chlinks"><a href="ch07-guide.html">Guide</a><a href="ch07-practice.html">Practice</a><a href="ch07-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">8</span><div><span class="cht">Allocating Memory</span><span class="chlinks"><a href="ch08-guide.html">Guide</a><a href="ch08-practice.html">Practice</a><a href="ch08-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">9</span><div><span class="cht">Numbers and Casting</span><span class="chlinks"><a href="ch09-guide.html">Guide</a><a href="ch09-practice.html">Practice</a><a href="ch09-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">10</span><div><span class="cht">Standard I/O</span><span class="chlinks"><a href="ch10-guide.html">Guide</a><a href="ch10-practice.html">Practice</a><a href="ch10-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">11</span><div><span class="cht">Low-Level I/O</span><span class="chlinks"><a href="ch11-guide.html">Guide</a><a href="ch11-practice.html">Practice</a><a href="ch11-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">12</span><div><span class="cht">Odds and Ends</span><span class="chlinks"><a href="ch12-guide.html">Guide</a><a href="ch12-practice.html">Practice</a><a href="ch12-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">A</span><div><span class="cht">Macros (Appendix A)</span><span class="chlinks"><a href="ch13-guide.html">Guide</a><a href="ch13-practice.html">Practice</a><a href="ch13-answers.html">Key</a></span></div></li></ul></nav>
+<main id="main">
+<header class="doc-head"><p class="kicker">Chapter 6 · Answer key</p><h1>Answer Key 06: Pointers</h1><p class="subtitle">C for C++ Programmers · Chapter 6 · worked answers, traces and diagnostics</p><div class="doc-actions"><nav class="tabs" aria-label="Chapter materials"><a href="ch06-guide.html">Guide</a><a href="ch06-practice.html">Practice set</a><a href="ch06-answers.html" aria-current=page>Answer key</a></nav><a class="pdf-link" href="pdf/PS_C06_Pointers_Key.pdf" download>Download PDF</a></div></header>
+<p>Every printed answer below was produced by compiling the program with <code>gcc -std=c11 -Wall -</code> <code>Wextra</code> and running it. Problem 3 quotes the diagnostic and the AddressSanitizer report this machine actually produced; the process id and addresses there change from run to run. The level 5 solution was compiled and run against the stated input, and its output is the expected output printed in the problem.</p>
+<h2 id="answers"><a class="anchor" href="#answers" aria-hidden="true">#</a>Answers</h2>
+<h4 id="problem-1"><a class="anchor" href="#problem-1" aria-hidden="true">#</a>Problem 1: Two stars and a table <span class="meta">Level 1 · What does this print?</span></h4>
+<h4 id="answer"><a class="anchor" href="#answer" aria-hidden="true">#</a>Answer</h4>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>x=1999 y=81 *p=81 **pp=81</code></pre></div>
+<p><code>x</code> ends at 1999 and <code>y</code> at 81, so both <code>*p</code> and <code>**pp</code> read 81: after <code>p = &amp;y</code> the chain is <code>pp</code> to <code>p</code> to <code>y</code>.</p>
+<div class="table-wrap"><table><thead><tr><th>Variable</th><th>Address</th><th>Value at start</th><th>Value at end</th><th>Points to at end</th></tr></thead><tbody><tr><td>x</td><td>0x1000</td><td>1985</td><td><strong>1999</strong></td><td>not a pointer</td></tr><tr><td>y</td><td>0x1004</td><td>80</td><td><strong>81</strong></td><td>not a pointer</td></tr><tr><td>p</td><td>0x1008</td><td>0x1000</td><td><strong>0x1004</strong></td><td><strong>y</strong></td></tr><tr><td>pp</td><td>0x1010</td><td>0x1008</td><td><strong>0x1008</strong></td><td><strong>p</strong></td></tr></tbody></table></div>
+<h4 id="trace"><a class="anchor" href="#trace" aria-hidden="true">#</a>Trace</h4>
+<div class="table-wrap"><table><thead><tr><th>Step</th><th>What happens</th><th>Value / effect</th></tr></thead><tbody><tr><td>1</td><td>set-up</td><td>x 1985 at 0x1000, y 80 at 0x1004; p at 0x1008 stores 0x1000; pp at 0x1010 stores 0x1008</td></tr><tr><td>2</td><td><code>*p += 15;</code></td><td>follow p to x: 1985 + 15 = 2000</td></tr><tr><td>3</td><td><code>**pp = 1999;</code></td><td>pp gives p, p gives x, so x becomes 1999</td></tr><tr><td>4</td><td><code>p = &amp;y;</code></td><td>p now stores 0x1004; pp is unchanged, so **pp is y (80)</td></tr><tr><td>5</td><td><code>*p = *p + 1;</code></td><td>y becomes 81, so the line is <code>x=1999 y=81 *p=81 **pp=81</code></td></tr></tbody></table></div>
+<h4 id="why"><a class="anchor" href="#why" aria-hidden="true">#</a>Why</h4>
+<p>A pointer is an ordinary variable holding an address, so the table needs one row per variable and the pointer rows hold addresses, not data. <code>*p</code> is the object p points at; <code>**pp</code> is the object reached through pp and then p, which is x at first and y after <code>p = &amp;y</code>. Changing p does not change pp, but it does change what <code>**pp</code> reaches, because the chain is followed when the dereference happens.</p>
+<h4 id="common-wrong-answer"><a class="anchor" href="#common-wrong-answer" aria-hidden="true">#</a>Common wrong answer</h4>
+<aside class="callout trap"><p><strong>TRAP.</strong> <code>x=2000 y=81 *p=81 **pp=1999</code>, freezing the chain so that <code>**pp</code> still names x after p was reassigned. Also common: <code>x=1999 y=80 *p=80 **pp=80</code>, dropping the final increment because <code>*p = *p + 1</code> looks like a self-assignment. A third answer gives pp the value 0x1000, copying p&#x27;s value instead of p&#x27;s address.</p>
+</aside>
+<h4 id="problem-2"><a class="anchor" href="#problem-2" aria-hidden="true">#</a>Problem 2: Four lines of pointer arithmetic <span class="meta">Level 2 · Calculation</span></h4>
+<h4 id="answer-2"><a class="anchor" href="#answer-2" aria-hidden="true">#</a>Answer</h4>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>20 40 40
+3 1
+20 8
+30</code></pre></div>
+<p>Pointer subtraction counts elements, so <code>q - p</code> is 3 even though the addresses are 12 bytes apart, and <code>sizeof a</code> is 20 while <code>sizeof(a + 0)</code> is 8 because only the second expression decays the array to a pointer.</p>
+<h4 id="trace-2"><a class="anchor" href="#trace-2" aria-hidden="true">#</a>Trace</h4>
+<div class="table-wrap"><table><thead><tr><th>Step</th><th>What happens</th><th>Value / effect</th></tr></thead><tbody><tr><td>1</td><td>the array</td><td>a[0] to a[4] hold 10, 20, 30, 40, 50; 20 bytes in all</td></tr><tr><td>2</td><td>the two pointers</td><td>p = a + 1 points at a[1] (20); q = &amp;a[4] points at a[4] (50)</td></tr><tr><td>3</td><td>line 1</td><td><code>*p</code> is 20; <code>p[2]</code> and <code>*(q - 1)</code> both reach a[3], which holds 40</td></tr><tr><td>4</td><td>line 2</td><td><code>q - p</code> is 3 elements (12 bytes apart); <code>p - a</code> is 1</td></tr><tr><td>5</td><td>line 3</td><td><code>sizeof a</code> = 5 * 4 = 20, still an array; <code>sizeof(a + 0)</code> = 8, decayed</td></tr><tr><td>6</td><td>line 4</td><td><code>2[a]</code> is <code>*(2 + a)</code>, which is a[2]: 30</td></tr></tbody></table></div>
+<h4 id="why-2"><a class="anchor" href="#why-2" aria-hidden="true">#</a>Why</h4>
+<p>Pointer arithmetic is scaled by the size of the pointed-to type, so <code>p + 1</code> adds one <code>int</code> (4 bytes) and <code>p[2]</code> means <code>*(p + 2)</code>. Subtracting two <code>int *</code> values divides the byte difference by <code>sizeof(int)</code> and returns a <code>ptrdiff_t</code> element count, which is why the same distance in bytes would be 12. An array name decays to a pointer in every expression except the three that need the object itself, <code>sizeof</code>, <code>&amp;</code> and a string initialiser: that is why <code>sizeof a</code> is 20 while <code>sizeof(a +</code> <code>0)</code> is 8. The last line is the book&#x27;s Wut made real, <code>a[i]</code> is defined as <code>*(a + i)</code> and addition commutes, so <code>2[a]</code> equals <code>a[2]</code>.</p>
+<h4 id="common-wrong-answer-2"><a class="anchor" href="#common-wrong-answer-2" aria-hidden="true">#</a>Common wrong answer</h4>
+<aside class="callout trap"><p><strong>TRAP.</strong> <code>12</code> for <code>q - p</code>, mixing bytes with elements. <code>20 20</code> for the third line, forgetting that <code>a +</code> <code>0</code> is an expression and therefore decays. <code>p[2]</code> read as <code>a[2]</code> (30) by adding 2 to the array instead of to p. A <code>2[a]</code> answer of 20, treating the number as a byte offset. Also common: claiming <code>q - p</code> is undefined, when both pointers point into the same array, which is exactly when subtraction is defined.</p>
+</aside>
+<h4 id="problem-3"><a class="anchor" href="#problem-3" aria-hidden="true">#</a>Problem 3: The promise the program breaks <span class="meta">Level 3 · Where is the bug?</span></h4>
+<h4 id="answer-3"><a class="anchor" href="#answer-3" aria-hidden="true">#</a>Answer</h4>
+<p><code>msg</code> is a <code>const char *</code>, a promise that nothing will be written through it, and it is initialised with a string literal, which lives in a read-only page of the executable. Passing it to <code>scrub(char *s)</code> throws the const away, which is what the warning says, and the first write lands in read-only memory, so the process dies with SIGSEGV. The smallest fix is to give the program its own writable copy: <code>char msg[] = &quot;banana split&quot;;</code>. Then the program prints <code>b_n_n_ split</code>.</p>
+<p><strong>What gcc printed</strong> (gcc -std=c11 -Wall -Wextra):</p>
+<div class="code code-bad"><button class="copy" type="button" aria-label="Copy buggy code">Copy</button><pre><code>t.c: In function ‘main’:
+t.c:11:11: warning: passing argument 1 of ‘scrub’ discards ‘const’ qualifier from pointer
+target type [-Wdiscarded-qualifiers]
+   11 |     scrub(msg);
+      |           ^~~
+t.c:3:18: note: expected ‘char *’ but argument is of type ‘const char *’
+    3 | void scrub(char *s) {
+      |            ~~~~~~^</code></pre></div>
+<p><strong>The plain build:</strong> no output, exit status 139 (SIGSEGV). Under <code>-g -fsanitize=address,undefined</code> it printed:</p>
+<div class="code code-bad"><button class="copy" type="button" aria-label="Copy buggy code">Copy</button><pre><code>AddressSanitizer:DEADLYSIGNAL
+=================================================================
+==59977==ERROR: AddressSanitizer: SEGV on unknown address 0x55de70950061 (pc 0x55de7094f24b bp
+0x7f36c3c0d750 sp 0x7f36c3c0d730 T0)
+==59977==The signal is caused by a READ memory access.
+    #0 0x55de7094f24b in scrub t.c:6
+    #1 0x55de7094f2f7 in main t.c:11
+[frames 2 to 4 in libc omitted]
+SUMMARY: AddressSanitizer: SEGV t.c:6 in scrub
+==59977==ABORTING</code></pre></div>
+<p><strong>The fix</strong>: one declaration, replacing <code>const char *msg = ...</code>. It compiles with no diagnostic and, run on the same input, prints:</p>
+<div class="code code"><button class="copy" type="button" aria-label="Copy c source">Copy</button><pre><code>char msg[] = &quot;banana split&quot;;   /* writable copy instead of const char * */</code></pre></div>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>b_n_n_ split</code></pre></div>
+<h4 id="trace-3"><a class="anchor" href="#trace-3" aria-hidden="true">#</a>Trace</h4>
+<div class="table-wrap"><table><thead><tr><th>Step</th><th>What happens</th><th>Value / effect</th></tr></thead><tbody><tr><td>1</td><td>compiler</td><td>warns that argument 1 discards the const qualifier, and still builds a binary</td></tr><tr><td>2</td><td>storage</td><td>the literal <code>&#x27;banana split&#x27;</code> sits in a read-only page of the executable</td></tr><tr><td>3</td><td><code>scrub(msg)</code></td><td>the address of that page is copied into the parameter <code>s</code></td></tr><tr><td>4</td><td>the write for &#x27;a&#x27;</td><td>it lands in the read-only page: SIGSEGV, no output, exit status 139</td></tr><tr><td>5</td><td>with <code>char msg[]</code></td><td>the literal is copied into a writable stack array: <code>b_n_n_ split</code></td></tr></tbody></table></div>
+<h4 id="why-3"><a class="anchor" href="#why-3" aria-hidden="true">#</a>Why</h4>
+<p><code>const</code> on the pointed-to type is a contract between functions, not a protection mechanism: it says that whoever receives the pointer will not write through it. The literal is placed in the read-only data segment by the linker, so a write faults whatever the type says. Passing <code>const char *</code> where <code>char *</code> is expected is a constraint violation, but gcc only warns by default, since C has always allowed the conversion for compatibility with pre-const code; <code>-Werror=discarded-</code> <code>qualifiers</code> makes it an error. The compiler cannot see the write, which happens in another function, and cannot tell whether the pointer names a literal or a writable buffer, so the warning is your only clue before the crash.</p>
+<h4 id="common-wrong-answer-3"><a class="anchor" href="#common-wrong-answer-3" aria-hidden="true">#</a>Common wrong answer</h4>
+<aside class="callout trap"><p><strong>TRAP.</strong> <code>It prints b_n_n_ split, because a warning is not an error.</code> That is the classic answer, and it is backwards: the warning marks the one line that crashes. Also common: &quot;const makes the memory read-only&quot;, which confuses the pointer&#x27;s promise with the storage of the literal. Declaring the parameter <code>const char *s</code> would silence the warning, but then <code>*p</code> <code>= &#x27;_&#x27;</code> fails to compile, the compiler refusing the same bug at a different place. Some answer &quot;add a cast, <code>scrub((char *)msg)</code> &quot;, which silences the warning and keeps the crash.</p>
+</aside>
+<h4 id="problem-4"><a class="anchor" href="#problem-4" aria-hidden="true">#</a>Problem 4: Three tracks, one pointer to a pointer <span class="meta">Level 4 · What does this print?</span></h4>
+<h4 id="answer-4"><a class="anchor" href="#answer-4" aria-hidden="true">#</a>Answer</h4>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>Africa 300
+Hysteria 230
+1</code></pre></div>
+<p>The three lines are <code>Africa 300</code>, <code>Hysteria 230</code> and <code>1</code>. <code>pp</code> holds the address of <code>p</code>, so <code>*pp</code> is the current value of <code>p</code> and <code>(*pp)-&gt;seconds</code> is whatever struct <code>p</code> points at now, which is the second one.</p>
+<h4 id="trace-4"><a class="anchor" href="#trace-4" aria-hidden="true">#</a>Trace</h4>
+<div class="table-wrap"><table><thead><tr><th>Step</th><th>What happens</th><th>Value / effect</th></tr></thead><tbody><tr><td>1</td><td>initialisation</td><td>list[0] 227, list[1] 295, list[2] 391; p = &amp;list[0]; pp = &amp;p</td></tr><tr><td>2</td><td><code>bump(*pp, 3)</code></td><td>*pp is p, so list[0].seconds becomes 230</td></tr><tr><td>3</td><td><code>p++</code></td><td>p moves by <code>sizeof(struct track)</code> = 20 bytes, to list[1]</td></tr><tr><td>4</td><td><code>bump(p, -5)</code> then <code>(*pp)-</code> <code>&gt;seconds += 10</code></td><td>list[1].seconds 295 - 5 = 290, then + 10 = 300, since *pp is still p</td></tr><tr><td>5</td><td>the three printf calls</td><td>Africa 300, then Hysteria 230, then <code>p - list</code> = 1</td></tr></tbody></table></div>
+<h4 id="why-4"><a class="anchor" href="#why-4" aria-hidden="true">#</a>Why</h4>
+<p><code>pp</code> does not point at a struct, it points at the variable <code>p</code>, so <code>*pp</code> must be dereferenced once to get the struct pointer and again through <code>-&gt;</code> to reach the struct. That is why <code>(*pp)-&gt;seconds</code> follows the current value of <code>p</code>, not the value p had when pp was created. <code>p++</code> advances by the size of the pointed-to type, 20 bytes here, the distance from <code>list[0]</code> to <code>list[1]</code>; subtraction then divides by 20 and reports 1. The <code>-&gt;</code> operator is exactly <code>(*t).seconds</code>, while <code>*t.seconds</code> would dereference the int member, because <code>.</code> binds tighter than <code>*</code>.</p>
+<h4 id="common-wrong-answer-4"><a class="anchor" href="#common-wrong-answer-4" aria-hidden="true">#</a>Common wrong answer</h4>
+<aside class="callout trap"><p><strong>TRAP.</strong> <code>Africa 295</code> then <code>Hysteria 227</code>, treating <code>*pp</code> as a copy of p taken once, so that <code>(*pp)-</code> <code>&gt;seconds += 10</code> lands on the first track or nowhere. Also common: <code>20</code> for the third line, subtracting in bytes; <code>Africa 290</code>, applying the +10 before the -5; and <code>Hysteria 295</code>, missing that <code>bump(*pp, 3)</code> already changed the first track.</p>
+</aside>
+<h4 id="problem-5"><a class="anchor" href="#problem-5" aria-hidden="true">#</a>Problem 5: Reverse, sum and bound an array through pointers</h4>
+<p class="muted">Level 5 · Write the program</p>
+<h4 id="answer-reference-solution"><a class="anchor" href="#answer-reference-solution" aria-hidden="true">#</a>Answer: reference solution</h4>
+<div class="code code"><button class="copy" type="button" aria-label="Copy c source">Copy</button><pre><code>#include &lt;stdio.h&gt;
+
+void reverse(int *a, int n) {
+    int *lo = a;
+    int *hi = a + n - 1;
+    while (lo &lt; hi) {
+        int t = *lo;
+        *lo = *hi;
+        *hi = t;
+        lo++;
+        hi--;
+    }
+}
+
+int sum_walk(const int *a, int n) {
+    int s = 0;
+    for (const int *p = a; p &lt; a + n; p++)
+        s += *p;
+    return s;
+}
+
+void minmax(const int *a, int n, int *lo, int *hi) {
+    *lo = *hi = *a;
+    for (const int *p = a + 1; p &lt; a + n; p++) {
+        if (*p &lt; *lo) *lo = *p;
+        if (*p &gt; *hi) *hi = *p;
+    }
+}
+
+int main(void) {
+    int n, a[20];
+    if (scanf(&quot;%d&quot;, &amp;n) != 1 || n &lt; 1 || n &gt; 20)
+        return 1;
+    for (int i = 0; i &lt; n; i++)
+        if (scanf(&quot;%d&quot;, &amp;a[i]) != 1)
+            return 1;
+    reverse(a, n);
+    printf(&quot;Reversed:&quot;);
+    for (const int *p = a; p &lt; a + n; p++)
+        printf(&quot; %d&quot;, *p);
+    int lo, hi;
+    minmax(a, n, &amp;lo, &amp;hi);
+    printf(&quot;\nSum: %d\nMin: %d\nMax: %d\nSpan: %d\n&quot;,
+           sum_walk(a, n), lo, hi, hi - lo);
+    return 0;
+}</code></pre></div>
+<p><strong>Program output</strong>:</p>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>Reversed: -3 9 0 12 -7 4
+Sum: 15
+Min: -7
+Max: 12
+Span: 19</code></pre></div>
+<h4 id="trace-5"><a class="anchor" href="#trace-5" aria-hidden="true">#</a>Trace</h4>
+<div class="table-wrap"><table><thead><tr><th>Step</th><th>What happens</th><th>Value / effect</th></tr></thead><tbody><tr><td>1</td><td>input</td><td>n = 6, a = {4, -7, 12, 0, 9, -3}</td></tr><tr><td>2</td><td><code>reverse</code></td><td>swap 4 with -3, then -7 with 9, then 12 with 0: {-3, 9, 0, 12, -7, 4}</td></tr><tr><td>3</td><td><code>sum_walk</code></td><td>-3 + 9 + 0 + 12 - 7 + 4 = 15</td></tr><tr><td>4</td><td><code>minmax</code></td><td>lo becomes -7, hi becomes 12</td></tr><tr><td>5</td><td>span and output</td><td>12 - (-7) = 19, then <code>Reversed: -3 9 0 12 -7 4</code> and Sum, Min, Max, Span</td></tr></tbody></table></div>
+<h4 id="why-5"><a class="anchor" href="#why-5" aria-hidden="true">#</a>Why</h4>
+<p>Every array access after the input loop is in pointer form, and <code>reverse</code> swaps through a temporary so no element is lost. <code>lo</code> and <code>hi</code> are <code>int *</code>, so <code>*lo</code> is the left element and <code>*hi</code> the right one; after the swap both step inward, which reverses the array in place with no second array. The condition <code>lo &lt; hi</code> is what makes an even length work: after the last useful swap the pointers cross, and <code>lo != hi</code> would run past the middle. <code>sum_walk</code> and <code>minmax</code> take <code>const int *</code> because they only read, the pointer equivalent of a const reference, and the compiler then rejects an accidental write. <code>minmax</code> returns its two results through <code>int *</code> output parameters because C returns one value; it must initialise both before the loop, since a one element array never enters it.</p>
+<h4 id="common-wrong-answer-5"><a class="anchor" href="#common-wrong-answer-5" aria-hidden="true">#</a>Common wrong answer</h4>
+<aside class="callout trap"><p><strong>TRAP.</strong> Reversing into a second array and copying back, which passes the output but ignores the in place requirement. Using <code>while (lo != hi)</code>, which runs off the end for an even count. Writing <code>*lo++ = *hi--;</code> without saving the old <code>*lo</code>, which loses one element of each pair; a swap needs a temporary. Declaring <code>minmax</code> with <code>int lo, int hi</code> instead of pointers, which writes to copies. Forgetting to initialise <code>*lo</code> and <code>*hi</code> from <code>*a</code>, so a one element input leaves them uninitialised.</p>
+</aside>
+<nav class="prevnext"><a class="prev" href="ch05-answers.html"><small>Previous chapter</small>5. Control Flow</a><a class="next" href="ch07-answers.html"><small>Next chapter</small>7. Functions</a></nav>
+</main>
+<aside class="toc" aria-label="On this page"><div class="toc-inner"><p class="toc-h">On this page</p><ul><li class="l2"><a href="#answers">Answers</a></li><li class="l3"><a href="#problem-1">Problem 1: Two stars and a table</a></li><li class="l3"><a href="#problem-2">Problem 2: Four lines of pointer arithmetic</a></li><li class="l3"><a href="#problem-3">Problem 3: The promise the program breaks</a></li><li class="l3"><a href="#problem-4">Problem 4: Three tracks, one pointer to a pointer</a></li><li class="l3"><a href="#problem-5">Problem 5: Reverse, sum and bound an array through pointers</a></li></ul></div></aside>
+</div>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Practice Set C01: Introduction · C Course Library</title>
+<link rel="stylesheet" href="assets/style.css">
+
+</head>
+<body>
+<header class="topbar">
+  <button class="menu-btn" type="button" aria-controls="sidebar" aria-expanded="false" aria-label="Open course menu">&#9776;</button>
+  <a class="brand" href="index.html"><span class="logo">C</span> Course Library</a>
+  <div class="search"><input id="q" type="search" placeholder="Search the course…" autocomplete="off" aria-label="Search the course"><div id="results" class="results" hidden></div></div>
+</header>
+<div class="layout has-toc">
+<nav class="sidebar" id="sidebar" aria-label="Course"><ul><li><a href="index.html">Home</a></li><li><a href="profile.html">Course profile</a></li><li class="ch open"><span class="chn">1</span><div><span class="cht">Introduction</span><span class="chlinks"><a href="ch01-guide.html">Guide</a><a href="ch01-practice.html" aria-current=page>Practice</a><a href="ch01-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">2</span><div><span class="cht">Variables</span><span class="chlinks"><a href="ch02-guide.html">Guide</a><a href="ch02-practice.html">Practice</a><a href="ch02-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">3</span><div><span class="cht">Strings</span><span class="chlinks"><a href="ch03-guide.html">Guide</a><a href="ch03-practice.html">Practice</a><a href="ch03-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">4</span><div><span class="cht">Expressions</span><span class="chlinks"><a href="ch04-guide.html">Guide</a><a href="ch04-practice.html">Practice</a><a href="ch04-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">5</span><div><span class="cht">Control Flow</span><span class="chlinks"><a href="ch05-guide.html">Guide</a><a href="ch05-practice.html">Practice</a><a href="ch05-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">6</span><div><span class="cht">Pointers</span><span class="chlinks"><a href="ch06-guide.html">Guide</a><a href="ch06-practice.html">Practice</a><a href="ch06-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">7</span><div><span class="cht">Functions</span><span class="chlinks"><a href="ch07-guide.html">Guide</a><a href="ch07-practice.html">Practice</a><a href="ch07-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">8</span><div><span class="cht">Allocating Memory</span><span class="chlinks"><a href="ch08-guide.html">Guide</a><a href="ch08-practice.html">Practice</a><a href="ch08-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">9</span><div><span class="cht">Numbers and Casting</span><span class="chlinks"><a href="ch09-guide.html">Guide</a><a href="ch09-practice.html">Practice</a><a href="ch09-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">10</span><div><span class="cht">Standard I/O</span><span class="chlinks"><a href="ch10-guide.html">Guide</a><a href="ch10-practice.html">Practice</a><a href="ch10-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">11</span><div><span class="cht">Low-Level I/O</span><span class="chlinks"><a href="ch11-guide.html">Guide</a><a href="ch11-practice.html">Practice</a><a href="ch11-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">12</span><div><span class="cht">Odds and Ends</span><span class="chlinks"><a href="ch12-guide.html">Guide</a><a href="ch12-practice.html">Practice</a><a href="ch12-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">A</span><div><span class="cht">Macros (Appendix A)</span><span class="chlinks"><a href="ch13-guide.html">Guide</a><a href="ch13-practice.html">Practice</a><a href="ch13-answers.html">Key</a></span></div></li></ul></nav>
+<main id="main">
+<header class="doc-head"><p class="kicker">Chapter 1 · Practice set</p><h1>Practice Set C01: Introduction</h1><p class="subtitle">Practice set C01 · Introduction · C11</p><div class="doc-actions"><nav class="tabs" aria-label="Chapter materials"><a href="ch01-guide.html">Guide</a><a href="ch01-practice.html" aria-current=page>Practice set</a><a href="ch01-answers.html">Answer key</a></nav><a class="pdf-link" href="pdf/PS_C01_Introduction.pdf" download>Download PDF</a></div></header>
+<h2 id="how-to-use-this-set"><a class="anchor" href="#how-to-use-this-set" aria-hidden="true">#</a>How to use this set</h2>
+<p>Five problems, one per level. Work them in order: each one uses only what the chapter before it established, plus everything earlier in the booklet. Do not compile the &quot;what does this print&quot; or &quot;calculation&quot; problems before committing to an answer; the point is to predict, then check. For the &quot;where is the bug&quot; problems, compile with <code>gcc -std=c11 -Wall -Wextra</code> and read the diagnostic before changing anything. The level 5 problem is a complete program: write it in a file, compile it, and diff your output against the expected output character by character.</p>
+<h3 id="what-is-in-this-set"><a class="anchor" href="#what-is-in-this-set" aria-hidden="true">#</a>What is in this set</h3>
+<div class="table-wrap"><table><thead><tr><th>#</th><th>Level</th><th>Type</th><th>Focus</th><th>Points</th></tr></thead><tbody><tr><td>1</td><td>1</td><td>What does this print?</td><td>Field widths and a literal percent</td><td>4</td></tr><tr><td>2</td><td>2</td><td>Calculation</td><td>What printf returns</td><td>4</td></tr><tr><td>3</td><td>3</td><td>Where is the bug?</td><td>The character that is not a string</td><td>5</td></tr><tr><td>4</td><td>4</td><td>What does this print?</td><td>When scanf meets a comma that is not there</td><td>4</td></tr><tr><td>5</td><td>5</td><td>Write the program</td><td>Two-line receipt with aligned columns</td><td>8</td></tr></tbody></table></div>
+<aside class="callout note"><p><strong>Scoring.</strong> 25 points total. A level is mastered when you get its problem right without looking at the key. Below 18 points, reread the chapter section named by the problem you missed and retry the set tomorrow.</p>
+</aside>
+<h2 id="problems"><a class="anchor" href="#problems" aria-hidden="true">#</a>Problems</h2>
+<h4 id="problem-1"><a class="anchor" href="#problem-1" aria-hidden="true">#</a>Problem 1 <span class="meta">Level 1 · What does this print? · 4 pts</span> <a class="see-answer" href="ch01-answers.html#problem-1">answer &rarr;</a></h4>
+<p><strong>Field widths and a literal percent.</strong> What does this program print? Give all three lines exactly, including the spaces inside the brackets.</p>
+<div class="code code"><button class="copy" type="button" aria-label="Copy c source">Copy</button><pre><code>#include &lt;stdio.h&gt;
+
+int main(void) {
+    printf(&quot;[%5d][%-5d]\n&quot;, 7, 7);
+    printf(&quot;[%05.1f]\n&quot;, 2.5);
+    printf(&quot;%d%%\n&quot;, 40);
+    return 0;
+}</code></pre></div>
+<div class="answer-space" aria-label="Space for your answer"><span>Your answer</span></div>
+<h4 id="problem-2"><a class="anchor" href="#problem-2" aria-hidden="true">#</a>Problem 2 <span class="meta">Level 2 · Calculation · 4 pts</span> <a class="see-answer" href="ch01-answers.html#problem-2">answer &rarr;</a></h4>
+<p><strong>What printf returns.</strong> A call to <code>printf</code> is an expression: it returns the number of characters it wrote. For the program below, state (a) the exact first line of output and (b) the value printed for <code>n</code>. Count the characters, do not guess.</p>
+<div class="code code"><button class="copy" type="button" aria-label="Copy c source">Copy</button><pre><code>#include &lt;stdio.h&gt;
+
+int main(void) {
+    int n = printf(&quot;%8.3f|%c%c|%s&quot;, 3.14159, &#x27;O&#x27;, &#x27;K&#x27;, &quot;go&quot;);
+    printf(&quot;\nn=%d\n&quot;, n);
+    return 0;
+}</code></pre></div>
+<div class="answer-space" aria-label="Space for your answer"><span>Your answer</span></div>
+<h4 id="problem-3"><a class="anchor" href="#problem-3" aria-hidden="true">#</a>Problem 3 <span class="meta">Level 3 · Where is the bug? · 5 pts</span> <a class="see-answer" href="ch01-answers.html#problem-3">answer &rarr;</a></h4>
+<p><strong>The character that is not a string.</strong> This program is supposed to print <code>Grade: A</code>. It compiles, with a warning, and then does something much worse. Find the bug, say what the compiler told you, and give the one-character-class fix.</p>
+<div class="code code-bad"><button class="copy" type="button" aria-label="Copy buggy code">Copy</button><pre><code>#include &lt;stdio.h&gt;
+
+int main(void) {
+    char grade = &#x27;A&#x27;;
+    printf(&quot;Grade: %s\n&quot;, grade);
+    return 0;
+}</code></pre></div>
+<div class="answer-space" aria-label="Space for your answer"><span>Your answer</span></div>
+<h4 id="problem-4"><a class="anchor" href="#problem-4" aria-hidden="true">#</a>Problem 4 <span class="meta">Level 4 · What does this print? · 4 pts</span> <a class="see-answer" href="ch01-answers.html#problem-4">answer &rarr;</a></h4>
+<p><strong>When scanf meets a comma that is not there.</strong> The program below is run with this input on stdin (note the space, not a comma):</p>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>12 34</code></pre></div>
+<p>What does it print? Be exact about <code>got</code> and about the value of <code>b</code>.</p>
+<div class="code code"><button class="copy" type="button" aria-label="Copy c source">Copy</button><pre><code>#include &lt;stdio.h&gt;
+
+int main(void) {
+    int a = -1, b = -1;
+    int got = scanf(&quot;%d,%d&quot;, &amp;a, &amp;b);
+    printf(&quot;got=%d a=%d b=%d\n&quot;, got, a, b);
+    return 0;
+}</code></pre></div>
+<div class="answer-space" aria-label="Space for your answer"><span>Your answer</span></div>
+<h4 id="problem-5"><a class="anchor" href="#problem-5" aria-hidden="true">#</a>Problem 5 <span class="meta">Level 5 · Write the program · 8 pts</span> <a class="see-answer" href="ch01-answers.html#problem-5">answer &rarr;</a></h4>
+<p><strong>Two-line receipt with aligned columns.</strong> Write a complete program that reads exactly two lines of stock data and prints a receipt. Each input line is an item name (one word, at most 19 characters), a unit price, and a quantity:</p>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>Cassette 2.5 4
+Vinyl 19.99 1</code></pre></div>
+<p>The program must print a header row, one row per item with the line total, and a grand total, using these column widths so the output matches exactly: item left aligned in 10, unit price in 6 with 2 decimals, quantity in 5, line total in 8 with 2 decimals. The total row prints <code>TOTAL</code> left aligned in 10 and the sum right aligned in 19 with 2 decimals. Expected output (spaces matter):</p>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>ITEM        UNIT  QTY    LINE
+Cassette    2.50    4   10.00
+Vinyl      19.99    1   19.99
+TOTAL                   29.99</code></pre></div>
+<p>Read with <code>scanf</code>, check that it returned 3, and do not hard-code the two items.</p>
+<div class="code code"><button class="copy" type="button" aria-label="Copy c source">Copy</button><pre><code>#include &lt;stdio.h&gt;
+
+int main(void) {
+    char item[20];
+    double unit;
+    int qty;
+    double total = 0.0;
+
+    printf(&quot;%-10s%6s%5s%8s\n&quot;, &quot;ITEM&quot;, &quot;UNIT&quot;, &quot;QTY&quot;, &quot;LINE&quot;);
+    for (int i = 0; i &lt; 2; i++) {
+        if (scanf(&quot;%19s %lf %d&quot;, item, &amp;unit, &amp;qty) != 3) {
+            printf(&quot;bad input\n&quot;);
+            return 1;
+        }
+        double line = unit * qty;
+        total += line;
+        printf(&quot;%-10s%6.2f%5d%8.2f\n&quot;, item, unit, qty, line);
+    }
+    printf(&quot;%-10s%19.2f\n&quot;, &quot;TOTAL&quot;, total);
+    return 0;
+}</code></pre></div>
+<div class="answer-space" aria-label="Space for your answer"><span>Your answer</span></div>
+<nav class="prevnext"><span></span><a class="next" href="ch02-practice.html"><small>Next chapter</small>2. Variables</a></nav>
+</main>
+<aside class="toc" aria-label="On this page"><div class="toc-inner"><p class="toc-h">On this page</p><ul><li class="l2"><a href="#how-to-use-this-set">How to use this set</a></li><li class="l3"><a href="#what-is-in-this-set">What is in this set</a></li><li class="l2"><a href="#problems">Problems</a></li><li class="l3"><a href="#problem-1">Problem 1</a></li><li class="l3"><a href="#problem-2">Problem 2</a></li><li class="l3"><a href="#problem-3">Problem 3</a></li><li class="l3"><a href="#problem-4">Problem 4</a></li><li class="l3"><a href="#problem-5">Problem 5</a></li></ul></div></aside>
+</div>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

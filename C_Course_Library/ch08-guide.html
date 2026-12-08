@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C Guide 8: Allocating Memory · C Course Library</title>
+<link rel="stylesheet" href="assets/style.css">
+
+</head>
+<body>
+<header class="topbar">
+  <button class="menu-btn" type="button" aria-controls="sidebar" aria-expanded="false" aria-label="Open course menu">&#9776;</button>
+  <a class="brand" href="index.html"><span class="logo">C</span> Course Library</a>
+  <div class="search"><input id="q" type="search" placeholder="Search the course…" autocomplete="off" aria-label="Search the course"><div id="results" class="results" hidden></div></div>
+</header>
+<div class="layout has-toc">
+<nav class="sidebar" id="sidebar" aria-label="Course"><ul><li><a href="index.html">Home</a></li><li><a href="profile.html">Course profile</a></li><li class="ch"><span class="chn">1</span><div><span class="cht">Introduction</span><span class="chlinks"><a href="ch01-guide.html">Guide</a><a href="ch01-practice.html">Practice</a><a href="ch01-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">2</span><div><span class="cht">Variables</span><span class="chlinks"><a href="ch02-guide.html">Guide</a><a href="ch02-practice.html">Practice</a><a href="ch02-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">3</span><div><span class="cht">Strings</span><span class="chlinks"><a href="ch03-guide.html">Guide</a><a href="ch03-practice.html">Practice</a><a href="ch03-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">4</span><div><span class="cht">Expressions</span><span class="chlinks"><a href="ch04-guide.html">Guide</a><a href="ch04-practice.html">Practice</a><a href="ch04-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">5</span><div><span class="cht">Control Flow</span><span class="chlinks"><a href="ch05-guide.html">Guide</a><a href="ch05-practice.html">Practice</a><a href="ch05-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">6</span><div><span class="cht">Pointers</span><span class="chlinks"><a href="ch06-guide.html">Guide</a><a href="ch06-practice.html">Practice</a><a href="ch06-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">7</span><div><span class="cht">Functions</span><span class="chlinks"><a href="ch07-guide.html">Guide</a><a href="ch07-practice.html">Practice</a><a href="ch07-answers.html">Key</a></span></div></li><li class="ch open"><span class="chn">8</span><div><span class="cht">Allocating Memory</span><span class="chlinks"><a href="ch08-guide.html" aria-current=page>Guide</a><a href="ch08-practice.html">Practice</a><a href="ch08-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">9</span><div><span class="cht">Numbers and Casting</span><span class="chlinks"><a href="ch09-guide.html">Guide</a><a href="ch09-practice.html">Practice</a><a href="ch09-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">10</span><div><span class="cht">Standard I/O</span><span class="chlinks"><a href="ch10-guide.html">Guide</a><a href="ch10-practice.html">Practice</a><a href="ch10-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">11</span><div><span class="cht">Low-Level I/O</span><span class="chlinks"><a href="ch11-guide.html">Guide</a><a href="ch11-practice.html">Practice</a><a href="ch11-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">12</span><div><span class="cht">Odds and Ends</span><span class="chlinks"><a href="ch12-guide.html">Guide</a><a href="ch12-practice.html">Practice</a><a href="ch12-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">A</span><div><span class="cht">Macros (Appendix A)</span><span class="chlinks"><a href="ch13-guide.html">Guide</a><a href="ch13-practice.html">Practice</a><a href="ch13-answers.html">Key</a></span></div></li></ul></nav>
+<main id="main">
+<header class="doc-head"><p class="kicker">Chapter 8 · Guide</p><h1>C Guide 8: Allocating Memory</h1><p class="subtitle">Storage duration, stack vs heap, malloc / calloc / realloc / free, raw bytes, and the three memory bugs · based on <em>Gorgo C for C++ Programmers</em> ch. 8 · every program compiled and run</p><div class="doc-actions"><nav class="tabs" aria-label="Chapter materials"><a href="ch08-guide.html" aria-current=page>Guide</a><a href="ch08-practice.html">Practice set</a><a href="ch08-answers.html">Answer key</a></nav><a class="pdf-link" href="pdf/C_G08_Allocating_Memory.pdf" download>Download PDF</a></div></header>
+<p>This is the fifth booklet in the C course library. It covers <strong>Chapter 8 of <em>Gorgo C for C++</em> <em>Programmers</em></strong> (Allocating Memory): where variables live, how long they live, and how to own heap memory without leaking it, freeing it twice, or using it after it is gone. Every program below was compiled with <code>gcc -std=c11 -Wall -Wextra</code> and run on this machine; the green boxes are the real output, not the book&#x27;s.</p>
+<h2 id="what-this-chapter-teaches-and-why-it-matters"><a class="anchor" href="#what-this-chapter-teaches-and-why-it-matters" aria-hidden="true">#</a>What this chapter teaches, and why it matters</h2>
+<p>Up to now every variable you wrote was created and destroyed for you. Chapter 8 breaks that safety net: it hands you a region of memory (the <strong>heap</strong>) and a pair of functions, <code>malloc</code> and <code>free</code>, and makes the lifetime your problem. In exchange you get three things the stack cannot give you: memory whose size is decided at run time, memory that survives the function that created it, and memory that can grow.</p>
+<ul><li><strong>Storage duration.</strong> Six kinds of variable, each with a different lifetime. Knowing which is which tells you when a pointer becomes invalid, and that is most of debugging C.</li><li><strong>Ownership.</strong> Heap memory is not tied to a name or a scope. Somebody has to free it, exactly once, after the last use. C has no garbage collector, no destructors, no smart pointers (C++ has all three; that is the whole point of the comparison).</li><li><strong>The three memory bugs.</strong> A <strong>leak</strong> (never freed), a <strong>use after free</strong> (read or written after it is gone) and a <strong>double free</strong> (freed twice). These are the bugs that turn into crashes in production and into security holes in the wild.</li></ul>
+<aside class="callout note"><p><strong>Remember:</strong> This guide uses <strong>AddressSanitizer</strong> to show the memory bugs, because <code>valgrind</code> is not installed here. Only the key lines of each report are shown, trimmed from the real output.</p>
+</aside>
+<h2 id="part-1-six-places-a-variable-can-live"><a class="anchor" href="#part-1-six-places-a-variable-can-live" aria-hidden="true">#</a>Part 1. Six places a variable can live</h2>
+<p>Three ideas get confused constantly. A variable&#x27;s <strong>type</strong> says how many bytes it is and how to read them. Its <strong>scope</strong> says which names you may write where. Its <strong>storage duration</strong> (lifetime) says when the memory exists. Chapter 8 is entirely about the third one, and about the fact that scope and lifetime are independent: a <code>static</code> local has local scope but global lifetime.</p>
+<div class="table-wrap"><table><thead><tr><th>Kind</th><th>Where</th><th>Lifetime</th><th>Declared as</th></tr></thead><tbody><tr><td>Global</td><td>data / bss</td><td>whole program</td><td><code>int count = 0;</code> outside any function</td></tr><tr><td>Static global</td><td>data / bss</td><td>whole program, file-private</td><td><code>static int n = 0;</code> at file scope</td></tr><tr><td>Local</td><td>stack</td><td>until the function returns</td><td><code>int x = 5;</code> inside a function</td></tr><tr><td>Static local</td><td>data / bss</td><td>whole program</td><td><code>static int n = 0;</code> inside a function</td></tr><tr><td>VLA</td><td>stack</td><td>until the block exits</td><td><code>int a[n];</code> with runtime <code>n</code></td></tr><tr><td>Dynamic</td><td>heap</td><td>until you call <code>free</code></td><td><code>int *p = malloc(...);</code></td></tr></tbody></table></div>
+<aside class="callout note"><p><strong>Remember:</strong> Two words worth separating: <strong>data</strong> holds statics you initialized to a nonzero value, <strong>bss</strong> holds statics you left at zero (the OS hands you zeroed pages, so the compiler stores nothing). Both live for the whole run. The stack and the heap are the two regions that change while the program runs.</p>
+</aside>
+<h3 id="the-picture-to-draw-on-exam-day"><a class="anchor" href="#the-picture-to-draw-on-exam-day" aria-hidden="true">#</a>The picture to draw on exam day</h3>
+<div class="code code"><button class="copy" type="button" aria-label="Copy c source">Copy</button><pre><code> high addresses
+ +------------------------------+
+ |  argv, environ, aux vector   |
+ +------------------------------+
+ |            STACK             |   locals, parameters, return addresses
+ |   main frame                 |   grows DOWN toward lower addresses
+ |   +----------------------+   |
+ |   | a callee frame       |   |
+ |   | char msg[12] = &quot;Hola&quot;|   |
+ |   +----------------------+   |
+ |            ...               |
+ |         (free space)         |
+ |            ...               |
+ |   +----------------------+   |
+ |   | heap block, 20 bytes |   |   malloc/calloc/realloc
+ |   +----------------------+   |   grows UP toward higher addresses
+ +------------------------------+
+ |  .bss   zeroed statics       |   static int cache_hits;
+ |  .data  initialized statics  |   int total = 0;
+ +------------------------------+
+ |  .text  machine code         |
+ +------------------------------+
+ low addresses</code></pre></div>
+<p>Read it as: everything above the free space is decided by the compiler and the call stack, everything in the middle is decided by your <code>malloc</code> calls, and the two grow toward each other. A deep recursion plus a big allocation can meet in the middle, which is one of the ways a program dies with no useful message.</p>
+<h2 id="part-2-static-one-keyword-two-meanings"><a class="anchor" href="#part-2-static-one-keyword-two-meanings" aria-hidden="true">#</a>Part 2. static: one keyword, two meanings</h2>
+<p>At file scope, <code>static</code> does not touch lifetime (globals already live forever). It changes <strong>linkage</strong>: the name becomes invisible to other <code>.c</code> files. This is how C does encapsulation. Without it, any other file can reach your global by declaring it <code>extern</code>, and two files cannot each have their own <code>count</code>. With it, they can.</p>
+<div class="code code"><button class="copy" type="button" aria-label="Copy c source">Copy</button><pre><code>#include &lt;stdio.h&gt;
+
+int total = 0;              /* global: every file can see it with extern */
+static int cache_hits = 0;  /* static global: this file only */
+
+int main(void) {
+    total += 3; cache_hits += 3;
+    printf(&quot;total = %d, hits = %d\n&quot;, total, cache_hits);
+    return 0;
+}</code></pre></div>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>total = 3, hits = 3</code></pre></div>
+<p>The difference shows up in the symbol table: <code>nm</code> prints <code>B</code> (global bss) for <code>total</code> and <code>b</code> (local bss) for <code>cache_hits</code>. So another <code>.c</code> file that says <code>extern int total;</code> links, while one that says <code>extern int</code> <code>cache_hits;</code> fails with an undefined reference. C++ reaches the same place with an anonymous namespace.</p>
+<aside class="callout tip"><p><strong>TIP.</strong> If a global variable is only used inside one file, make it <code>static</code>. It costs nothing, it documents that the name is private, and it stops the linker from ever complaining about two files that both defined <code>count</code>.</p>
+</aside>
+<h3 id="static-inside-a-function-the-lifetime-of-a-global-the-scope-"><a class="anchor" href="#static-inside-a-function-the-lifetime-of-a-global-the-scope-" aria-hidden="true">#</a>static inside a function: the lifetime of a global, the scope of a local</h3>
+<div class="code code"><button class="copy" type="button" aria-label="Copy c source">Copy</button><pre><code>#include &lt;stdio.h&gt;
+
+void count_calls(void) {
+    static int count = 0;   /* created once, before main runs; keeps its value */
+    count++;
+    printf(&quot;Called %d time(s)\n&quot;, count);
+}
+
+int main(void) {
+    count_calls();
+    count_calls();
+    count_calls();
+    return 0;
+}</code></pre></div>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>Called 1 time(s)
+Called 2 time(s)
+Called 3 time(s)</code></pre></div>
+<p>Trace it: <code>count</code> is <em>not</em> on the stack. It sits in <code>.data</code> (it was initialized to 0, so in fact <code>.bss</code>), and the initializer runs exactly once, before <code>main</code>. Each call increments the same storage. Without <code>static</code> the variable would be a fresh stack slot each time and the program would print 1, 1, 1. That single word is the difference between a counter and a no-op.</p>
+<aside class="callout wut"><p><strong>WUT. static means two different things in C.</strong> On a global variable it does not change lifetime (globals already live for the whole program): it hides the variable from other files. On a local variable it does not change visibility (the name is still local to the block): it extends the lifetime to the whole program. Same keyword, two unrelated jobs. C++ inherited both.</p>
+</aside>
+<h2 id="part-3-locals-the-stack-and-the-dangling-pointer"><a class="anchor" href="#part-3-locals-the-stack-and-the-dangling-pointer" aria-hidden="true">#</a>Part 3. Locals, the stack, and the dangling pointer</h2>
+<p>A local variable is declared inside a function or block. It is created when the call happens, destroyed when the call returns, and lives on the <strong>stack</strong>: a region the runtime pushes and pops automatically. You never free stack memory and you never need to; the same bytes are simply reused by the next call.</p>
+<p>Because the bytes are reclaimed rather than erased, a pointer to a dead local still <em>looks</em> usable: the memory usually still holds the old value, right up until the next call reuses it. That is what makes the bug so nasty.</p>
+<aside class="callout trap"><p><strong>TRAP. Never return a pointer to a local variable.</strong> The memory is reclaimed when the function returns, and the pointer becomes a <strong>dangling pointer</strong>: it points to memory that no longer belongs to you. The book&#x27;s example is <code>int *bad(void) { int x = 42; return &amp;x; }</code>, and the compiler says so: <code>warning: function returns address of local variable [-Wreturn-local-</code> <code>addr]</code>.</p>
+</aside>
+<div class="code code"><button class="copy" type="button" aria-label="Copy c source">Copy</button><pre><code>#include &lt;stdio.h&gt;
+
+static int *keep;                 /* a global pointer that outlives the call */
+
+static void save_local(void) {
+    int x = 1986;
+    keep = &amp;x;                    /* x dies when save_local returns */
+}
+
+int main(void) {
+    save_local();
+    printf(&quot;still there? %d\n&quot;, *keep);   /* reading dead stack memory */
+    return 0;
+}</code></pre></div>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>$ gcc -std=c11 -Wall -Wextra -g dang.c -o dang
+$ ./dang
+Segmentation fault (exit status 0)</code></pre></div>
+<p>Built without sanitizers the program does not print a number at all: it dies on the read, because the stack frame it is pointing into has already been reused. The compiler can see the shape of the bug even here, and says so:</p>
+<div class="code code-bad"><button class="copy" type="button" aria-label="Copy buggy code">Copy</button><pre><code>/tmp/tmprya1ur0_/t.c:7:10: warning: storing the address of local variable ‘x’ in ‘keep’ [-
+Wdangling-pointer=]</code></pre></div>
+<p>Read the report bottom-up: the address is <strong>inside the stack frame of <code>save_local</code></strong> , the object is <code>&#x27;x&#x27;</code> <code>(line 4)</code>, and the access happens in <code>main</code>. AddressSanitizer calls this <strong>stack-use-after-return</strong>. The fix is to return the <em>value</em>, or to allocate the object on the heap and hand ownership to the caller.</p>
+<aside class="callout note"><p><strong>Remember:</strong> Rule of thumb: a function may return a value, a pointer to something that outlives it (a global, a static, a heap block it allocated, or a buffer the caller passed in). It may not return the address of its own local.</p>
+</aside>
+<h2 id="part-4-variable-length-arrays-the-convenient-trap"><a class="anchor" href="#part-4-variable-length-arrays-the-convenient-trap" aria-hidden="true">#</a>Part 4. Variable-length arrays: the convenient trap</h2>
+<p>Sometimes the size of an array is only known at run time. C99 added <strong>variable-length arrays</strong>: put a variable between the brackets and the compiler sizes the array when the declaration executes. It is still a stack array, so it is still freed automatically.</p>
+<div class="code code"><button class="copy" type="button" aria-label="Copy c source">Copy</button><pre><code>#include &lt;stdio.h&gt;
+
+void print_squares(int n) {
+    int squares[n];                       /* length decided at run time */
+    printf(&quot;n = %d, sizeof squares = %zu bytes\n&quot;, n, sizeof squares);
+    for (int i = 0; i &lt; n; i++) squares[i] = i * i;
+    for (int i = 0; i &lt; n; i++) printf(&quot;%d &quot;, squares[i]);
+    printf(&quot;\n&quot;);
+}
+
+int main(void) {
+    print_squares(6);
+    print_squares(3);
+    return 0;
+}</code></pre></div>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>n = 6, sizeof squares = 24 bytes
+0 1 4 9 16 25
+n = 3, sizeof squares = 12 bytes
+0 1 4</code></pre></div>
+<p>That <code>sizeof</code> is the interesting part. Everywhere else <code>sizeof</code> is a compile-time constant and costs nothing. Here the compiler cannot know <code>n</code>, so it emits code that computes <code>n * sizeof(int)</code> when the declaration runs. VLAs are the one exception to &quot;sizeof is free&quot;.</p>
+<aside class="callout wut"><p><strong>WUT. VLAs never made it into C++.</strong> <code>g++</code> accepts them as an extension, but <code>-pedantic</code> warns &quot;ISO C++ forbids variable length array&quot;, and standard C++ uses <code>std::vector</code> instead. Even in C they are optional: a compiler can conform without supporting them, so very portable code avoids them.</p>
+</aside>
+<aside class="callout trap"><p><strong>TRAP. There is no way to check whether a VLA allocation succeeded.</strong> The array is carved out of the stack, and the stack is a fixed size (8 MB by default on Linux). If <code>n</code> is large, <code>int</code> <code>squares[n]</code> silently overflows the stack and the program crashes. Only use a VLA when you can bound the size to something small; for anything large or user-controlled, use <code>malloc</code>.</p>
+</aside>
+<p>Here is what large means in practice: <code>int n = 100000000; int squares[n];</code> asks for about 400 MB on an 8 MB stack, and it dies before <code>main</code> gets to use it.</p>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>$ ulimit -s
+8192
+$ ./vla_big
+Segmentation fault (exit status 139)</code></pre></div>
+<aside class="callout note"><p><strong>Remember:</strong> A VLA is a stack allocation with no error return. That combination is why the book calls them &quot;usually a bad idea&quot; and why they are banned in many style guides. If the size comes from input, a file, or an argument you do not control, use <code>malloc</code> and check for <code>NULL</code>: that is the whole point of Part 5.</p>
+</aside>
+<h2 id="part-5-malloc-and-free-owning-memory"><a class="anchor" href="#part-5-malloc-and-free-owning-memory" aria-hidden="true">#</a>Part 5. malloc and free: owning memory</h2>
+<p><code>malloc</code> returns the address of a block of at least <code>size</code> bytes on the heap, or <code>NULL</code> if it cannot. The block is <strong>not initialized</strong>: it contains whatever the previous owner left there. The allocation persists until you pass the pointer to <code>free</code>, no matter how many functions return in the meantime. That is the whole feature: lifetime decoupled from scope.</p>
+<div class="code code"><button class="copy" type="button" aria-label="Copy c source">Copy</button><pre><code>#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+
+int main(void) {
+    int n = 5;
+    int *nums = malloc((size_t)n * sizeof *nums);   /* 20 bytes: 5 ints */
+    if (nums == NULL) {                             /* malloc can fail */
+        fprintf(stderr, &quot;out of memory\n&quot;);
+        return 1;
+    }
+    for (int i = 0; i &lt; n; i++) nums[i] = (i + 1) * 10;
+    for (int i = 0; i &lt; n; i++) printf(&quot;nums[%d] = %d\n&quot;, i, nums[i]);
+    free(nums);        /* release it: nothing else will */
+    nums = NULL;       /* free does not clear your pointer; do it yourself */
+    return 0;
+}</code></pre></div>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>nums[0] = 10
+nums[1] = 20
+nums[2] = 30
+nums[3] = 40
+nums[4] = 50</code></pre></div>
+<h3 id="trace-of-that-malloc-call"><a class="anchor" href="#trace-of-that-malloc-call" aria-hidden="true">#</a>Trace of that malloc call</h3>
+<div class="code code"><button class="copy" type="button" aria-label="Copy c source">Copy</button><pre><code>int *nums = malloc(5 * sizeof *nums);
+
+ sizeof *nums = 4  -&gt;  5 * 4 = 20 bytes requested
+ heap returns  nums = 0x55a0...  ---&gt;  +----+----+----+----+----+
+                                       | ?? | ?? | ?? | ?? | ?? |  UNINITIALIZED
+                                       +----+----+----+----+----+
+ nums[i] writes at nums + i*sizeof(int);  nums[4] is at nums + 4, not nums + 20
+ free(nums) gives the block back; nums still holds the dead address</code></pre></div>
+<aside class="callout note"><p><strong>Remember: The <code>sizeof(*p)</code> idiom.</strong> Write <code>p = malloc(n * sizeof *p)</code>, not <code>malloc(n *</code> <code>sizeof(int))</code>. <code>sizeof *p</code> is the size of one pointed-to object, so the type appears once (in the declaration) and the allocation cannot drift out of sync if you later change <code>int *p</code> to <code>struct track</code> <code>*p</code>. The parentheses are only needed when the operand is a type name, so <code>sizeof *p</code> needs none.</p>
+</aside>
+<p><code>malloc</code> returns <code>void *</code>, a generic pointer that converts to any object pointer type without a cast. That is exactly why C code has no casts on <code>malloc</code>: the conversion is implicit and safe. It is also why you should include <code>&lt;stdlib.h&gt;</code>: without the prototype the compiler assumes <code>malloc</code> returns <code>int</code>, and on a 64-bit machine that truncates your pointer to 32 bits.</p>
+<aside class="callout tip"><p><strong>TIP. There are no smart pointers in C.</strong> There is no RAII, no destructor, no garbage collector. If you call <code>malloc</code>, you must call <code>free</code> when you are done. Forget it and you leak. Call <code>free</code> twice and you get undefined behavior. Use a pointer after freeing it and you get undefined behavior. Memory management in C is entirely your responsibility.</p>
+</aside>
+<h3 id="the-null-check-argument-honestly"><a class="anchor" href="#the-null-check-argument-honestly" aria-hidden="true">#</a>The NULL-check argument, honestly</h3>
+<p>The book raises the honest objection: on a 64-bit system with overcommit <code>malloc</code> practically never returns <code>NULL</code>, so the check is a branch that is never tested. But on embedded targets, in 32-bit processes and in containers with a hard memory cap it fails routinely, and the alternative to checking is dereferencing <code>NULL</code>, which is undefined behavior rather than a clean crash. Compromise: always check where the size is large or comes from input.</p>
+<h2 id="part-6-calloc-allocation-that-starts-at-zero"><a class="anchor" href="#part-6-calloc-allocation-that-starts-at-zero" aria-hidden="true">#</a>Part 6. calloc: allocation that starts at zero</h2>
+<div class="code code"><button class="copy" type="button" aria-label="Copy c source">Copy</button><pre><code>void *calloc(size_t count, size_t size);   /* count objects of `size` bytes, all zero */
+#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+
+int main(void) {
+    int n = 5;
+    int *zeros = calloc((size_t)n, sizeof *zeros);
+    if (zeros == NULL) return 1;
+    for (int i = 0; i &lt; n; i++) printf(&quot;%d &quot;, zeros[i]);
+    printf(&quot;\n&quot;);
+
+    int *raw = malloc((size_t)n * sizeof *raw);   /* NOT zeroed */
+    if (raw == NULL) return 1;
+    printf(&quot;malloc block: %d %d %d\n&quot;, raw[0], raw[1], raw[2]);   /* leftovers */
+    free(zeros);
+    free(raw);
+    return 0;
+}</code></pre></div>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>0 0 0 0 0
+malloc block: 0 0 0</code></pre></div>
+<p>Those three numbers are whatever the previous owner left behind; run it again and they differ. That is what &quot;uninitialized&quot; means. <code>calloc</code> beats <code>malloc</code> plus <code>memset</code> twice over:</p>
+<ul><li><strong>It checks the multiplication.</strong> <code>malloc(count * size)</code> multiplies in <code>size_t</code>, which wraps silently, so you can get a tiny buffer while believing you asked for a huge one. <code>calloc</code> detects the overflow and returns <code>NULL</code> (verified: <code>calloc(SIZE_MAX, 2)</code> returns <code>(nil)</code>).</li><li><strong>It can skip the zeroing.</strong> On Linux, fresh pages from the kernel are already zero, so for large allocations <code>calloc</code> just maps them and returns; writing zeroes by hand would fault in and dirty every page, costing real time and real memory.</li></ul>
+<aside class="callout tip"><p><strong>TIP.</strong> Reach for <code>calloc</code> whenever you want zero-initialized memory. For large buffers it is often measurably faster than allocating and then zeroing by hand, because the kernel has already done the zeroing.</p>
+</aside>
+<h2 id="part-7-realloc-growing-and-shrinking"><a class="anchor" href="#part-7-realloc-growing-and-shrinking" aria-hidden="true">#</a>Part 7. realloc: growing and shrinking</h2>
+<div class="code code"><button class="copy" type="button" aria-label="Copy c source">Copy</button><pre><code>void *realloc(void *ptr, size_t size);   /* resize a block; may move it */</code></pre></div>
+<p><code>realloc</code> returns a block of the new size, preserving the old contents up to the smaller of the two sizes, and frees the old block if it had to move. The new tail is <strong>not initialized</strong>. It also accepts <code>NULL</code> (<code>realloc(NULL, n)</code> is <code>malloc(n)</code>). What it does with <code>size == 0</code> is implementation-defined, so do not rely on it; call <code>free</code> instead.</p>
+<div class="code code"><button class="copy" type="button" aria-label="Copy c source">Copy</button><pre><code>#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+
+int main(void) {
+    int n = 3;
+    int *v = malloc((size_t)n * sizeof *v);
+    if (v == NULL) return 1;
+    for (int i = 0; i &lt; n; i++) v[i] = i * i;
+
+    int bigger = 6;
+    int *tmp = realloc(v, (size_t)bigger * sizeof *v);   /* temp, never v = realloc(v, ...) */
+    if (tmp == NULL) {
+        free(v);          /* v is still the old, valid block */
+        return 1;
+    }
+    v = tmp;              /* only now is the old pointer dead */
+
+    for (int i = n; i &lt; bigger; i++) v[i] = i * i;   /* the new tail needs filling */
+    for (int i = 0; i &lt; bigger; i++) printf(&quot;%d &quot;, v[i]);
+    printf(&quot;\n&quot;);
+    free(v);
+    return 0;
+}</code></pre></div>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>0 1 4 9 16 25</code></pre></div>
+<aside class="callout trap"><p><strong>TRAP. Never assign the result of <code>realloc</code> directly back to the same pointer.</strong> If <code>realloc</code> fails it returns <code>NULL</code> <em>and leaves the original block allocated</em>. So <code>nums = realloc(nums, ...)</code> overwrites your only pointer with <code>NULL</code>: the old memory is still there, unreachable, leaked. Use a temporary pointer and only assign after the check, as above.</p>
+</aside>
+<p>If the heap has room after the block, <code>realloc</code> extends it in place; if not, it allocates elsewhere, copies the old bytes, frees the old block and returns the new address. Either way the <em>old</em> address may already be dead, so every other pointer into that block is now suspect.</p>
+<h2 id="part-8-raw-memory-memcpy-memset-memmove"><a class="anchor" href="#part-8-raw-memory-memcpy-memset-memmove" aria-hidden="true">#</a>Part 8. Raw memory: memcpy, memset, memmove</h2>
+<p>These three live in <code>&lt;string.h&gt;</code>, a name that has nothing to do with their job: they operate on bytes, not on characters, and they do not care about <code>&#x27;&#x27;</code>. That makes them the right tool for arrays of structs and for clearing buffers.</p>
+<div class="code code"><button class="copy" type="button" aria-label="Copy c source">Copy</button><pre><code>#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+
+struct track { char title[16]; int year; };
+
+int main(void) {
+    int src[3] = {10, 20, 30};
+    int dst[3];
+    memcpy(dst, src, sizeof src);            /* 12 bytes, not 3 */
+    printf(&quot;%d %d %d\n&quot;, dst[0], dst[1], dst[2]);
+
+    char buf[32];
+    memset(buf, 0, sizeof buf);              /* every byte zero */
+    strcpy(buf, &quot;Take On Me&quot;);
+    printf(&quot;[%s] first byte = %d, last byte = %d\n&quot;, buf, buf[0], buf[31]);
+
+    struct track a = {&quot;Rio&quot;, 1982}, b;
+    memcpy(&amp;b, &amp;a, sizeof b);                /* structs copy byte for byte */
+    printf(&quot;%s %d\n&quot;, b.title, b.year);
+    return 0;
+}</code></pre></div>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>10 20 30
+[Take On Me] first byte = 84, last byte = 0
+Rio 1982</code></pre></div>
+<p>Note the sizes: <code>memcpy</code> takes bytes, so <code>sizeof src</code> is 12 while the array has 3 elements. Passing <code>3</code> would copy three bytes and leave two-thirds of the destination untouched, which is the single most common <code>memcpy</code> mistake.</p>
+<aside class="callout trap"><p><strong>TRAP. <code>memcpy</code> requires that source and destination do not overlap.</strong> If they might (shifting elements inside one array, for instance), use <code>memmove</code>, which handles overlapping regions correctly. Here is the overlap, and the compiler warning that comes with it: <code>warning: &#x27;memcpy&#x27;</code> <code>accessing 16 bytes at offsets 4 and 0 overlaps 12 bytes at offset 4 [-Wrestrict]</code>.</p>
+</aside>
+<div class="code code"><button class="copy" type="button" aria-label="Copy c source">Copy</button><pre><code>#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+
+int main(void) {
+    int a[6] = {10, 20, 30, 40, 50, 60};
+    memcpy(a + 1, a, 4 * sizeof(int));    /* OVERLAP: undefined behavior */
+    for (int i = 0; i &lt; 6; i++) printf(&quot;%d &quot;, a[i]);
+    printf(&quot;\n&quot;);
+
+    int b[6] = {10, 20, 30, 40, 50, 60};
+    memmove(b + 1, b, 4 * sizeof(int));   /* overlap: defined */
+    for (int i = 0; i &lt; 6; i++) printf(&quot;%d &quot;, b[i]);
+    printf(&quot;\n&quot;);
+    return 0;
+}</code></pre></div>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>10 10 20 30 40 60
+10 10 20 30 40 60</code></pre></div>
+<p>Both lines printed the same thing here, and that is the lesson rather than a reassurance: undefined behavior is allowed to look correct. glibc&#x27;s <code>memcpy</code> happened to copy forward, which is the direction that works for this shift. Build with optimizations, run on another libc, or shift the other way, and it will silently corrupt the array instead. <code>memmove</code> is the version that is guaranteed.</p>
+<h3 id="memset-sets-bytes-not-elements"><a class="anchor" href="#memset-sets-bytes-not-elements" aria-hidden="true">#</a>memset sets bytes, not elements</h3>
+<p><code>memset(nums, 0, sizeof nums)</code> zeroes an int array correctly, because zero bytes mean zero. But <code>memset(nums, 1, sizeof nums)</code>, meaning &quot;set every int to 1&quot;, gives each int the bytes <code>01 01 01 01</code>, which is <strong>16843009</strong> (verified on this machine), not 1. <code>memset</code> cannot know you meant ints, so it fills bytes; only <code>0</code> gives the value you expect for any type. That is why zeroing is its main job; to fill with any other value, use a loop.</p>
+<aside class="callout note"><p><strong>Remember:</strong> <code>memset(p, 0, n)</code> and <code>memset(p, &#x27;\0&#x27;, n)</code> mean the same thing. <code>memset(p, 0, n)</code> on a pointer array does <strong>not</strong> create null pointers on every architecture (all-bits-zero is a null pointer on the common ones, but the standard does not promise it). The portable way to null an array of pointers is a loop.</p>
+</aside>
+<h2 id="part-9-the-three-memory-bugs-caught-by-the-sanitizer"><a class="anchor" href="#part-9-the-three-memory-bugs-caught-by-the-sanitizer" aria-hidden="true">#</a>Part 9. The three memory bugs, caught by the sanitizer</h2>
+<p>All three programs below are wrong in a way that often runs &quot;fine&quot;. Each was built with <code>gcc -g -</code> <code>fsanitize=address,undefined</code> and run; the report is the real one, trimmed to its key lines.</p>
+<h3 id="bug-1-the-leak"><a class="anchor" href="#bug-1-the-leak" aria-hidden="true">#</a>Bug 1: the leak</h3>
+<div class="code code-bad"><button class="copy" type="button" aria-label="Copy buggy code">Copy</button><pre><code>int *p = malloc(10 * sizeof *p);
+for (int i = 0; i &lt; 10; i++) p[i] = i;
+printf(&quot;p[9] = %d\n&quot;, p[9]);
+return 0;              /* p goes out of scope, the block does not */</code></pre></div>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>ERROR: LeakSanitizer: detected memory leaks
+Direct leak of 40 byte(s) in 1 object(s) allocated from:
+    #1 main t.c:4
+SUMMARY: AddressSanitizer: 40 byte(s) leaked in 1 allocation(s).</code></pre></div>
+<p>Four lines are all you need: <strong>40 bytes leaked in 1 allocation</strong>, allocated at line 4 of <code>main</code>. The block is reachable from nowhere, and no amount of later code will get it back. The fix is one call: <code>free(p);</code> before <code>return</code>.</p>
+<aside class="callout note"><p><strong>Remember:</strong> A leak is invisible while the program runs and disappears when it exits, which is why it survives testing and kills servers. A daemon that leaks 40 bytes per request dies after a few million requests. LeakSanitizer is the cheapest way to catch it: run the test suite under <code>-</code> <code>fsanitize=address</code> and fail the build on any leak report.</p>
+</aside>
+<h3 id="bug-2-use-after-free"><a class="anchor" href="#bug-2-use-after-free" aria-hidden="true">#</a>Bug 2: use after free</h3>
+<div class="code code-bad"><button class="copy" type="button" aria-label="Copy buggy code">Copy</button><pre><code>int *p = malloc(4 * sizeof *p);
+p[0] = 1986;
+free(p);
+printf(&quot;%d\n&quot;, p[0]);      /* the block is gone; this is a read of dead memory */</code></pre></div>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>ERROR: AddressSanitizer: heap-use-after-free
+READ of size 4 in thread T0
+    #0 main t.c:7
+region is located 0 bytes inside of 16-byte region [0x602000000010,0x602000000020)
+freed by thread T0 here:
+    #1 main t.c:6
+previously allocated by thread T0 here:
+    #1 main t.c:4
+SUMMARY: AddressSanitizer: heap-use-after-free t.c:7 in main</code></pre></div>
+<p>Without the sanitizer the same program printed <strong>1546408912</strong> and exited 0: the allocator had already scribbled on the freed block, and the read succeeded because the memory is still mapped. This is the defining property of use-after-free: it is silent, it returns plausible garbage, and the value changes with every build. The fix is to stop using the pointer, and to set it to <code>NULL</code> so a later accidental use crashes loudly instead of quietly.</p>
+<h3 id="bug-3-double-free"><a class="anchor" href="#bug-3-double-free" aria-hidden="true">#</a>Bug 3: double free</h3>
+<div class="code code-bad"><button class="copy" type="button" aria-label="Copy buggy code">Copy</button><pre><code>int *a = malloc(5 * sizeof *a);
+int *b = a;        /* two names, ONE block */
+free(a);
+free(b);           /* frees the same block twice */</code></pre></div>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>ERROR: AddressSanitizer: attempting double-free in thread T0:
+    #1 main t.c:7
+region is located 0 bytes inside of 16-byte region [0x602000000010,0x602000000020)
+freed by thread T0 here:
+    #1 main t.c:6
+previously allocated by thread T0 here:
+    #1 main t.c:4
+SUMMARY: AddressSanitizer: double-free in __interceptor_free</code></pre></div>
+<p>The second <code>free</code> corrupts the allocator&#x27;s free list. With glibc this is a classic exploit primitive: an attacker who controls what gets allocated next can turn it into a write to an address of their choosing. The report names the offending call (line 7), the first free (line 6) and the allocation (line 4), which is exactly the information you need. The fix: one owner per block, and set the pointer to <code>NULL</code> after freeing (<code>free(NULL)</code> is a harmless no-op, so a stray second <code>free</code> then does nothing).</p>
+<aside class="callout note"><p><strong>Remember:</strong> Sanitizer workflow: <code>gcc -g -fsanitize=address,undefined prog.c -o prog &amp;&amp;</code> <code>./prog</code>. Add <code>-fno-omit-frame-pointer</code> for better stacks. In this environment the leak report only appears when the build uses <code>-fsanitize=address</code> alone: adding <code>,undefined</code> suppresses LeakSanitizer here, so run the leak check as a separate build. That is a quirk of this toolchain, not of the language.</p>
+</aside>
+<h2 id="part-10-common-errors-in-the-order-you-will-make-them"><a class="anchor" href="#part-10-common-errors-in-the-order-you-will-make-them" aria-hidden="true">#</a>Part 10. Common errors, in the order you will make them</h2>
+<div class="table-wrap"><table><thead><tr><th>Symptom</th><th>Cause</th><th>Fix</th></tr></thead><tbody><tr><td>Program grows until killed</td><td>every <code>malloc</code> without a <code>free</code></td><td>one free per allocation, on every path including error returns</td></tr><tr><td>Crash in <code>free</code></td><td>double free, or freeing a pointer you did not get from malloc</td><td>one owner; <code>free(p); p = NULL;</code></td></tr><tr><td>Values change between builds</td><td>use after free</td><td>free last; do not keep aliases</td></tr><tr><td>Heap corruption, weird crashes later</td><td>writing past the end of a block</td><td><code>i &lt; n</code>, never <code>&lt;=</code>; allocate <code>n *</code> <code>sizeof *p</code></td></tr><tr><td>Only a quarter of the array works</td><td><code>malloc(n)</code> instead of <code>n *</code> <code>sizeof *p</code></td><td>multiply by the element size</td></tr><tr><td>Lost 20 bytes on a failed grow</td><td><code>p = realloc(p, ...)</code></td><td>use a temporary pointer</td></tr><tr><td>Segfault on first write</td><td><code>malloc</code> returned NULL and you did not check</td><td>check, then handle or exit</td></tr><tr><td>Segfault returning a pointer</td><td>returned <code>&amp;local</code></td><td>return the value, or malloc it</td></tr><tr><td><code>sizeof</code> is 8 in a function</td><td>array parameter decayed to a pointer</td><td>pass the length too</td></tr><tr><td>Array half-copied</td><td><code>memcpy(d, s, 3)</code> on 3 ints</td><td><code>sizeof s</code></td></tr><tr><td>Array shifted wrongly</td><td><code>memcpy</code> with overlap</td><td><code>memmove</code></td></tr><tr><td>Ints become 16843009</td><td><code>memset(nums, 1, ...)</code></td><td>only zero with memset; else loop</td></tr><tr><td>Crash with big n</td><td>VLA on a small stack</td><td><code>malloc</code>, check NULL</td></tr><tr><td>Garbage in a fresh array</td><td><code>malloc</code> does not zero</td><td><code>calloc</code></td></tr></tbody></table></div>
+<h2 id="part-11-night-before-card"><a class="anchor" href="#part-11-night-before-card" aria-hidden="true">#</a>Part 11. Night-before card</h2>
+<aside class="callout note"><h4 id="remember-if-you-remember-only-six-things"><a class="anchor" href="#remember-if-you-remember-only-six-things" aria-hidden="true">#</a>Remember: If you remember only six things.</h4>
+<p>1. <strong>Lifetime, not scope, decides when a pointer dies.</strong> Globals and statics: whole program. Locals and VLAs: until the block ends. Heap: until <code>free</code>. 2. <strong>One malloc, one free, one owner.</strong> Free on every path, including the error paths, and set the pointer to <code>NULL</code> afterwards. 3. <strong><code>p = malloc(n * sizeof *p)</code>.</strong> Bytes in, bytes out; never repeat the type if you can avoid it.</p>
+<p>4. <strong>Check <code>malloc</code>, and never <code>p = realloc(p, ...)</code>.</strong> A failed realloc leaves the old block alive; assigning straight back leaks it. 5. <strong>Overlap means <code>memmove</code>.</strong> <code>memcpy</code> is for disjoint regions; <code>memset</code> fills bytes, so it only means &quot;zero&quot; for anything wider than a char. 6. <strong>A VLA has no failure path.</strong> Anything whose size you do not control goes on the heap.</p>
+</aside>
+<aside class="callout tip"><p><strong>TIP.</strong> Ten-minute self test. Write, from memory, a function <code>int *copy_ints(const int *src, int n)</code> that allocates, copies, and returns a new array (or NULL). Then write the caller that frees it. Then break it three ways on purpose: forget the free, free twice, use after free. Run each under <code>-</code> <code>fsanitize=address</code> and read the report. If you can do that, you know this chapter.</p>
+</aside>
+<nav class="prevnext"><a class="prev" href="ch07-guide.html"><small>Previous chapter</small>7. Functions</a><a class="next" href="ch09-guide.html"><small>Next chapter</small>9. Numbers and Casting</a></nav>
+</main>
+<aside class="toc" aria-label="On this page"><div class="toc-inner"><p class="toc-h">On this page</p><ul><li class="l2"><a href="#what-this-chapter-teaches-and-why-it-matters">What this chapter teaches, and why it matters</a></li><li class="l2"><a href="#part-1-six-places-a-variable-can-live">Part 1. Six places a variable can live</a></li><li class="l3"><a href="#the-picture-to-draw-on-exam-day">The picture to draw on exam day</a></li><li class="l2"><a href="#part-2-static-one-keyword-two-meanings">Part 2. static: one keyword, two meanings</a></li><li class="l3"><a href="#static-inside-a-function-the-lifetime-of-a-global-the-scope-">static inside a function: the lifetime of a global, the scope of a local</a></li><li class="l2"><a href="#part-3-locals-the-stack-and-the-dangling-pointer">Part 3. Locals, the stack, and the dangling pointer</a></li><li class="l2"><a href="#part-4-variable-length-arrays-the-convenient-trap">Part 4. Variable-length arrays: the convenient trap</a></li><li class="l2"><a href="#part-5-malloc-and-free-owning-memory">Part 5. malloc and free: owning memory</a></li><li class="l3"><a href="#trace-of-that-malloc-call">Trace of that malloc call</a></li><li class="l3"><a href="#the-null-check-argument-honestly">The NULL-check argument, honestly</a></li><li class="l2"><a href="#part-6-calloc-allocation-that-starts-at-zero">Part 6. calloc: allocation that starts at zero</a></li><li class="l2"><a href="#part-7-realloc-growing-and-shrinking">Part 7. realloc: growing and shrinking</a></li><li class="l2"><a href="#part-8-raw-memory-memcpy-memset-memmove">Part 8. Raw memory: memcpy, memset, memmove</a></li><li class="l3"><a href="#memset-sets-bytes-not-elements">memset sets bytes, not elements</a></li><li class="l2"><a href="#part-9-the-three-memory-bugs-caught-by-the-sanitizer">Part 9. The three memory bugs, caught by the sanitizer</a></li><li class="l3"><a href="#bug-1-the-leak">Bug 1: the leak</a></li><li class="l3"><a href="#bug-2-use-after-free">Bug 2: use after free</a></li><li class="l3"><a href="#bug-3-double-free">Bug 3: double free</a></li><li class="l2"><a href="#part-10-common-errors-in-the-order-you-will-make-them">Part 10. Common errors, in the order you will make them</a></li><li class="l2"><a href="#part-11-night-before-card">Part 11. Night-before card</a></li></ul></div></aside>
+</div>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

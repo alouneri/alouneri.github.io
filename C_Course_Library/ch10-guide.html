@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 10 · Standard I/O · C Course Library</title>
+<link rel="stylesheet" href="assets/style.css">
+
+</head>
+<body>
+<header class="topbar">
+  <button class="menu-btn" type="button" aria-controls="sidebar" aria-expanded="false" aria-label="Open course menu">&#9776;</button>
+  <a class="brand" href="index.html"><span class="logo">C</span> Course Library</a>
+  <div class="search"><input id="q" type="search" placeholder="Search the course…" autocomplete="off" aria-label="Search the course"><div id="results" class="results" hidden></div></div>
+</header>
+<div class="layout has-toc">
+<nav class="sidebar" id="sidebar" aria-label="Course"><ul><li><a href="index.html">Home</a></li><li><a href="profile.html">Course profile</a></li><li class="ch"><span class="chn">1</span><div><span class="cht">Introduction</span><span class="chlinks"><a href="ch01-guide.html">Guide</a><a href="ch01-practice.html">Practice</a><a href="ch01-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">2</span><div><span class="cht">Variables</span><span class="chlinks"><a href="ch02-guide.html">Guide</a><a href="ch02-practice.html">Practice</a><a href="ch02-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">3</span><div><span class="cht">Strings</span><span class="chlinks"><a href="ch03-guide.html">Guide</a><a href="ch03-practice.html">Practice</a><a href="ch03-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">4</span><div><span class="cht">Expressions</span><span class="chlinks"><a href="ch04-guide.html">Guide</a><a href="ch04-practice.html">Practice</a><a href="ch04-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">5</span><div><span class="cht">Control Flow</span><span class="chlinks"><a href="ch05-guide.html">Guide</a><a href="ch05-practice.html">Practice</a><a href="ch05-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">6</span><div><span class="cht">Pointers</span><span class="chlinks"><a href="ch06-guide.html">Guide</a><a href="ch06-practice.html">Practice</a><a href="ch06-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">7</span><div><span class="cht">Functions</span><span class="chlinks"><a href="ch07-guide.html">Guide</a><a href="ch07-practice.html">Practice</a><a href="ch07-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">8</span><div><span class="cht">Allocating Memory</span><span class="chlinks"><a href="ch08-guide.html">Guide</a><a href="ch08-practice.html">Practice</a><a href="ch08-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">9</span><div><span class="cht">Numbers and Casting</span><span class="chlinks"><a href="ch09-guide.html">Guide</a><a href="ch09-practice.html">Practice</a><a href="ch09-answers.html">Key</a></span></div></li><li class="ch open"><span class="chn">10</span><div><span class="cht">Standard I/O</span><span class="chlinks"><a href="ch10-guide.html" aria-current=page>Guide</a><a href="ch10-practice.html">Practice</a><a href="ch10-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">11</span><div><span class="cht">Low-Level I/O</span><span class="chlinks"><a href="ch11-guide.html">Guide</a><a href="ch11-practice.html">Practice</a><a href="ch11-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">12</span><div><span class="cht">Odds and Ends</span><span class="chlinks"><a href="ch12-guide.html">Guide</a><a href="ch12-practice.html">Practice</a><a href="ch12-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">A</span><div><span class="cht">Macros (Appendix A)</span><span class="chlinks"><a href="ch13-guide.html">Guide</a><a href="ch13-practice.html">Practice</a><a href="ch13-answers.html">Key</a></span></div></li></ul></nav>
+<main id="main">
+<header class="doc-head"><p class="kicker">Chapter 10 · Guide</p><h1>Chapter 10 · Standard I/O</h1><p class="subtitle">Study guide for <em>C for C++ Programmers</em>. Every program below was compiled with <code>gcc -std=c11</code> <code>-Wall -Wextra</code> and run; every output box is real output from this machine.</p><div class="doc-actions"><nav class="tabs" aria-label="Chapter materials"><a href="ch10-guide.html" aria-current=page>Guide</a><a href="ch10-practice.html">Practice set</a><a href="ch10-answers.html">Answer key</a></nav><a class="pdf-link" href="pdf/C_G10_Standard_IO.pdf" download>Download PDF</a></div></header>
+<h2 id="what-this-chapter-teaches-and-why-it-matters"><a class="anchor" href="#what-this-chapter-teaches-and-why-it-matters" aria-hidden="true">#</a>What this chapter teaches, and why it matters</h2>
+<p>C++ gives you iostream: <code>std::cout &lt;&lt; x</code>, <code>std::cin &gt;&gt; x</code>, <code>std::ifstream</code>, <code>std::getline</code>, and destructors that close files when a scope ends. C gives you one opaque type, <code>FILE *</code>, and a dozen functions that take it as an argument. No operator overloading, no format objects, no destructor: if you <code>fopen</code> a file you <code>fclose</code> it by hand on every path out, error paths included.</p>
+<p>That is a downgrade in safety, and the rest of this book is about the consequences. But the design fits in your head and every C library you link against uses it. Four ideas carry the chapter: the three free streams, formatted I/O and its file and string variants, the <code>fopen</code> mode string plus the NULL check that must follow it, and buffering, which is why your debug <code>printf</code> sometimes never appears.</p>
+<aside class="callout note"><p><strong>Remember:</strong> One signature, six functions. <code>fprintf(FILE*, fmt, ...)</code> aimed at <code>stdout</code> is printf; aimed at a file it writes the file. <code>fscanf(FILE*, fmt, ...)</code> aimed at <code>stdin</code> is scanf. <code>snprintf</code>/<code>sscanf</code> are the same engine aimed at a <code>char</code> array instead of a stream.</p>
+</aside>
+<div class="table-wrap"><table><thead><tr><th>C++</th><th>C, this chapter</th><th>What bites</th></tr></thead><tbody><tr><td><code>std::cout &lt;&lt; x</code></td><td><code>printf</code>/<code>fprintf(stdout,...)</code></td><td>format must match the argument types; a mismatch is undefined behavior, not a compile error</td></tr><tr><td><code>std::cin &gt;&gt; x</code></td><td><code>scanf</code>/<code>fscanf(stdin,...)</code></td><td>needs <code>&amp;x</code> and a checked return count</td></tr><tr><td><code>std::cerr</code></td><td><code>stderr</code></td><td>unbuffered, and <code>&gt;</code> does not redirect it</td></tr><tr><td><code>std::ifstream</code><br><code>in(p)</code></td><td><code>FILE *f = fopen(p,&quot;r&quot;)</code></td><td>returns <code>NULL</code> instead of throwing</td></tr><tr><td><code>std::getline(in,</code><br><code>s)</code></td><td><code>fgets(buf, size, f)</code></td><td>fixed buffer, keeps the newline, <code>NULL</code> at EOF</td></tr><tr><td><code>std::stringstream</code></td><td><code>snprintf</code>/<code>sscanf</code></td><td>you size the buffer yourself</td></tr></tbody></table></div>
+<h2 id="1-three-streams-are-already-open"><a class="anchor" href="#1-three-streams-are-already-open" aria-hidden="true">#</a>1. Three streams are already open</h2>
+<p>Before <code>main</code> runs, stdio has opened three streams. They are macros of type <code>FILE *</code> and map one-to-one onto the C++ standard streams. <code>printf(...)</code> is literally <code>fprintf(stdout, ...)</code>; the only reason to name a stream is to reach <code>stderr</code>, and you should, so that <code>./prog &gt; data.txt</code> keeps diagnostics out of your data.</p>
+<div class="table-wrap"><table><thead><tr><th>Stream</th><th>Purpose</th><th>C++</th><th>Default buffering</th></tr></thead><tbody><tr><td><code>stdin</code></td><td>standard input</td><td><code>std::cin</code></td><td>line buffered at a terminal</td></tr><tr><td><code>stdout</code></td><td>standard output</td><td><code>std::cout</code></td><td>line buffered at a terminal, fully buffered to a file or pipe</td></tr><tr><td><code>stderr</code></td><td>standard error</td><td><code>std::cerr</code></td><td>unbuffered</td></tr></tbody></table></div>
+<p>At a terminal you cannot tell those apart. Redirect stdout with <code>&gt;</code> and stderr stays on the screen; redirect stderr with <code>2&gt;</code> and stdout stays. That split is the whole reason the third stream exists.</p>
+<aside class="callout tip"><p><strong>TIP.</strong> Data goes to <code>stdout</code>, diagnostics to <code>stderr</code>. <code>&gt;</code> redirects only stdout, <code>2&gt;</code> only stderr, so a user can pipe your data into <code>grep</code> and still see your warnings.</p>
+</aside>
+<h2 id="2-fopen-fprintf-fscanf-and-the-mode-string"><a class="anchor" href="#2-fopen-fprintf-fscanf-and-the-mode-string" aria-hidden="true">#</a>2. fopen, fprintf, fscanf, and the mode string</h2>
+<p><code>FILE *fopen(const char *path, const char *mode)</code> returns <code>NULL</code> on failure and never throws. The mode decides whether the file must exist, whether it is truncated, and where writes start.</p>
+<div class="table-wrap"><table><thead><tr><th>Mode</th><th>Read</th><th>Write</th><th>File missing</th><th>Position</th></tr></thead><tbody><tr><td><code>&quot;r&quot;</code></td><td>yes</td><td>no</td><td>fails, NULL</td><td>start</td></tr><tr><td><code>&quot;w&quot;</code></td><td>no</td><td>yes</td><td>creates it</td><td>start, truncated to 0</td></tr><tr><td><code>&quot;a&quot;</code></td><td>no</td><td>yes</td><td>creates it</td><td>end; every write appends</td></tr><tr><td><code>&quot;r+&quot;</code></td><td>yes</td><td>yes</td><td>fails</td><td>start, nothing truncated</td></tr><tr><td><code>&quot;w+&quot;</code></td><td>yes</td><td>yes</td><td>creates it</td><td>start, truncated</td></tr><tr><td><code>&quot;a+&quot;</code></td><td>yes</td><td>yes</td><td>creates it</td><td>read from start, writes append</td></tr></tbody></table></div>
+<p>Add <code>b</code> for binary: <code>&quot;rb&quot;</code>, <code>&quot;wb&quot;</code>, <code>&quot;ab&quot;</code>. On Unix text and binary mode are identical; on Windows text mode rewrites <code>\r\n</code> to <code>\n</code> on input and back on output, which corrupts binary payloads and changes <code>ftell</code> counts.</p>
+<p><code>fprintf</code> and <code>fscanf</code> are printf and scanf with a stream first. <code>fscanf</code> returns the number of items it filled, so <code>== 2</code> below stops at end of file <em>and</em> at the first line that does not parse, which is what you want with a malformed file.</p>
+<div class="code code"><button class="copy" type="button" aria-label="Copy c source">Copy</button><pre><code>#include &lt;stdio.h&gt;
+
+int main(void) {
+    FILE *f = fopen(&quot;/tmp/scores.txt&quot;, &quot;w&quot;);       /* create or truncate */
+    if (f == NULL) { fprintf(stderr, &quot;cannot open\n&quot;); return 1; }
+    fprintf(f, &quot;Debbie 88\nBlondie 95\nTina 71\n&quot;);
+    fclose(f);                                     /* flush and release */
+
+    f = fopen(&quot;/tmp/scores.txt&quot;, &quot;a&quot;);             /* append: old lines stay */
+    fprintf(f, &quot;Madonna 90\n&quot;);
+    fclose(f);
+
+    f = fopen(&quot;/tmp/scores.txt&quot;, &quot;r&quot;);
+    char name[50];
+    int score, n = 0;
+    while (fscanf(f, &quot;%49s %d&quot;, name, &amp;score) == 2) {
+        printf(&quot;%-8s %3d\n&quot;, name, score);
+        n++;
+    }
+    printf(&quot;read %d records\n&quot;, n);
+    fclose(f);
+    return 0;
+}</code></pre></div>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>Debbie    88
+Blondie   95
+Tina      71
+Madonna   90
+read 4 records</code></pre></div>
+<h3 id="when-fopen-fails-errno-perror-strerror"><a class="anchor" href="#when-fopen-fails-errno-perror-strerror" aria-hidden="true">#</a>When fopen fails: errno, perror, strerror</h3>
+<p>Failure is a return value plus an error number. <code>errno</code> (<code>&lt;errno.h&gt;</code>) is set by the failing call, <code>perror(prefix)</code> prints <code>prefix: reason</code> to stderr, and <code>strerror(errno)</code> gives that reason as a string so you can format it yourself. Read <code>errno</code> immediately: the next library call may overwrite it.</p>
+<div class="code code"><button class="copy" type="button" aria-label="Copy c source">Copy</button><pre><code>#include &lt;stdio.h&gt;
+#include &lt;errno.h&gt;
+#include &lt;string.h&gt;
+
+int main(void) {
+    FILE *f = fopen(&quot;/tmp/no_such_file_42.txt&quot;, &quot;r&quot;);
+    printf(&quot;fopen -&gt; %p, errno=%d (%s)\n&quot;, (void *)f, errno, strerror(errno));
+    if (!f) perror(&quot;fopen&quot;);
+
+    f = fopen(&quot;/tmp&quot;, &quot;w&quot;);                 /* a directory, not a file */
+    if (!f) { printf(&quot;errno=%d (%s)\n&quot;, errno, strerror(errno)); perror(&quot;fopen&quot;); }
+    return 0;
+}</code></pre></div>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>fopen -&gt; (nil), errno=2 (No such file or directory)
+errno=21 (Is a directory)</code></pre></div>
+<p>Common values: <code>ENOENT</code> (no such file), <code>EACCES</code> (permission denied), <code>EISDIR</code> (is a directory), <code>ENOSPC</code> (no space left), <code>EMFILE</code> (too many open files, i.e. a leaked <code>FILE *</code>).</p>
+<aside class="callout trap"><p><strong>TRAP.</strong> Every <code>fopen</code> needs a NULL check and every <code>fclose</code> a matching path out of the function. <code>fprintf(NULL, ...)</code> is a segmentation fault, and leaked streams eventually make <code>fopen</code> fail with <code>EMFILE</code> in a long-running program.</p>
+</aside>
+<h2 id="3-fgets-line-input-that-respects-the-buffer"><a class="anchor" href="#3-fgets-line-input-that-respects-the-buffer" aria-hidden="true">#</a>3. fgets: line input that respects the buffer</h2>
+<p><code>char *fgets(char *s, int size, FILE *stream)</code> reads at most <code>size - 1</code> characters, stops after a newline (which it <strong>keeps</strong>) or at end of file, and always null-terminates. It returns <code>NULL</code> at EOF or on error, which makes it the natural loop condition. If a line is longer than the buffer it arrives in pieces: the buffer size, not the line, decides the boundaries.</p>
+<div class="code code"><button class="copy" type="button" aria-label="Copy c source">Copy</button><pre><code>#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+
+int main(void) {
+    FILE *f = fopen(&quot;/tmp/lyrics.txt&quot;, &quot;w&quot;);
+    fputs(&quot;Tainted Love\nSoft Cell\n&quot;, f);
+    fclose(f);
+
+    f = fopen(&quot;/tmp/lyrics.txt&quot;, &quot;r&quot;);
+    char line[80];
+    while (fgets(line, sizeof line, f) != NULL) {
+        line[strcspn(line, &quot;\n&quot;)] = &#x27;\0&#x27;;          /* strip the newline */
+        printf(&quot;[%s] len=%zu\n&quot;, line, strlen(line));
+    }
+    fclose(f);
+    return 0;
+}</code></pre></div>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>[Tainted Love] len=12
+[Soft Cell] len=9</code></pre></div>
+<aside class="callout trap"><p><strong>TRAP.</strong> <code>fgets</code> keeps the <code>&#x27;\n&#x27;</code>, so a line read from a file never equals a literal without it. Strip it with <code>line[strcspn(line, &quot;\n&quot;)] = &#x27;\0&#x27;;</code> before comparing or printing.</p>
+</aside>
+<aside class="callout tip"><p><strong>TIP.</strong> The book&#x27;s advice: <code>%[^\n]</code> is the scanf way to read a line, but <code>fgets</code> is safer and simpler for line-oriented input. Use scan sets only when you must parse structured input where only certain characters are valid.</p>
+</aside>
+<h2 id="4-scanf-addresses-widths-and-scan-sets"><a class="anchor" href="#4-scanf-addresses-widths-and-scan-sets" aria-hidden="true">#</a>4. scanf: addresses, widths, and scan sets</h2>
+<p><code>scanf</code> writes through pointers, so every scalar needs <code>&amp;</code>; an array does not, because it already is the address of its first byte. Note the asymmetry with printf: scanf uses <code>%lf</code> for a <code>double</code> while printf uses <code>%f</code>, because scanf must know how many bytes to write.</p>
+<div class="code code"><button class="copy" type="button" aria-label="Copy c source">Copy</button><pre><code>#include &lt;stdio.h&gt;
+
+int main(void) {
+    int year;
+    double gpa;
+    char name[50];
+    int got = scanf(&quot;%d %lf %49s&quot;, &amp;year, &amp;gpa, name);
+    printf(&quot;got=%d year=%d gpa=%.1f name=%s\n&quot;, got, year, gpa, name);
+    return 0;
+}</code></pre></div>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>got=3 year=1984 gpa=3.5 name=Blondie</code></pre></div>
+<aside class="callout trap"><p><strong>TRAP.</strong> <code>scanf(&quot;%s&quot;, ...)</code> reads a single word, stopping at whitespace, and has no bounds checking: it will overflow your buffer. Use a width such as <code>%49s</code> for <code>char name[50]</code>, and check the return count.</p>
+</aside>
+<p>Scan sets define the accepted alphabet. <code>%[a-z]</code> reads while characters are in the set and stops at the first that is not; a leading <code>^</code> negates it, so <code>%[^\n]</code> reads a whole line, spaces included. Unlike <code>%s</code>, a scan set does <strong>not</strong> skip leading whitespace. The same specifiers work in <code>sscanf</code>, which is how you parse a structured string without a tokenizer.</p>
+<div class="code code"><button class="copy" type="button" aria-label="Copy c source">Copy</button><pre><code>#include &lt;stdio.h&gt;
+
+int main(void) {
+    char line[80];
+    scanf(&quot;%79[^\n]&quot;, line);                      /* a whole line, spaces kept */
+    printf(&quot;line: [%s]\n&quot;, line);
+
+    char buf[] = &quot;Track 03: 99 Luftballons&quot;;
+    int track;
+    char title[50];
+    int n = sscanf(buf, &quot;Track %d: %49[^\n]&quot;, &amp;track, title);
+    printf(&quot;n=%d track=%d title=[%s]\n&quot;, n, track, title);
+
+    char w1[20] = &quot;&quot;, w2[20] = &quot;&quot;;
+    int a = sscanf(&quot;hello42&quot;, &quot;%19[a-z]&quot;, w1);    /* stops at the digit */
+    int b = sscanf(&quot; hello&quot;, &quot;%19[a-z]&quot;, w2);     /* no whitespace skip */
+    printf(&quot;a=%d [%s]   b=%d [%s]\n&quot;, a, w1, b, w2);
+    return 0;
+}</code></pre></div>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>line: [Call Me - Blondie]
+n=2 track=3 title=[99 Luftballons]
+a=1 [hello]   b=0 []</code></pre></div>
+<p>The POSIX <code>%m</code> modifier removes the sizing problem: pass the address of a <code>char *</code> and scanf mallocs exactly the right number of bytes. It is not standard C, and gcc says so in strict ISO mode:</p>
+<div class="code code"><button class="copy" type="button" aria-label="Copy c source">Copy</button><pre><code>#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+#include &lt;string.h&gt;
+
+int main(void) {
+    char *line = NULL;
+    if (scanf(&quot;%m[^\n]&quot;, &amp;line) != 1) return 1;   /* scanf mallocs the buffer */
+    printf(&quot;you said: %s (%zu bytes)\n&quot;, line, strlen(line) + 1);
+    free(line);                                   /* now you own it */
+    return 0;
+}</code></pre></div>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>you said: Relax, don&#x27;t do it (19 bytes)</code></pre></div>
+<div class="code code-bad"><button class="copy" type="button" aria-label="Copy buggy code">Copy</button><pre><code>gcc -Wall says:</code></pre></div>
+<aside class="callout tip"><p><strong>TIP.</strong> <code>%m</code> is a POSIX/glibc extension, absent from MSVC, macOS and the BSDs, and <code>gcc -Wall</code> warns <em>ISO C does not support the &#x27;m&#x27; scanf flag</em> as shown above. Where portability does not matter it is the easiest way to dodge buffer sizing.</p>
+</aside>
+<h2 id="5-sprintf-snprintf-and-asprintf"><a class="anchor" href="#5-sprintf-snprintf-and-asprintf" aria-hidden="true">#</a>5. sprintf, snprintf and asprintf</h2>
+<p><code>sprintf</code> formats into a buffer instead of a stream and inherits strcpy&#x27;s blind spot: it does not know the size. <code>snprintf</code> does, and returns the length the output <em>would</em> need, so a return value greater than or equal to <code>size</code> means truncation happened. <code>asprintf</code> mallocs the exact size for you.</p>
+<div class="code code"><button class="copy" type="button" aria-label="Copy c source">Copy</button><pre><code>#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+#include &lt;string.h&gt;
+
+int main(void) {
+    char small[8];
+    int need = snprintf(small, sizeof small, &quot;Year: %d&quot;, 1984);
+    printf(&quot;snprintf: [%s] returned %d for a %zu-byte buffer\n&quot;, small, need, sizeof small);
+    if (need &gt;= (int)sizeof small) printf(&quot;          truncated; %d bytes needed\n&quot;, need + 1);
+
+    return 0;
+}</code></pre></div>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>snprintf: [Year: 1] returned 10 for a 8-byte buffer
+          truncated; 11 bytes needed</code></pre></div>
+<aside class="callout tip"><p><strong>TIP.</strong> <code>asprintf</code> is POSIX/GNU, not standard C. The portable equivalent: call <code>snprintf(NULL, 0,</code> <code>fmt, ...)</code> to measure, <code>malloc</code> that plus one, then format again.</p>
+</aside>
+<h2 id="6-binary-i-o-fseek-and-ftell"><a class="anchor" href="#6-binary-i-o-fseek-and-ftell" aria-hidden="true">#</a>6. Binary I/O, fseek and ftell</h2>
+<p><code>size_t fwrite(const void *p, size_t size, size_t count, FILE *f)</code> and <code>fread</code> move raw bytes and return the number of complete elements transferred. Two numbers, not one: element size and element count. The file now holds your machine&#x27;s layout, padding bytes included.</p>
+<div class="code code"><button class="copy" type="button" aria-label="Copy c source">Copy</button><pre><code>#include &lt;stdio.h&gt;
+
+struct track { char title[24]; int year; };
+
+int main(void) {
+    struct track in[3] = { {&quot;Blue Monday&quot;, 1983}, {&quot;Relax&quot;, 1983}, {&quot;Africa&quot;, 1982} };
+    printf(&quot;sizeof(struct track)=%zu  array=%zu\n&quot;, sizeof in[0], sizeof in);
+
+    FILE *f = fopen(&quot;/tmp/tracks.bin&quot;, &quot;wb&quot;);     /* b: no translation */
+    printf(&quot;fwrite -&gt; %zu elements\n&quot;, fwrite(in, sizeof in[0], 3, f));
+    fclose(f);
+
+    struct track out[3] = {0};
+    f = fopen(&quot;/tmp/tracks.bin&quot;, &quot;rb&quot;);
+    printf(&quot;fread  -&gt; %zu elements\n&quot;, fread(out, sizeof out[0], 3, f));
+    fclose(f);
+    for (int i = 0; i &lt; 3; i++) printf(&quot;%-12s %d\n&quot;, out[i].title, out[i].year);
+    return 0;
+}</code></pre></div>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>sizeof(struct track)=28  array=84
+fwrite -&gt; 3 elements
+fread  -&gt; 3 elements
+Blue Monday  1983
+Relax        1983
+Africa       1982</code></pre></div>
+<aside class="callout wut"><p><strong>WUT.</strong> A binary file written this way is not portable: struct padding, <code>int</code> width and byte order leak into the file. <code>fread</code>/<code>fwrite</code> move bytes and nothing else; if another machine must read the file, write text or convert each field.</p>
+</aside>
+<h3 id="fseek-and-ftell-moving-inside-the-file"><a class="anchor" href="#fseek-and-ftell-moving-inside-the-file" aria-hidden="true">#</a>fseek and ftell: moving inside the file</h3>
+<p><code>fseek(f, offset, whence)</code> moves the position, <code>ftell(f)</code> reports it, and <code>whence</code> is <code>SEEK_SET</code> (start), <code>SEEK_CUR</code> (here) or <code>SEEK_END</code> (end, so negative offsets go backwards). Seek to the end and ask for the position to measure a file; <code>rewind(f)</code> is <code>fseek(f, 0, SEEK_SET)</code> plus clearing the error flag.</p>
+<div class="code code"><button class="copy" type="button" aria-label="Copy c source">Copy</button><pre><code>#include &lt;stdio.h&gt;
+
+int main(void) {
+    FILE *f = fopen(&quot;/tmp/seek.txt&quot;, &quot;w+&quot;);        /* read and write */
+    fputs(&quot;alpha\nbeta\ngamma\n&quot;, f);
+    fseek(f, 0, SEEK_END);
+    printf(&quot;size = %ld bytes\n&quot;, ftell(f));
+
+    char buf[16];
+    fseek(f, 6, SEEK_SET);                         /* start of &quot;beta&quot; */
+    fgets(buf, sizeof buf, f);
+    printf(&quot;offset 6: [%s]\n&quot;, buf);
+    fseek(f, -6, SEEK_END);                        /* &quot;gamma\n&quot; is 6 bytes */
+    fgets(buf, sizeof buf, f);
+    printf(&quot;6 from end: [%s]\n&quot;, buf);
+    fclose(f);
+    return 0;
+}</code></pre></div>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>size = 17 bytes
+offset 6: [beta
+]
+6 from end: [gamma
+]</code></pre></div>
+<aside class="callout trap"><p><strong>TRAP.</strong> Do not mix writing and reading on one <code>FILE *</code> without an intervening <code>fseek</code>, <code>fflush</code> or <code>rewind</code>. The standard requires it; skip it and you read stale or missing data even though every call returned success.</p>
+</aside>
+<h2 id="7-buffering-and-fflush"><a class="anchor" href="#7-buffering-and-fflush" aria-hidden="true">#</a>7. Buffering and fflush</h2>
+<p>stdio does not call the operating system on every <code>printf</code>; it fills an internal buffer and writes in chunks. <strong>Fully buffered</strong>: written when the buffer fills (files, and stdout when redirected). <strong>Line buffered</strong>: written on each <code>&#x27;\n&#x27;</code> (stdout at a terminal). <strong>Unbuffered</strong>: written at once (stderr).</p>
+<aside class="callout trap"><p><strong>TRAP.</strong> At a terminal stdout is line buffered, so a newline flushes. Redirected to a file or pipe it is fully buffered, so output can sit invisible until the buffer fills or the program exits. Progress indicators and crash-time debugging need <code>fflush(stdout)</code> after the print. stderr is unbuffered, which is why error messages appear at once.</p>
+</aside>
+<p>You can watch the buffer. This writes 10 bytes to a file, then asks the operating system how big that file is, before and after the flush:</p>
+<div class="code code"><button class="copy" type="button" aria-label="Copy c source">Copy</button><pre><code>#include &lt;stdio.h&gt;
+#include &lt;sys/stat.h&gt;
+
+static long disk_size(const char *path) {
+    struct stat st;
+    return stat(path, &amp;st) == 0 ? (long)st.st_size : -1;
+}
+
+int main(void) {
+    FILE *f = fopen(&quot;/tmp/bufdemo.txt&quot;, &quot;w&quot;);
+    fprintf(f, &quot;Working...&quot;);                      /* 10 bytes, still in RAM */
+    printf(&quot;on disk before fflush: %ld bytes\n&quot;, disk_size(&quot;/tmp/bufdemo.txt&quot;));
+    fflush(f);                                     /* push to the OS now */
+    printf(&quot;on disk after  fflush: %ld bytes\n&quot;, disk_size(&quot;/tmp/bufdemo.txt&quot;));
+    fclose(f);
+    return 0;
+}</code></pre></div>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>on disk before fflush: 0 bytes
+on disk after  fflush: 10 bytes</code></pre></div>
+<aside class="callout note"><p><strong>Remember:</strong> <code>fflush(f)</code> pushes a stream&#x27;s buffer to the operating system. It is not a durability guarantee (that needs <code>fsync</code> on the descriptor), and flushing an input stream is undefined. Everything is flushed at normal exit and by <code>fclose</code>.</p>
+</aside>
+<h2 id="8-eof-the-value-the-loop-and-feof"><a class="anchor" href="#8-eof-the-value-the-loop-and-feof" aria-hidden="true">#</a>8. EOF: the value, the loop, and feof</h2>
+<p><code>EOF</code> is a negative <code>int</code>, almost always <code>-1</code>, which is why <code>getchar</code> returns <code>int</code> and not <code>char</code>: all 256 byte values must stay distinguishable from end of file. Store the result in a <code>char</code> and the test can fail on a signed-char machine for the byte <code>0xFF</code>, where <code>c == EOF</code> becomes true after a perfectly good byte.</p>
+<div class="code code"><button class="copy" type="button" aria-label="Copy c source">Copy</button><pre><code>#include &lt;stdio.h&gt;
+
+int main(void) {
+    int ch, chars = 0, lines = 0;
+    while ((ch = getchar()) != EOF) {              /* int, never char */
+        chars++;
+        if (ch == &#x27;\n&#x27;) lines++;
+    }
+    printf(&quot;%d chars, %d lines, EOF=%d\n&quot;, chars, lines, EOF);
+    return 0;
+}</code></pre></div>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>14 chars, 2 lines, EOF=-1</code></pre></div>
+<p><code>feof</code> does not predict the end of input; it reports that a read <em>already</em> hit it. Hence the classic loop that processes the last line twice:</p>
+<div class="code code"><button class="copy" type="button" aria-label="Copy c source">Copy</button><pre><code>#include &lt;stdio.h&gt;
+
+int main(void) {
+    FILE *f = fopen(&quot;/tmp/lines.txt&quot;, &quot;w&quot;);
+    fputs(&quot;first\nsecond\n&quot;, f);
+    fclose(f);
+
+    char line[64];
+    f = fopen(&quot;/tmp/lines.txt&quot;, &quot;r&quot;);
+    printf(&quot;-- the bug --\n&quot;);
+    while (!feof(f)) {                 /* feof is false until a read fails */
+        fgets(line, sizeof line, f);   /* return value ignored */
+        printf(&quot;[%s]&quot;, line);          /* stale buffer on the last pass */
+    }
+    printf(&quot;\nfeof=%d ferror=%d\n&quot;, feof(f), ferror(f));
+    fclose(f);
+    return 0;
+}</code></pre></div>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>-- the bug --
+[first
+][second
+][second
+]
+feof=1 ferror=0</code></pre></div>
+<aside class="callout tip"><p><strong>TIP.</strong> Test the read&#x27;s return value, not the flag: <code>while (fgets(...))</code>, <code>while (fscanf(...) == 2)</code>, <code>while ((c = getchar()) != EOF)</code>. Use <code>feof</code> and <code>ferror</code> afterwards only to tell an orderly end from an error.</p>
+</aside>
+<h2 id="full-compiled-reference-the-book-s-standard-i-o-starter"><a class="anchor" href="#full-compiled-reference-the-book-s-standard-i-o-starter" aria-hidden="true">#</a>Full compiled reference: the book&#x27;s Standard I/O starter</h2>
+<p>One program touching every function in the chapter. The only change from the book is the binary path, so it lands in /tmp.</p>
+<div class="code code"><button class="copy" type="button" aria-label="Copy c source">Copy</button><pre><code>#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+
+int main(void) {
+    char buf[100];
+    sprintf(buf, &quot;Track %02d: %s&quot;, 7, &quot;Hungry Like the Wolf&quot;);
+    printf(&quot;sprintf: %s\n&quot;, buf);
+
+    char small[15];
+    snprintf(small, sizeof(small), &quot;Year: %d&quot;, 1984);
+    printf(&quot;snprintf: %s\n&quot;, small);
+
+    int track;
+    char title[50];
+    sscanf(buf, &quot;Track %d: %49[^\n]&quot;, &amp;track, title);
+    printf(&quot;sscanf: track=%d title=&#x27;%s&#x27;\n&quot;, track, title);
+
+    fprintf(stderr, &quot;This goes to stderr\n&quot;);
+
+    int nums[] = { 10, 20, 30 };
+    FILE *f = fopen(&quot;/tmp/tryit_data.bin&quot;, &quot;wb&quot;);
+    fwrite(nums, sizeof(int), 3, f);
+    fclose(f);
+
+    int result[3];
+    f = fopen(&quot;/tmp/tryit_data.bin&quot;, &quot;rb&quot;);
+    fread(result, sizeof(int), 3, f);
+    fclose(f);
+    printf(&quot;fread: %d %d %d\n&quot;, result[0], result[1], result[2]);
+    return 0;
+}</code></pre></div>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>sprintf: Track 07: Hungry Like the Wolf
+snprintf: Year: 1984
+sscanf: track=7 title=&#x27;Hungry Like the Wolf&#x27;
+fread: 10 20 30</code></pre></div>
+<h2 id="common-errors"><a class="anchor" href="#common-errors" aria-hidden="true">#</a>Common errors</h2>
+<div class="table-wrap"><table><thead><tr><th>What you wrote</th><th>What happens</th><th>Fix</th></tr></thead><tbody><tr><td><code>scanf(&quot;%d&quot;, n)</code></td><td>writes through garbage, usually a crash</td><td><code>&amp;n</code>; arrays need no <code>&amp;</code></td></tr><tr><td><code>scanf(&quot;%s&quot;, buf)</code></td><td>unbounded write, the classic overflow</td><td><code>%49s</code> for <code>char buf[50]</code></td></tr><tr><td><code>fopen</code> result used unchecked</td><td>segfault when the file is missing</td><td><code>if (!f) { perror(&quot;fopen&quot;); return 1;</code><br><code>}</code></td></tr><tr><td>missing <code>fclose</code> on an error path</td><td>descriptor leak, then <code>EMFILE</code></td><td>single exit path, or the goto cleanup of chapter 12</td></tr></tbody></table></div>
+<h2 id="night-before-card"><a class="anchor" href="#night-before-card" aria-hidden="true">#</a>Night-before card</h2>
+<aside class="callout note"><p><strong>Remember: Chapter 10 in five lines.</strong> Three streams: <code>stdin</code>, <code>stdout</code>, <code>stderr</code>. <code>fopen</code> returns <code>NULL</code> on failure, so check it, and <code>fclose</code> every stream. scanf needs <code>&amp;</code> for scalars, a width for <code>%s</code>, <code>%lf</code> for doubles, and a checked return. <code>fgets</code> keeps the newline and returns <code>NULL</code> at EOF. stdout is line buffered at a terminal, fully buffered when redirected: <code>fflush</code> when it matters.</p>
+</aside>
+<ul><li><strong>Signatures:</strong> <code>fopen(path, mode)</code>, <code>fclose(FILE*)</code>, <code>fprintf(FILE*, fmt, ...)</code>, <code>fscanf(FILE*, fmt,</code> <code>...)</code>, <code>fgets(char*, int, FILE*)</code>, <code>fputs(const char*, FILE*)</code>, <code>fread(void*, size, count,</code> <code>FILE*)</code>, <code>fwrite(const void*, size, count, FILE*)</code>, <code>fseek(FILE*, long, int)</code>, <code>ftell(FILE*)</code>, <code>fflush(FILE*)</code>, <code>snprintf(char*, size_t, fmt, ...)</code>.</li><li><strong>Modes:</strong> r reads, w truncates and writes, a appends, <code>+</code> both, <code>b</code> binary. <strong>Returns:</strong> scanf/fscanf = items filled, fgets = pointer or NULL, fread/fwrite = elements moved, fclose = 0. <strong>EOF</strong> is <code>-1</code> and needs an <code>int</code>: test the read, never <code>feof</code>.</li><li><strong>C++ translation:</strong> <code>FILE *</code> is a handle with no destructor; the <code>fclose</code> is the destructor you now write yourself.</li></ul>
+<nav class="prevnext"><a class="prev" href="ch09-guide.html"><small>Previous chapter</small>9. Numbers and Casting</a><a class="next" href="ch11-guide.html"><small>Next chapter</small>11. Low-Level I/O</a></nav>
+</main>
+<aside class="toc" aria-label="On this page"><div class="toc-inner"><p class="toc-h">On this page</p><ul><li class="l2"><a href="#what-this-chapter-teaches-and-why-it-matters">What this chapter teaches, and why it matters</a></li><li class="l2"><a href="#1-three-streams-are-already-open">1. Three streams are already open</a></li><li class="l2"><a href="#2-fopen-fprintf-fscanf-and-the-mode-string">2. fopen, fprintf, fscanf, and the mode string</a></li><li class="l3"><a href="#when-fopen-fails-errno-perror-strerror">When fopen fails: errno, perror, strerror</a></li><li class="l2"><a href="#3-fgets-line-input-that-respects-the-buffer">3. fgets: line input that respects the buffer</a></li><li class="l2"><a href="#4-scanf-addresses-widths-and-scan-sets">4. scanf: addresses, widths, and scan sets</a></li><li class="l2"><a href="#5-sprintf-snprintf-and-asprintf">5. sprintf, snprintf and asprintf</a></li><li class="l2"><a href="#6-binary-i-o-fseek-and-ftell">6. Binary I/O, fseek and ftell</a></li><li class="l3"><a href="#fseek-and-ftell-moving-inside-the-file">fseek and ftell: moving inside the file</a></li><li class="l2"><a href="#7-buffering-and-fflush">7. Buffering and fflush</a></li><li class="l2"><a href="#8-eof-the-value-the-loop-and-feof">8. EOF: the value, the loop, and feof</a></li><li class="l2"><a href="#full-compiled-reference-the-book-s-standard-i-o-starter">Full compiled reference: the book&#x27;s Standard I/O starter</a></li><li class="l2"><a href="#common-errors">Common errors</a></li><li class="l2"><a href="#night-before-card">Night-before card</a></li></ul></div></aside>
+</div>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

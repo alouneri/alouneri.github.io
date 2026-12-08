@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Answer Key 08: Allocating Memory · C Course Library</title>
+<link rel="stylesheet" href="assets/style.css">
+
+</head>
+<body>
+<header class="topbar">
+  <button class="menu-btn" type="button" aria-controls="sidebar" aria-expanded="false" aria-label="Open course menu">&#9776;</button>
+  <a class="brand" href="index.html"><span class="logo">C</span> Course Library</a>
+  <div class="search"><input id="q" type="search" placeholder="Search the course…" autocomplete="off" aria-label="Search the course"><div id="results" class="results" hidden></div></div>
+</header>
+<div class="layout has-toc">
+<nav class="sidebar" id="sidebar" aria-label="Course"><ul><li><a href="index.html">Home</a></li><li><a href="profile.html">Course profile</a></li><li class="ch"><span class="chn">1</span><div><span class="cht">Introduction</span><span class="chlinks"><a href="ch01-guide.html">Guide</a><a href="ch01-practice.html">Practice</a><a href="ch01-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">2</span><div><span class="cht">Variables</span><span class="chlinks"><a href="ch02-guide.html">Guide</a><a href="ch02-practice.html">Practice</a><a href="ch02-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">3</span><div><span class="cht">Strings</span><span class="chlinks"><a href="ch03-guide.html">Guide</a><a href="ch03-practice.html">Practice</a><a href="ch03-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">4</span><div><span class="cht">Expressions</span><span class="chlinks"><a href="ch04-guide.html">Guide</a><a href="ch04-practice.html">Practice</a><a href="ch04-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">5</span><div><span class="cht">Control Flow</span><span class="chlinks"><a href="ch05-guide.html">Guide</a><a href="ch05-practice.html">Practice</a><a href="ch05-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">6</span><div><span class="cht">Pointers</span><span class="chlinks"><a href="ch06-guide.html">Guide</a><a href="ch06-practice.html">Practice</a><a href="ch06-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">7</span><div><span class="cht">Functions</span><span class="chlinks"><a href="ch07-guide.html">Guide</a><a href="ch07-practice.html">Practice</a><a href="ch07-answers.html">Key</a></span></div></li><li class="ch open"><span class="chn">8</span><div><span class="cht">Allocating Memory</span><span class="chlinks"><a href="ch08-guide.html">Guide</a><a href="ch08-practice.html">Practice</a><a href="ch08-answers.html" aria-current=page>Key</a></span></div></li><li class="ch"><span class="chn">9</span><div><span class="cht">Numbers and Casting</span><span class="chlinks"><a href="ch09-guide.html">Guide</a><a href="ch09-practice.html">Practice</a><a href="ch09-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">10</span><div><span class="cht">Standard I/O</span><span class="chlinks"><a href="ch10-guide.html">Guide</a><a href="ch10-practice.html">Practice</a><a href="ch10-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">11</span><div><span class="cht">Low-Level I/O</span><span class="chlinks"><a href="ch11-guide.html">Guide</a><a href="ch11-practice.html">Practice</a><a href="ch11-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">12</span><div><span class="cht">Odds and Ends</span><span class="chlinks"><a href="ch12-guide.html">Guide</a><a href="ch12-practice.html">Practice</a><a href="ch12-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">A</span><div><span class="cht">Macros (Appendix A)</span><span class="chlinks"><a href="ch13-guide.html">Guide</a><a href="ch13-practice.html">Practice</a><a href="ch13-answers.html">Key</a></span></div></li></ul></nav>
+<main id="main">
+<header class="doc-head"><p class="kicker">Chapter 8 · Answer key</p><h1>Answer Key 08: Allocating Memory</h1><p class="subtitle">C for C++ Programmers · Chapter 8 · worked answers, traces and sanitizer reports</p><div class="doc-actions"><nav class="tabs" aria-label="Chapter materials"><a href="ch08-guide.html">Guide</a><a href="ch08-practice.html">Practice set</a><a href="ch08-answers.html" aria-current=page>Answer key</a></nav><a class="pdf-link" href="pdf/PS_C08_Allocating_Memory_Key.pdf" download>Download PDF</a></div></header>
+<p>Every answer was produced by compiling with <code>gcc -std=c11 -Wall -Wextra</code> and running the program. The bug problems quote the diagnostics and sanitizer reports actually observed (valgrind is not installed here).</p>
+<h2 id="answers"><a class="anchor" href="#answers" aria-hidden="true">#</a>Answers</h2>
+<h4 id="problem-1"><a class="anchor" href="#problem-1" aria-hidden="true">#</a>Problem 1: Two sizeofs and a pointer that is not an array <span class="meta">Level 1 · What does this print?</span></h4>
+<h4 id="answer"><a class="anchor" href="#answer" aria-hidden="true">#</a>Answer</h4>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>8 4
+5 15 20
+2
+released</code></pre></div>
+<p><code>8 4</code>, <code>5 15 20</code>, <code>2</code>, <code>released</code>. <code>sizeof p</code> is the size of the pointer object (8 bytes here), <code>sizeof *p</code> is the size of the <code>int</code> it points at (4 bytes), so their quotient is 2. It has nothing to do with the four elements that were requested from <code>malloc</code>.</p>
+<h4 id="trace"><a class="anchor" href="#trace" aria-hidden="true">#</a>Trace</h4>
+<div class="table-wrap"><table><thead><tr><th>Step</th><th>What happens</th><th>Value / effect</th></tr></thead><tbody><tr><td>1</td><td><code>malloc(4 * sizeof *p)</code></td><td>asks for 4 x 4 = 16 bytes on the heap; <code>p</code> holds the block&#x27;s address</td></tr><tr><td>2</td><td>fill loop</td><td><code>p[0]=5, p[1]=10, p[2]=15, p[3]=20</code></td></tr><tr><td>3</td><td><code>sizeof p</code></td><td>8: the size of a pointer object, not the size of the block</td></tr><tr><td>4</td><td><code>sizeof *p</code></td><td>4: the size of one <code>int</code></td></tr><tr><td>5</td><td>first <code>printf</code></td><td><code>8 4</code></td></tr><tr><td>6</td><td><code>p[0] p[2] *(p+3)</code></td><td><code>5 15 20</code>; <code>*(p+3)</code> is the same object as <code>p[3]</code></td></tr><tr><td>7</td><td><code>whole / one</code></td><td>8 / 4 = 2, printed as <code>2</code></td></tr><tr><td>8</td><td><code>free(p); p = NULL;</code></td><td>block released, then the pointer is cleared: <code>released</code></td></tr></tbody></table></div>
+<h4 id="why"><a class="anchor" href="#why" aria-hidden="true">#</a>Why</h4>
+<p><code>sizeof</code> answers a question about a type, not about an allocation. <code>p</code> has type <code>int *</code>, so <code>sizeof p</code> is the size of a pointer, and it would be the same 8 whether the block held 4 ints or 4000. <code>sizeof *p</code> is the size of the pointed-to type, which is why it is the right operand of the multiplication in <code>malloc(4 * sizeof</code> <code>*p)</code>: the expression stays correct if the element type is later changed from <code>int</code> to <code>double</code> or to a struct. The count of elements is not stored in the block, so <code>sizeof p / sizeof *p</code> cannot recover it. That is why every function that receives a heap array also receives its length as a separate parameter. Clearing <code>p</code> after <code>free</code> costs nothing and makes a later <code>free(p)</code> a harmless <code>free(NULL)</code>.</p>
+<h4 id="common-wrong-answer"><a class="anchor" href="#common-wrong-answer" aria-hidden="true">#</a>Common wrong answer</h4>
+<aside class="callout trap"><p><strong>TRAP.</strong> <code>8 4 / 5 15 20 / 4 / released</code>, from believing that <code>sizeof p</code> reports the block and that dividing by <code>sizeof *p</code> recovers the element count. Others answer <code>16 4</code> for the first line (the block size), or <code>4 4</code> from assuming 32-bit pointers. A common last line is <code>held</code>, from the belief that <code>free</code> sets the caller&#x27;s pointer to <code>NULL</code>; it cannot, because it receives a copy of the address.</p>
+</aside>
+<h4 id="problem-2"><a class="anchor" href="#problem-2" aria-hidden="true">#</a>Problem 2: What the allocator is asked for, and what comes back zeroed <span class="meta">Level 2 · Calculation</span></h4>
+<h4 id="answer-2"><a class="anchor" href="#answer-2" aria-hidden="true">#</a>Answer</h4>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>int block:    24 bytes
+double block: 40 bytes, b[0]=0 b[4]=0
+point block:  48 bytes
+total:        112 bytes
+sizeof a=8  sizeof *a=4</code></pre></div>
+<p>(a) 24, 40 and 48 bytes, 112 in total. (b) exactly 40 bytes: the whole <code>calloc(5, sizeof *b)</code> block. <code>malloc</code> guarantees nothing about the contents. (c) <code>sizeof a</code> is 8, the size of the pointer; <code>sizeof *a</code> is 4, the size of one <code>int</code>.</p>
+<h4 id="trace-2"><a class="anchor" href="#trace-2" aria-hidden="true">#</a>Trace</h4>
+<div class="table-wrap"><table><thead><tr><th>Step</th><th>What happens</th><th>Value / effect</th></tr></thead><tbody><tr><td>1</td><td><code>sizeof *a</code></td><td>4 (<code>int</code>), so <code>malloc(6 * sizeof *a)</code> asks for 24 bytes</td></tr><tr><td>2</td><td><code>sizeof *b</code></td><td>8 (<code>double</code>), so <code>calloc(5, sizeof *b)</code> asks for 40 bytes</td></tr><tr><td>3</td><td><code>sizeof *c</code></td><td>16 (<code>struct Point</code> is two doubles), so <code>malloc(3 * sizeof *c)</code> asks for 48 bytes</td></tr><tr><td>4</td><td>total</td><td>24 + 40 + 48 = 112 bytes</td></tr><tr><td>5</td><td><code>calloc</code> returns</td><td>all 40 bytes are zero, so <code>b[0]</code> and <code>b[4]</code> print <code>0</code></td></tr><tr><td>6</td><td><code>c[2].y = 1.5</code></td><td>writes 8 bytes; the other 40 bytes of that block stay indeterminate and are never read</td></tr><tr><td>7</td><td>last <code>printf</code></td><td><code>sizeof a=8 sizeof *a=4</code></td></tr></tbody></table></div>
+<h4 id="why-2"><a class="anchor" href="#why-2" aria-hidden="true">#</a>Why</h4>
+<p><code>calloc(count, size)</code> multiplies the two arguments, checks the product for overflow, and hands back memory that has been set to all bits zero. That is a real guarantee: <code>0</code> for every integer, <code>0.0</code> for every floating-point value, and a null pointer for every pointer, on every conforming implementation. <code>malloc</code> makes no such promise; its bytes have indeterminate values, so reading one before writing it is undefined behaviour even though it usually looks like zero on a fresh page. The struct is the place where <code>sizeof *p</code> pays off: the allocation is written in terms of the element type, so <code>sizeof *c</code> is the whole 16-byte struct and the compiler works out any padding for you.</p>
+<h4 id="common-wrong-answer-2"><a class="anchor" href="#common-wrong-answer-2" aria-hidden="true">#</a>Common wrong answer</h4>
+<aside class="callout trap"><p><strong>TRAP.</strong> <code>All 112 bytes are zero, because fresh memory is zero.</code> Only the <code>calloc</code> block carries that guarantee. Another frequent answer is 96 bytes, from counting the struct as 8 bytes (one double) instead of 16. Some write <code>calloc(5, sizeof *b)</code> as 5 bytes, confusing the count with the element size, or say <code>sizeof a=4</code> because <code>a</code> points at <code>int</code>: the pointer&#x27;s own size does not depend on what it points at.</p>
+</aside>
+<h4 id="problem-3"><a class="anchor" href="#problem-3" aria-hidden="true">#</a>Problem 3: One free too many, with a read in between <span class="meta">Level 3 · Where is the bug?</span></h4>
+<h4 id="answer-3"><a class="anchor" href="#answer-3" aria-hidden="true">#</a>Answer</h4>
+<p>First a use-after-free: <code>scores[3]</code> is read after <code>free(scores)</code>. Then a double free: the same block is passed to <code>free</code> a second time. Under <code>-fsanitize=address</code> the run stops at the read, with <code>heap-use-</code> <code>after-free</code>; delete that line and the next run stops at the second free with <code>attempting double-free</code>. A plain build aborts inside the second <code>free</code> with <code>free(): double free detected in tcache 2</code> on stderr and exit status 134; stdout is buffered, so nothing reaches the screen first.</p>
+<p><strong>Observed compiler output</strong> (gcc -std=c11 -Wall -Wextra):</p>
+<div class="code code-bad"><button class="copy" type="button" aria-label="Copy buggy code">Copy</button><pre><code>t.c: In function ‘main’:
+t.c:12:5: warning: pointer ‘scores’ used after ‘free’ [-Wuse-after-free]
+t.c:11:34: warning: pointer ‘scores’ used after ‘free’ [-Wuse-after-free]</code></pre></div>
+<p><strong>AddressSanitizer, run 1</strong> (selected lines of the report):</p>
+<div class="code code-bad"><button class="copy" type="button" aria-label="Copy buggy code">Copy</button><pre><code>==pid==ERROR: AddressSanitizer: heap-use-after-free on address 0x60200000001c at pc
+0x558976128490 bp 0x7fd837f09730 sp 0x7fd837f09728
+READ of size 4 at 0x60200000001c thread T0
+    #0 0x55897612848f in main t.c:11
+freed by thread T0 here:
+    #1 0x558976128408 in main t.c:10
+    #1 0x55897612820f in main t.c:5
+SUMMARY: AddressSanitizer: heap-use-after-free t.c:11 in main
+==pid==ABORTING</code></pre></div>
+<p><strong>AddressSanitizer, run 2</strong> (the <code>printf(&quot;again ...&quot;)</code> line deleted, so the second <code>free</code> is reached):</p>
+<div class="code code-bad"><button class="copy" type="button" aria-label="Copy buggy code">Copy</button><pre><code>==pid==ERROR: AddressSanitizer: attempting double-free on 0x602000000010 in thread T0:
+    #1 0x55ed403b9414 in main t.c:11
+freed by thread T0 here:
+    #1 0x55ed403b9408 in main t.c:10
+    #1 0x55ed403b920f in main t.c:5
+SUMMARY: AddressSanitizer: double-free
+../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:52 in __interceptor_free
+==pid==ABORTING</code></pre></div>
+<h4 id="trace-3"><a class="anchor" href="#trace-3" aria-hidden="true">#</a>Trace</h4>
+<div class="table-wrap"><table><thead><tr><th>Step</th><th>What happens</th><th>Value / effect</th></tr></thead><tbody><tr><td>1</td><td><code>malloc(4 * sizeof *scores)</code></td><td>16-byte block, <code>scores</code> owns it</td></tr><tr><td>2</td><td>fill loop</td><td><code>60 65 70 75</code></td></tr><tr><td>3</td><td>first <code>printf</code></td><td><code>best = 75</code>, block still alive</td></tr><tr><td>4</td><td><code>free(scores)</code></td><td>block returned to the allocator; <code>scores</code> keeps the old address, so it dangles</td></tr><tr><td>5</td><td>second <code>printf</code></td><td>reads the freed block: use-after-free. Run with unbuffered stdout, this build printed <code>-366419463</code>, not 75</td></tr><tr><td>6</td><td><code>free(scores)</code> again</td><td>the allocator sees a block that is already free: double free, abort</td></tr></tbody></table></div>
+<h4 id="why-3"><a class="anchor" href="#why-3" aria-hidden="true">#</a>Why</h4>
+<p><code>free</code> releases the block but cannot change the caller&#x27;s pointer, because it receives a copy of the address. The pointer keeps pointing at memory that no longer belongs to you: that is what &quot;dangling&quot; means. Reading through it is undefined behaviour: the old value may survive, the bytes may be reused, or they may be overwritten by the allocator, and this run printed rubbish. Freeing it again is a second, independent error, which glibc and AddressSanitizer both detect. The fix is to free once, then write <code>scores = NULL;</code> so that a later <code>free</code> is a legal <code>free(NULL)</code> and a later read faults immediately instead of returning rubbish.</p>
+<h4 id="common-wrong-answer-3"><a class="anchor" href="#common-wrong-answer-3" aria-hidden="true">#</a>Common wrong answer</h4>
+<aside class="callout trap"><p><strong>TRAP.</strong> <code>It prints best = 75 and again = 75 and exits normally</code>, which is what happens when the freed bytes have not been reused yet; the double free then aborts, and with buffered stdout the first line is lost as well. Others say <code>the sanitizer reports the double free first</code>: it never gets there, because the read aborts the process earlier. A third classic is <code>free sets scores to NULL, so the</code> <code>second free is safe</code>; if that were true the program would work, and it does not.</p>
+</aside>
+<h4 id="problem-4"><a class="anchor" href="#problem-4" aria-hidden="true">#</a>Problem 4: The block nobody owns <span class="meta">Level 4 · Where is the bug?</span></h4>
+<h4 id="answer-4"><a class="anchor" href="#answer-4" aria-hidden="true">#</a>Answer</h4>
+<p>(1) <code>spare</code> is allocated and never freed: 16 bytes are still owned by the program at exit. (2) Inside <code>push</code>, <code>p = realloc(p, ...)</code> overwrites the only pointer to the block. When <code>realloc</code> fails it returns <code>NULL</code> and leaves the original block allocated, so the block becomes unreachable and the caller cannot free it either. Fix: keep the result in a temporary, test it, and only then assign: <code>int *tmp = realloc(p, (n + 1) *</code> <code>sizeof *p); if (tmp == NULL) { free(p); return NULL; } p = tmp;</code>.</p>
+<p><strong>LeakSanitizer, as written</strong> (<code>-fsanitize=address</code>, selected lines):</p>
+<div class="code code-bad"><button class="copy" type="button" aria-label="Copy buggy code">Copy</button><pre><code>==pid==ERROR: LeakSanitizer: detected memory leaks
+Direct leak of 16 byte(s) in 1 object(s) allocated from:
+    #1 0x5602b650d389 in main t.c:20
+SUMMARY: AddressSanitizer: 16 byte(s) leaked in 1 allocation(s).</code></pre></div>
+<p><strong>The latent defect, forced</strong>: the same <code>push</code> called with a size the allocator refuses, so <code>realloc</code> returns <code>NULL</code>:</p>
+<div class="code code"><button class="copy" type="button" aria-label="Copy c source">Copy</button><pre><code>    stack = push(stack, ((size_t)1 &lt;&lt; 58), 40);</code></pre></div>
+<div class="code code-bad"><button class="copy" type="button" aria-label="Copy buggy code">Copy</button><pre><code>==pid==WARNING: AddressSanitizer failed to allocate 0x1000000000000004 bytes
+==pid==ERROR: LeakSanitizer: detected memory leaks
+Direct leak of 12 byte(s) in 1 object(s) allocated from:
+    #1 0x55c14bbdc274 in main t.c:13
+SUMMARY: AddressSanitizer: 12 byte(s) leaked in 1 allocation(s).</code></pre></div>
+<h4 id="trace-4"><a class="anchor" href="#trace-4" aria-hidden="true">#</a>Trace</h4>
+<div class="table-wrap"><table><thead><tr><th>Step</th><th>What happens</th><th>Value / effect</th></tr></thead><tbody><tr><td>1</td><td><code>malloc(3 * sizeof *stack)</code></td><td>12-byte block, <code>stack</code> is the only owner</td></tr><tr><td>2</td><td><code>push(stack, 3, 40)</code></td><td><code>realloc</code> to 4 ints (16 bytes); on success it frees the old block and may move the data</td></tr><tr><td>3</td><td>inside <code>push</code></td><td>the new address is written into <code>p</code>, the only pointer to the block</td></tr><tr><td>4</td><td><code>malloc(4 * sizeof *spare)</code></td><td>16-byte block, <code>spare</code> is the only owner</td></tr><tr><td>5</td><td>the two prints</td><td><code>10 20 30 40</code> and <code>spare[0] = 99</code></td></tr><tr><td>6</td><td><code>free(stack)</code>, then exit</td><td><code>spare</code> is still allocated: LeakSanitizer reports <code>Direct leak of</code> <code>16 byte(s)</code> from the <code>malloc</code> in <code>main</code></td></tr><tr><td>7</td><td>if <code>realloc</code> fails</td><td><code>p</code> becomes <code>NULL</code> and the 12-byte block has no owner: <code>Direct</code> <code>leak of 12 byte(s)</code></td></tr></tbody></table></div>
+<h4 id="why-4"><a class="anchor" href="#why-4" aria-hidden="true">#</a>Why</h4>
+<p><code>realloc</code> frees the old block only when it succeeds. On failure it returns <code>NULL</code> and leaves the original block as it was, which makes the temporary-pointer idiom mandatory: assigning straight back to <code>p</code> throws away the one value that could still free the block. The second leak is the ordinary kind: an owner that goes out of scope without a <code>free</code>. LeakSanitizer runs at exit as part of <code>-fsanitize=address</code>, not <code>-</code> <code>fsanitize=undefined</code>, and it reports a block only when nothing reachable still points to it, so a silent leak check is not proof that there is no leak.</p>
+<h4 id="common-wrong-answer-4"><a class="anchor" href="#common-wrong-answer-4" aria-hidden="true">#</a>Common wrong answer</h4>
+<aside class="callout trap"><p><strong>TRAP.</strong> <code>realloc frees the old block even when it fails, so nothing leaks</code>: it frees only on success. <code>The leak is the grown block, because realloc moved it</code>: the grown block is freed by the last <code>free(stack)</code>; the leaked block is <code>spare</code>. Some answer <code>the array is leaked because push</code> <code>returns a new pointer</code>, which confuses a moved block (fine, the caller reassigns) with a failed realloc (not fine, the old block is lost). Some answer that the only leak is the 12-byte original block, because that is the one the forced run shows; in the program as written <code>realloc</code> succeeds, so the leaked block is the 16-byte <code>spare</code>.</p>
+</aside>
+<h4 id="problem-5"><a class="anchor" href="#problem-5" aria-hidden="true">#</a>Problem 5: A growable array of ints <span class="meta">Level 5 · Write the program</span></h4>
+<h4 id="answer-5"><a class="anchor" href="#answer-5" aria-hidden="true">#</a>Answer</h4>
+<p>The array starts at capacity 2. After 2 values it doubles to 4, after 4 it doubles to 8, so seven values leave a capacity of 8. The sum is 4 + 9 - 2 + 7 + 0 + 15 + 3 = 36. Every growth goes through <code>tmp</code>, so a failed <code>realloc</code> still leaves <code>data</code> pointing at the old block and the error path can free it.</p>
+<p><strong>Reference solution</strong> (compiles clean, run on the stated input):</p>
+<div class="code code"><button class="copy" type="button" aria-label="Copy c source">Copy</button><pre><code>#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+
+int main(void) {
+    int capacity = 2, count = 0;
+    int *data = malloc(capacity * sizeof *data);
+    if (data == NULL) return 1;
+
+    int value;
+    while (scanf(&quot;%d&quot;, &amp;value) == 1) {
+        if (count == capacity) {
+            int *tmp = realloc(data, 2 * capacity * sizeof *data);
+            if (tmp == NULL) { free(data); return 1; }
+            data = tmp;
+            capacity *= 2;
+        }
+        data[count++] = value;
+    }
+
+    long sum = 0;
+    printf(&quot;count = %d\ncapacity = %d\nvalues:&quot;, count, capacity);
+    for (int i = 0; i &lt; count; i++) {
+        printf(&quot; %d&quot;, data[i]);
+        sum += data[i];
+    }
+    printf(&quot;\nsum = %ld\n&quot;, sum);
+
+    free(data);
+    return 0;
+}</code></pre></div>
+<p><strong>Program output</strong> (this is the expected-output block in the problem):</p>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>count = 7
+capacity = 8
+values: 4 9 -2 7 0 15 3
+sum = 36</code></pre></div>
+<h4 id="trace-5"><a class="anchor" href="#trace-5" aria-hidden="true">#</a>Trace</h4>
+<div class="table-wrap"><table><thead><tr><th>Step</th><th>What happens</th><th>Value / effect</th></tr></thead><tbody><tr><td>1</td><td><code>capacity = 2</code>, <code>malloc</code>; reads 4, 9</td><td>room for 2 ints, <code>count = 0</code>; after 4 and 9 the array is full: <code>count</code> <code>== capacity</code></td></tr><tr><td>2</td><td><code>realloc</code> to 4; reads -2, 7</td><td>result stored in <code>tmp</code>, checked, then <code>data = tmp</code>; <code>capacity = 4</code>; full again at 4</td></tr><tr><td>3</td><td><code>realloc</code> to 8; reads 0, 15, 3</td><td>same temporary-pointer dance; <code>capacity = 8</code>; <code>count = 7</code>, and 7 fits in 8 so no further growth</td></tr><tr><td>4</td><td>the four prints, then <code>free(data); data = NULL;</code></td><td><code>count = 7</code>, <code>capacity = 8</code>, the values, <code>sum = 36</code>; one block, one free, no dangling pointer</td></tr></tbody></table></div>
+<h4 id="why-5"><a class="anchor" href="#why-5" aria-hidden="true">#</a>Why</h4>
+<p>The two things being tested are the growth rule and the error path. The growth rule is a doubling policy: it keeps the total copying work linear in the number of elements, because each element is copied at most once per doubling. The error path is the reason for the temporary pointer: <code>data = realloc(data, ...)</code> would lose the old block on failure, and the program would both leak and be unable to recover. Note also that <code>realloc</code> may return the same address, a different address, or <code>NULL</code>, so nothing may be assumed about it beyond the fact that on success the old block is gone. The expected block above was produced by running this exact solution on the stated input.</p>
+<h4 id="common-wrong-answer-5"><a class="anchor" href="#common-wrong-answer-5" aria-hidden="true">#</a>Common wrong answer</h4>
+<aside class="callout trap"><p><strong>TRAP.</strong> Growing by one element each time, which works but copies the array once per push. Assigning <code>data = realloc(data, ...)</code> directly, which is the level 4 bug. Forgetting to check <code>malloc</code> for <code>NULL</code>, or checking <code>realloc</code> but then freeing <code>data</code> on the failure path when <code>data</code> has already been overwritten. Printing a trailing space after the last value, or no leading space before the first, which fails an exact diff. Computing the sum in an <code>int</code> is fine for this input, but a <code>long</code> costs nothing and matches the <code>%ld</code>. Forgetting the final <code>free</code>, which turns a correct program into a 16-byte leak.</p>
+</aside>
+<h2 id="verification-log"><a class="anchor" href="#verification-log" aria-hidden="true">#</a>Verification log</h2>
+<p>What the compiler and the program actually did. &quot;clean&quot; means no diagnostic at all under <code>-Wall -</code> <code>Wextra</code>.</p>
+<div class="table-wrap"><table><thead><tr><th>#</th><th>Type</th><th>Compiler / runtime</th><th>First line of verified output</th></tr></thead><tbody><tr><td>1</td><td>What does this print?</td><td>clean</td><td><code>8 4</code></td></tr><tr><td>2</td><td>Calculation</td><td>clean</td><td><code>int block: 24 bytes</code></td></tr><tr><td>3</td><td>Where is the bug?</td><td>warning, abort (134)</td><td><code>(no output)</code></td></tr><tr><td>4</td><td>Where is the bug?</td><td>clean, 16-byte leak</td><td><code>10 20 30 40</code></td></tr><tr><td>5</td><td>Write the program</td><td>clean</td><td><code>count = 7</code></td></tr></tbody></table></div>
+<nav class="prevnext"><a class="prev" href="ch07-answers.html"><small>Previous chapter</small>7. Functions</a><a class="next" href="ch09-answers.html"><small>Next chapter</small>9. Numbers and Casting</a></nav>
+</main>
+<aside class="toc" aria-label="On this page"><div class="toc-inner"><p class="toc-h">On this page</p><ul><li class="l2"><a href="#answers">Answers</a></li><li class="l3"><a href="#problem-1">Problem 1: Two sizeofs and a pointer that is not an array</a></li><li class="l3"><a href="#problem-2">Problem 2: What the allocator is asked for, and what comes back zeroed</a></li><li class="l3"><a href="#problem-3">Problem 3: One free too many, with a read in between</a></li><li class="l3"><a href="#problem-4">Problem 4: The block nobody owns</a></li><li class="l3"><a href="#problem-5">Problem 5: A growable array of ints</a></li><li class="l2"><a href="#verification-log">Verification log</a></li></ul></div></aside>
+</div>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C Study Guide, Chapter 7: Functions · C Course Library</title>
+<link rel="stylesheet" href="assets/style.css">
+
+</head>
+<body>
+<header class="topbar">
+  <button class="menu-btn" type="button" aria-controls="sidebar" aria-expanded="false" aria-label="Open course menu">&#9776;</button>
+  <a class="brand" href="index.html"><span class="logo">C</span> Course Library</a>
+  <div class="search"><input id="q" type="search" placeholder="Search the course…" autocomplete="off" aria-label="Search the course"><div id="results" class="results" hidden></div></div>
+</header>
+<div class="layout has-toc">
+<nav class="sidebar" id="sidebar" aria-label="Course"><ul><li><a href="index.html">Home</a></li><li><a href="profile.html">Course profile</a></li><li class="ch"><span class="chn">1</span><div><span class="cht">Introduction</span><span class="chlinks"><a href="ch01-guide.html">Guide</a><a href="ch01-practice.html">Practice</a><a href="ch01-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">2</span><div><span class="cht">Variables</span><span class="chlinks"><a href="ch02-guide.html">Guide</a><a href="ch02-practice.html">Practice</a><a href="ch02-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">3</span><div><span class="cht">Strings</span><span class="chlinks"><a href="ch03-guide.html">Guide</a><a href="ch03-practice.html">Practice</a><a href="ch03-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">4</span><div><span class="cht">Expressions</span><span class="chlinks"><a href="ch04-guide.html">Guide</a><a href="ch04-practice.html">Practice</a><a href="ch04-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">5</span><div><span class="cht">Control Flow</span><span class="chlinks"><a href="ch05-guide.html">Guide</a><a href="ch05-practice.html">Practice</a><a href="ch05-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">6</span><div><span class="cht">Pointers</span><span class="chlinks"><a href="ch06-guide.html">Guide</a><a href="ch06-practice.html">Practice</a><a href="ch06-answers.html">Key</a></span></div></li><li class="ch open"><span class="chn">7</span><div><span class="cht">Functions</span><span class="chlinks"><a href="ch07-guide.html" aria-current=page>Guide</a><a href="ch07-practice.html">Practice</a><a href="ch07-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">8</span><div><span class="cht">Allocating Memory</span><span class="chlinks"><a href="ch08-guide.html">Guide</a><a href="ch08-practice.html">Practice</a><a href="ch08-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">9</span><div><span class="cht">Numbers and Casting</span><span class="chlinks"><a href="ch09-guide.html">Guide</a><a href="ch09-practice.html">Practice</a><a href="ch09-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">10</span><div><span class="cht">Standard I/O</span><span class="chlinks"><a href="ch10-guide.html">Guide</a><a href="ch10-practice.html">Practice</a><a href="ch10-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">11</span><div><span class="cht">Low-Level I/O</span><span class="chlinks"><a href="ch11-guide.html">Guide</a><a href="ch11-practice.html">Practice</a><a href="ch11-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">12</span><div><span class="cht">Odds and Ends</span><span class="chlinks"><a href="ch12-guide.html">Guide</a><a href="ch12-practice.html">Practice</a><a href="ch12-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">A</span><div><span class="cht">Macros (Appendix A)</span><span class="chlinks"><a href="ch13-guide.html">Guide</a><a href="ch13-practice.html">Practice</a><a href="ch13-answers.html">Key</a></span></div></li></ul></nav>
+<main id="main">
+<header class="doc-head"><p class="kicker">Chapter 7 · Guide</p><h1>C Study Guide, Chapter 7: Functions</h1><p class="subtitle">Pass by value, pointer parameters, const, structs, recursion, function pointers. Every program compiled with gcc -std=c11 -Wall -Wextra and run; output boxes are real.</p><div class="doc-actions"><nav class="tabs" aria-label="Chapter materials"><a href="ch07-guide.html" aria-current=page>Guide</a><a href="ch07-practice.html">Practice set</a><a href="ch07-answers.html">Answer key</a></nav><a class="pdf-link" href="pdf/C_G07_Functions.pdf" download>Download PDF</a></div></header>
+<h2 id="what-this-chapter-teaches-and-why-it-matters"><a class="anchor" href="#what-this-chapter-teaches-and-why-it-matters" aria-hidden="true">#</a>What this chapter teaches, and why it matters</h2>
+<p>A C function is a C++ function with four features removed: no overloading, no default arguments, no references, and no <code>auto</code> return deduction. What is left is a calling convention you can see through. Every parameter is <strong>pass by value</strong>: the argument is evaluated, the resulting value is copied into a fresh local variable, and the function works on that copy.</p>
+<p>That one rule explains the rest of the chapter. To change a caller&#x27;s variable you pass its <strong>address</strong>, because a copy of an address still points at the original memory. To return two results you pass two pointers and write through them. To avoid copying a large struct you pass a pointer to it. Function pointers generalise the idea: a function name is an address, so an address can be stored, passed and called later, which is C&#x27;s replacement for lambdas and <code>std::function</code>.</p>
+<p>This is where &quot;it compiled&quot; stops meaning &quot;it is right&quot;. Dropping one <code>&amp;</code> turns a working function into one that silently changes nothing, and dropping one <code>*</code> turns a value update into pointer arithmetic. Both compile without a warning.</p>
+<aside class="callout note"><p><strong>Remember:</strong> A C function can change exactly two things in the caller: the bytes at an address it was given, and global state. If it must update your variable, it needs <code>&amp;your_variable</code> in the call and a <code>*</code> in the body. Everything else is a copy.</p>
+</aside>
+<h2 id="1-prototypes-and-why-empty-parentheses-are-not-empty"><a class="anchor" href="#1-prototypes-and-why-empty-parentheses-are-not-empty" aria-hidden="true">#</a>1. Prototypes, and why empty parentheses are not empty</h2>
+<p>A <strong>prototype</strong> gives the compiler the return type and parameter types before the call, so it can convert and check arguments; the definition supplies the body. Parameter names are optional in a prototype but keep them: <code>int divide(int dividend, int divisor);</code> documents the argument order. In C17 and earlier <code>int foo()</code> means <em>unspecified</em> parameters and the compiler checks nothing; C23 changed it to mean &quot;no parameters&quot;. Write <code>int foo(void)</code> and the code means the same under every standard.</p>
+<div class="code code"><button class="copy" type="button" aria-label="Copy c source">Copy</button><pre><code>#include &lt;stdio.h&gt;
+int get_score(void);
+int main(void) {
+    printf(&quot;score %d\n&quot;, get_score(1));
+    return 0;
+}
+int get_score(void) { return 42; }</code></pre></div>
+<div class="code code-bad"><button class="copy" type="button" aria-label="Copy buggy code">Copy</button><pre><code>t.c: In function ‘main’:
+t.c:5:26: error: too many arguments to function ‘get_score’
+    5 |     printf(&quot;score %d\n&quot;, get_score(1));
+      |                          ^~~~~~~~~
+[exit status 1]</code></pre></div>
+<p>Had the declaration been <code>int get_score();</code>, this program would have compiled and run, and the extra argument would have been pushed and ignored. That is the argument for <code>(void)</code>: a silent misunderstanding becomes a compile error.</p>
+<h2 id="2-no-overloading-and-no-default-arguments"><a class="anchor" href="#2-no-overloading-and-no-default-arguments" aria-hidden="true">#</a>2. No overloading and no default arguments</h2>
+<p>C has one namespace for function names, so a name identifies one function with one parameter list: two <code>max</code> functions are a redefinition, not an overload. Default arguments are a C++ parse rule C does not have; the <code>=</code> inside a parameter list is a syntax error.</p>
+<div class="code code"><button class="copy" type="button" aria-label="Copy c source">Copy</button><pre><code>#include &lt;stdio.h&gt;
+int max(int a, int b) { return a &gt; b ? a : b; }
+double max(double a, double b) { return a &gt; b ? a : b; }
+int main(void) { printf(&quot;%d\n&quot;, max(1, 2)); return 0; }</code></pre></div>
+<div class="code code-bad"><button class="copy" type="button" aria-label="Copy buggy code">Copy</button><pre><code>t.c:4:8: error: conflicting types for ‘max’; have ‘double(double,  double)’
+    4 | double max(double a, double b) { return a &gt; b ? a : b; }
+      |        ^~~
+t.c:3:5: note: previous definition of ‘max’ with type ‘int(int,  int)’
+    3 | int max(int a, int b) { return a &gt; b ? a : b; }
+[exit status 1]</code></pre></div>
+<div class="code code"><button class="copy" type="button" aria-label="Copy c source">Copy</button><pre><code>#include &lt;stdio.h&gt;
+void greet(const char *name, int times = 1) {
+    for (int i = 0; i &lt; times; i++) printf(&quot;I am %s\n&quot;, name);
+}
+int main(void) { greet(&quot;Iron Man&quot;); return 0; }</code></pre></div>
+<div class="code code-bad"><button class="copy" type="button" aria-label="Copy buggy code">Copy</button><pre><code>t.c:3:40: error: expected ‘;’, ‘,’ or ‘)’ before ‘=’ token
+    3 | void greet(const char *name, int times = 1) {
+      |                                        ^
+[exit status 1]</code></pre></div>
+<p>The second diagnostic drags in a second message: the declaration failed to parse, so the call in <code>main</code> becomes a call to an undeclared function. One syntax error, two complaints. The fixes are naming and convention.</p>
+<p><strong>Name variations</strong> give the variants different names and let the short name call the long one with the default filled in. The standard library is built this way: <code>printf</code> is a thin wrapper around <code>fprintf</code> that passes <code>stdout</code>. <strong>Sentinel values</strong> keep one name and reserve a value no caller could mean literally, such as <code>0</code> or <code>-1</code> for a count or <code>NULL</code> for a pointer, and the function substitutes the default at the top.</p>
+<div class="code code"><button class="copy" type="button" aria-label="Copy c source">Copy</button><pre><code>#include &lt;stdio.h&gt;
+void greet(const char *name, int times) {
+    if (times &lt;= 0) times = 1;              /* sentinel: 0 means &quot;default&quot; */
+    for (int i = 0; i &lt; times; i++) printf(&quot;I am %s\n&quot;, name);
+}
+void play_n(const char *title, int times) {
+    for (int i = 0; i &lt; times; i++) printf(&quot;Playing: %s\n&quot;, title);
+}
+void play(const char *title) { play_n(title, 1); }   /* name variation */
+int main(void) {
+    greet(&quot;She-Ra&quot;, 0);
+    greet(&quot;He-Man&quot;, 3);
+    play(&quot;Eye of the Tiger&quot;);
+    return 0;
+}</code></pre></div>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>I am She-Ra
+I am He-Man
+I am He-Man
+I am He-Man
+Playing: Eye of the Tiger</code></pre></div>
+<aside class="callout tip"><p><strong>TIP.</strong> Prefer <strong>name variations</strong> when the default represents a meaningfully different call (writing to stdout versus an arbitrary file). Use <strong>sentinel values</strong> when the parameter has values no caller would ever mean literally: <code>NULL</code> is an invalid pointer and a negative item count is impossible, so both are safe signals for &quot;use the default&quot;.</p>
+</aside>
+<p>The book&#x27;s exercise 1 asks how the standard library copes without overloads. The answer is in the names: <code>abs</code>, <code>labs</code>, <code>fabs</code>; <code>atoi</code>, <code>atol</code>, <code>atof</code>. A prefix or suffix encodes the type, exactly like <code>max_int</code> and <code>max_double</code>.</p>
+<h2 id="3-pass-by-value-the-copy-is-the-whole-story"><a class="anchor" href="#3-pass-by-value-the-copy-is-the-whole-story" aria-hidden="true">#</a>3. Pass by value: the copy is the whole story</h2>
+<p>Port the C++ <code>add_bonus(int &amp;score, int bonus)</code> by deleting the ampersand and you get a program that compiles without a single warning and prints the wrong answer. The parameter inside the function is a different variable that happens to start at 90; adding 10 changes nothing the caller can see, and the copy disappears at <code>return</code>.</p>
+<div class="code code"><button class="copy" type="button" aria-label="Copy c source">Copy</button><pre><code>#include &lt;stdio.h&gt;
+void add_bonus(int score, int bonus) {
+    score += bonus;                     /* modifies the COPY */
+    printf(&quot;inside:  %d\n&quot;, score);
+}
+int main(void) {
+    int score = 90;
+    add_bonus(score, 10);
+    printf(&quot;outside: %d\n&quot;, score);
+    return 0;
+}</code></pre></div>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>inside:  100
+outside: 90</code></pre></div>
+<div class="table-wrap"><table><thead><tr><th>Variable</th><th>Address</th><th>Value</th><th>Notes</th></tr></thead><tbody><tr><td><code>main</code>: <code>score</code></td><td>0x1000</td><td>90</td><td>the real one</td></tr><tr><td><code>add_bonus</code>: <code>score</code></td><td>0x1008</td><td>100</td><td>a copy, discarded on return</td></tr><tr><td><code>add_bonus</code>: <code>bonus</code></td><td>0x1010</td><td>10</td><td>another copy</td></tr></tbody></table></div>
+<p>Two boxes, two addresses, no connection. C never stops copying, so the only way to reach the caller&#x27;s box is to pass its address and follow it.</p>
+<h2 id="4-three-mechanical-changes-reference-to-pointer"><a class="anchor" href="#4-three-mechanical-changes-reference-to-pointer" aria-hidden="true">#</a>4. Three mechanical changes: reference to pointer</h2>
+<p>Converting a C++ reference parameter into a C pointer parameter is three edits, and doing all three is the whole skill:</p>
+<div class="table-wrap"><table><thead><tr><th>#</th><th>Where</th><th>Change</th><th>Example</th></tr></thead><tbody><tr><td>1</td><td>parameter list</td><td><code>type &amp;name</code> becomes <code>type</code> <code>*name</code></td><td><code>int &amp;score</code> becomes <code>int *score</code></td></tr><tr><td>2</td><td>function body</td><td>every use of <code>name</code> becomes <code>*name</code></td><td><code>score += bonus</code> becomes <code>*score += bonus</code></td></tr><tr><td>3</td><td>call site</td><td><code>f(var)</code> becomes <code>f(&amp;var)</code></td><td><code>add_bonus(score, 10)</code> becomes <code>add_bonus(&amp;score, 10)</code></td></tr></tbody></table></div>
+<p>Only parameters the function must <strong>change</strong> become pointers. <code>bonus</code> is read-only, so it stays a plain <code>int</code>.</p>
+<div class="code code"><button class="copy" type="button" aria-label="Copy c source">Copy</button><pre><code>#include &lt;stdio.h&gt;
+void add_bonus(int *score, int bonus) {   /* 1. int &amp; -&gt; int *      */
+    *score += bonus;                      /* 2. score -&gt; *score     */
+}
+int main(void) {
+    int score = 90;
+    add_bonus(&amp;score, 10);                /* 3. score -&gt; &amp;score     */
+    printf(&quot;after add_bonus: %d\n&quot;, score);
+    return 0;
+}</code></pre></div>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>after add_bonus: 100</code></pre></div>
+<p>Nothing about pass by value changed. The function still receives copies: a copy of <code>bonus</code> holding 10, and a copy of <code>score</code> holding the address 0x1000. The difference is what it does with the copy. <code>*score</code> follows the address back to <code>main</code>&#x27;s variable, so the 90 there becomes 100. This is how C simulates pass by reference, and it is exactly how <code>scanf(&quot;%d&quot;, &amp;n)</code> stores what it reads.</p>
+<aside class="callout trap"><p><strong>TRAP. Skipping step 2 is the dangerous mistake.</strong> With <code>int *score</code>, the line <code>score +=</code> <code>bonus;</code> adds <code>bonus</code> to the <strong>pointer</strong> and leaves the caller&#x27;s variable alone; it compiles cleanly, because adding an integer to a pointer is legal arithmetic. Likewise <code>count = 0;</code> with <code>int</code> <code>*count</code> sets the pointer to <code>NULL</code> instead of zeroing the value. Skipping step 3 is caught: passing an <code>int</code> where an <code>int *</code> is expected is a compile error, and gcc suggests the missing <code>&amp;</code>. Only step 2 is silent, so check it deliberately.</p>
+</aside>
+<div class="code code"><button class="copy" type="button" aria-label="Copy c source">Copy</button><pre><code>#include &lt;stdio.h&gt;
+void add_bonus(int *score, int bonus) {
+    int *start = score;
+    score += bonus;                     /* BUG: moves the pointer */
+    printf(&quot;pointer moved %td bytes\n&quot;, (char *)score - (char *)start);
+}
+int main(void) {
+    int score = 90;
+    add_bonus(&amp;score, 10);
+    printf(&quot;value now: %d\n&quot;, score);
+    return 0;
+}</code></pre></div>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>pointer moved 40 bytes
+value now: 90</code></pre></div>
+<p>The value is still 90 and the pointer is now 40 bytes past a 4-byte <code>int</code>, pointing into whatever follows on the stack. No warning, no error, no visible effect until something reads or writes through it.</p>
+<h2 id="5-score-does-not-increment-the-value"><a class="anchor" href="#5-score-does-not-increment-the-value" aria-hidden="true">#</a>5. <code>*score++</code> does not increment the value</h2>
+<p>Postfix <code>++</code> binds tighter than unary <code>*</code>, so <code>*score++</code> is <code>*(score++)</code>: fetch the value at the old address, discard it, then advance the pointer.</p>
+<div class="code code"><button class="copy" type="button" aria-label="Copy c source">Copy</button><pre><code>#include &lt;stdio.h&gt;
+int main(void) {
+    int score = 90;
+    int *p = &amp;score;
+    *p++;                                /* increments the POINTER */
+    printf(&quot;after *p++:   score = %d, p is %td bytes on\n&quot;,
+           score, (char *)p - (char *)&amp;score);
+    int *q = &amp;score;
+    (*q)++;                              /* increments the VALUE */
+    printf(&quot;after (*q)++: score = %d\n&quot;, score);
+    return 0;
+}</code></pre></div>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>after *p++:   score = 90, p is 4 bytes on
+after (*q)++: score = 91</code></pre></div>
+<div class="code code-bad"><button class="copy" type="button" aria-label="Copy buggy code">Copy</button><pre><code>$ gcc -Wall -Wextra ...
+t.c: In function ‘main’:
+t.c:6:5: warning: value computed is not used [-Wunused-value]</code></pre></div>
+<aside class="callout wut"><p><strong>WUT. Precedence bites here.</strong> <code>*score++</code> increments the pointer and dereferences the old address, because <code>++</code> evaluates before <code>*</code>. To increment the value write <code>(*score)++</code> or <code>*score</code> <code>+= 1</code>. The compiler does tell you something is off: <code>value computed is not used</code> is the diagnostic for &quot;you dereferenced and discarded&quot;. Treat that warning as a bug report, not as noise.</p>
+</aside>
+<aside class="callout tip"><p><strong>TIP. Ask of every pointer parameter:</strong> &quot;Is this pointer here so the function can modify the caller&#x27;s variable, or because it needs to access a block of memory (like an array)?&quot; Often both. The answer tells you whether the parameter should be <code>const</code>, whether the caller must check for <code>NULL</code>, and whether <code>*p</code> or <code>p[i]</code> is the honest way to use it.</p>
+</aside>
+<p>For an array there is no choice: a function cannot receive an array by value, so <code>void</code> <code>transform(int *arr, int n)</code> is the only spelling, and <code>n</code> travels separately because the pointer carries no length.</p>
+<h2 id="6-output-parameters-and-returning-two-values"><a class="anchor" href="#6-output-parameters-and-returning-two-values" aria-hidden="true">#</a>6. Output parameters, and returning two values</h2>
+<p>A C function returns one value. When you need two, pointer parameters are the extra channel: the function writes through them and the caller reads its own variables afterwards. The book&#x27;s <code>void divmod(int a, int b, int *quot, int *rem)</code> sets <code>*quot = a / b</code> and <code>*rem = a % b</code>; called as <code>divmod(244, 60, &amp;min, &amp;sec)</code> it prints <code>4:04</code>. Two outputs, one call, no struct and no globals. The cost is that the call site no longer says which arguments are inputs and which are outputs; an <code>out_</code> prefix on the names pays for itself the first time someone reads the call cold.</p>
+<h2 id="7-const-parameters-a-promise-the-compiler-enforces"><a class="anchor" href="#7-const-parameters-a-promise-the-compiler-enforces" aria-hidden="true">#</a>7. <code>const</code> parameters: a promise the compiler enforces</h2>
+<p>When a function takes a pointer, the caller cannot tell whether it will write through it. <code>const</code> on the pointed-to type is a promise that it will not, checked at compile time. Read the declaration outwards: <code>const char *name</code> is &quot;pointer to const char&quot;, so the characters cannot be written but the pointer can be reassigned; <code>char *const name</code> is the opposite. For parameters the first form is the one you want.</p>
+<div class="code code"><button class="copy" type="button" aria-label="Copy c source">Copy</button><pre><code>#include &lt;stdio.h&gt;
+void print_name(const char *name) {
+    printf(&quot;I am %s\n&quot;, name);
+    name[0] = &#x27;X&#x27;;              /* promise broken */
+}
+int main(void) { print_name(&quot;Iron Man&quot;); return 0; }</code></pre></div>
+<div class="code code-bad"><button class="copy" type="button" aria-label="Copy buggy code">Copy</button><pre><code>t.c: In function ‘print_name’:
+t.c:5:13: error: assignment of read-only location ‘*name’
+    5 |     name[0] = &#x27;X&#x27;;              /* promise broken */
+      |             ^
+[exit status 1]</code></pre></div>
+<aside class="callout tip"><p><strong>TIP.</strong> Make every pointer parameter <code>const</code> unless the function genuinely needs to modify the pointed-to data. This is one of the cheapest and most effective ways to prevent bugs in C. You will see <code>const char *</code> everywhere: <code>printf</code>, <code>strlen</code> and <code>strcmp</code> all take it, because none of them modifies your string.</p>
+</aside>
+<p>It matters at the call site too: a string literal lives in read-only memory, so writing through a non-const pointer to it is undefined behaviour that a sanitizer will catch at run time.</p>
+<h2 id="8-passing-structs-by-value-for-small-by-pointer-for-large"><a class="anchor" href="#8-passing-structs-by-value-for-small-by-pointer-for-large" aria-hidden="true">#</a>8. Passing structs: by value for small, by pointer for large</h2>
+<p>A struct is copied like any other value, so a by-value parameter receives a complete duplicate on the stack. That is fine for a two-field record and wasteful for a struct holding an array: the copy is made on every call, and the function cannot change the original anyway.</p>
+<div class="code code"><button class="copy" type="button" aria-label="Copy c source">Copy</button><pre><code>#include &lt;stdio.h&gt;
+struct hero { char name[40]; int power; };
+void print_hero(struct hero h) {          /* copies the whole struct */
+    printf(&quot;%s (power %d), copy is %zu bytes\n&quot;, h.name, h.power, sizeof h);
+    h.power = 0;                          /* changes the copy only */
+}
+int main(void) {
+    struct hero tony = { &quot;Iron Man&quot;, 100 };
+    print_hero(tony);
+    printf(&quot;caller still has power %d\n&quot;, tony.power);
+    return 0;
+}</code></pre></div>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>Iron Man (power 100), copy is 44 bytes
+caller still has power 100</code></pre></div>
+<p>The copy is 44 bytes here: 40 for the name plus a 4-byte <code>int</code>. The book&#x27;s exercise 6 asks the same question for <code>int values[1000]</code>, which is about 4004 bytes copied on every call. The fix is one character in the parameter list and one arrow in the body: <code>void print_hero(const struct</code> <code>hero *h)</code> with <code>h-&gt;name</code> and <code>h-&gt;power</code>, so only an 8-byte address travels. The call becomes <code>print_hero(&amp;tony)</code>, the same step 3 as before.</p>
+<aside class="callout tip"><p><strong>TIP.</strong> For <strong>small structs</strong> (a few bytes) passing by value is fine and sometimes clearer, because the function cannot disturb the caller&#x27;s data. For anything larger, prefer <code>const</code> <code>struct type *param</code>. When the function must modify the struct, drop the <code>const</code> and keep the pointer: const pointer for read-only access, non-const pointer for modification. That pair is the C equivalent of const and non-const reference parameters.</p>
+</aside>
+<h2 id="9-recursion-a-base-case-and-a-stack-that-can-run-out"><a class="anchor" href="#9-recursion-a-base-case-and-a-stack-that-can-run-out" aria-hidden="true">#</a>9. Recursion: a base case, and a stack that can run out</h2>
+<p>A recursive function calls itself, and every call gets its own frame with its own copy of the parameters and locals. Test the <strong>base case</strong> first and return immediately, then recurse on a strictly smaller input. If a recursive call can happen before the base-case test, nothing stops the descent.</p>
+<div class="code code"><button class="copy" type="button" aria-label="Copy c source">Copy</button><pre><code>#include &lt;stdio.h&gt;
+long calls = 0;
+int fibonacci(int n) {
+    calls++;
+    if (n &lt;= 0) return 0;
+    if (n == 1) return 1;
+    return fibonacci(n - 1) + fibonacci(n - 2);
+}
+long factorial(int n) {
+    if (n &lt;= 1) return 1;               /* base case first */
+    return n * factorial(n - 1);
+}
+int main(void) {
+    printf(&quot;5!  = %ld\n&quot;, factorial(5));
+    printf(&quot;10! = %ld\n&quot;, factorial(10));
+    for (int n = 10; n &lt;= 30; n += 10) {
+        calls = 0;
+        int v = fibonacci(n);
+        printf(&quot;fib(%2d) = %7d   calls = %ld\n&quot;, n, v, calls);
+    }
+    return 0;
+}</code></pre></div>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>5!  = 120
+10! = 3628800
+fib(10) =      55   calls = 177
+fib(20) =    6765   calls = 21891
+fib(30) =  832040   calls = 2692537</code></pre></div>
+<div class="table-wrap"><table><thead><tr><th>Call</th><th>n</th><th>Waits for</th><th>Returns</th></tr></thead><tbody><tr><td><code>factorial(4)</code></td><td>4</td><td>4 * factorial(3)</td><td>24</td></tr><tr><td><code>factorial(3)</code></td><td>3</td><td>3 * factorial(2)</td><td>6</td></tr><tr><td><code>factorial(2)</code></td><td>2</td><td>2 * factorial(1)</td><td>2</td></tr><tr><td><code>factorial(1)</code></td><td>1</td><td>nothing, base case</td><td>1</td></tr></tbody></table></div>
+<p>Four frames are live at the deepest point, each holding its own <code>n</code>. The values unwind from the bottom up: 1, then 2, then 6, then 24. Nothing is shared, which is why the same function can be called recursively without interference.</p>
+<aside class="callout trap"><p><strong>TRAP. This Fibonacci implementation has exponential time complexity</strong> because it recomputes the same values over and over: each call spawns two more, so the call count multiplies by about 1.6 for every increment of <code>n</code>, as the table above shows. It works for small inputs, but try <code>fibonacci(50)</code> and you will be waiting a long time. In practice use an iterative loop or memoisation (cache each answer the first time you compute it). Recognise the shape by asking whether the subproblems overlap.</p>
+</aside>
+<p>Depth is the other limit. Every call pushes a frame and there is no built-in protection: stack overflow is not an exception you can catch, in C or in C++. The program simply dies, usually with a segmentation fault. Keep recursion depth reasonable, or convert it to a loop with an explicit array as the stack.</p>
+<h2 id="10-function-pointers-c-s-replacement-for-lambdas"><a class="anchor" href="#10-function-pointers-c-s-replacement-for-lambdas" aria-hidden="true">#</a>10. Function pointers: C&#x27;s replacement for lambdas</h2>
+<p>A function name is the address of its code; <code>foo()</code> means &quot;call the code at the address of <code>foo</code> &quot;. A function pointer holds such an address, so behaviour can be stored, passed and chosen at run time. Read the declaration from the name outwards: <code>int (*fp)(int, int)</code> is &quot; <code>fp</code> is a pointer to a function taking two <code>int</code> s and returning <code>int</code> &quot;. A <code>typedef</code> such as <code>typedef int (*binop_fn)(int,</code> <code>int);</code> gives that type a name that works anywhere a type works: parameters, locals, struct members, arrays of callbacks. This is how <code>qsort</code> takes its comparison function.</p>
+<div class="code code"><button class="copy" type="button" aria-label="Copy c source">Copy</button><pre><code>#include &lt;stdio.h&gt;
+int *fp(int a, int b) {                   /* a FUNCTION returning int * */
+    static int box;
+    box = a + b;
+    return &amp;box;
+}
+int add(int a, int b) { return a + b; }
+int main(void) {
+    int (*good)(int, int) = add;
+    printf(&quot;good(2,3) = %d\n&quot;, good(2, 3));
+    int (*bad)(int, int) = fp;            /* different type entirely */
+    (void)bad;
+    return 0;
+}</code></pre></div>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>good(2,3) = 5</code></pre></div>
+<div class="code code-bad"><button class="copy" type="button" aria-label="Copy buggy code">Copy</button><pre><code>$ gcc -Wall -Wextra ...
+t.c: In function ‘main’:
+t.c:12:28: warning: initialization of ‘int (*)(int,  int)’ from incompatible pointer type ‘int
+* (*)(int,  int)’ [-Wincompatible-pointer-types]</code></pre></div>
+<aside class="callout wut"><p><strong>WUT. The parentheses around <code>*fp</code> are critical.</strong> Without them, <code>int *fp(int, int)</code> declares a <strong>function</strong> <code>fp</code> that returns an <code>int *</code>, a completely different thing. The parentheses force <code>fp</code> to be a pointer first. The diagnostic above is the confusion in practice: incompatible pointer types, because one side points to a function returning <code>int</code> and the other to a function returning <code>int *</code>.</p>
+</aside>
+<p>Calling through a pointer needs no ceremony: <code>op(6, 7)</code> and <code>(*op)(6, 7)</code> are the same call. Assigning a function name needs no <code>&amp;</code> either, for the same reason array names need none: the name already decays to the address.</p>
+<h2 id="11-full-reference-program-the-chapter-starter"><a class="anchor" href="#11-full-reference-program-the-chapter-starter" aria-hidden="true">#</a>11. Full reference program: the chapter starter</h2>
+<p>The book&#x27;s &quot;Try It&quot; program, compiled and run as written. It contains one example of every idea in the chapter: a <code>const char *</code> parameter, a struct passed by <code>const</code> pointer, recursion, and a <code>typedef</code> &#x27;d function pointer used as a callback.</p>
+<div class="code code"><button class="copy" type="button" aria-label="Copy c source">Copy</button><pre><code>#include &lt;stdio.h&gt;
+void shout(const char *msg) {              /* const pointer parameter */
+    printf(&quot;&gt;&gt;&gt; %s &lt;&lt;&lt;\n&quot;, msg);
+}
+struct song { char title[50]; int year; };
+void print_song(const struct song *s) {    /* struct by const pointer */
+    printf(&quot;\&quot;%s\&quot; (%d)\n&quot;, s-&gt;title, s-&gt;year);
+}
+long factorial(int n) {
+    if (n &lt;= 1) return 1;
+    return n * factorial(n - 1);
+}
+int sumar(int a, int b) { return a + b; }
+int restar(int a, int b) { return a - b; }
+typedef int (*math_fn)(int, int);
+void compute(math_fn fn, int x, int y) {
+    printf(&quot;result = %d\n&quot;, fn(x, y));
+}
+int main(void) {
+    shout(&quot;I Am Iron Man&quot;);
+    struct song fav = { &quot;Iron Man&quot;, 1970 };
+    print_song(&amp;fav);
+    printf(&quot;7! = %ld\n&quot;, factorial(7));
+    compute(sumar, 8, 3);
+    compute(restar, 8, 3);
+    return 0;
+}</code></pre></div>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>&gt;&gt;&gt; I Am Iron Man &lt;&lt;&lt;
+&quot;Iron Man&quot; (1970)
+7! = 5040
+result = 11
+result = 5</code></pre></div>
+<h2 id="12-common-errors-in-this-chapter"><a class="anchor" href="#12-common-errors-in-this-chapter" aria-hidden="true">#</a>12. Common errors in this chapter</h2>
+<div class="table-wrap"><table><thead><tr><th>What you wrote</th><th>What actually happens</th><th>Fix</th></tr></thead><tbody><tr><td><code>void f(int score)</code> that must change it</td><td>silently changes a copy; caller unchanged</td><td><code>int *score</code>, <code>*score +=</code> <code>...</code>, call with <code>&amp;</code></td></tr><tr><td><code>score += bonus;</code> with <code>int</code> <code>*score</code></td><td>moves the pointer; compiles clean</td><td><code>*score += bonus;</code></td></tr><tr><td><code>f(x)</code> when <code>f</code> takes <code>int *</code></td><td>compile error; gcc suggests <code>&amp;</code></td><td><code>f(&amp;x)</code></td></tr><tr><td><code>*p++</code> meaning &quot;increment the value&quot;</td><td>increments the pointer, discards the value; <code>-Wunused-value</code></td><td><code>(*p)++</code> or <code>*p += 1</code></td></tr><tr><td><code>void swap(int a, int b)</code></td><td>swaps two copies; caller unchanged</td><td><code>void swap(int *a, int</code><br><code>*b)</code></td></tr><tr><td><code>int count;</code> then <code>count++</code></td><td>uninitialised local: garbage result</td><td><code>int count = 0;</code></td></tr><tr><td><code>void reset(int *count) {</code><br><code>count = 0; }</code></td><td>sets the pointer to NULL, not the value</td><td><code>*count = 0;</code></td></tr><tr><td><code>int foo()</code> called with arguments</td><td>pre-C23: no checking at all</td><td><code>int foo(void)</code></td></tr><tr><td><code>double max(...)</code> next to <code>int</code> <code>max(...)</code></td><td>conflicting types, redefinition</td><td><code>max_int</code>, <code>max_double</code></td></tr><tr><td><code>void f(int n = 1)</code></td><td>syntax error: no default arguments in C</td><td>sentinel value or name variation</td></tr><tr><td><code>int *fp(int, int)</code> meaning a callback variable</td><td>declares a function returning <code>int *</code></td><td><code>int (*fp)(int, int)</code></td></tr><tr><td><code>fibonacci(50)</code> for a quick answer</td><td>billions of calls; minutes of waiting</td><td>iterate, or memoise</td></tr></tbody></table></div>
+<h2 id="13-night-before-card"><a class="anchor" href="#13-night-before-card" aria-hidden="true">#</a>13. Night-before card</h2>
+<aside class="callout note"><p><strong>Remember: Functions, in nine lines.</strong> 1. Every parameter is a copy. A function cannot change a caller&#x27;s variable unless you pass its address. 2. Reference to pointer is three edits: <code>&amp;name</code> becomes <code>*name</code> in the list, <code>name</code> becomes <code>*name</code> in the body, <code>f(v)</code> becomes <code>f(&amp;v)</code> at the call. 3. Step 2 is the silent one: <code>score += n</code> on an <code>int *</code> moves the pointer. Always <code>*score += n</code>. 4. <code>*p++</code> advances the pointer. Increment the value with <code>(*p)++</code>. 5. No overloading, no default arguments. Use <code>max_int</code>/<code>max_double</code>, a sentinel such as <code>0</code> or <code>NULL</code>, or a short name that calls the long one. 6. <code>int f(void)</code>, never <code>int f()</code>, for &quot;no parameters&quot;. 7. <code>const</code> on every pointer parameter you only read. <code>const char *</code> is the string convention. 8. Small structs by value; large structs by <code>const struct s *</code>; modify through a non-const pointer. 9. <code>int (*fp)(int, int)</code> is a pointer to a function. <code>typedef</code> it. Recursion needs the base case first, and naive Fibonacci is exponential.</p>
+</aside>
+<aside class="callout tip"><p><strong>TIP.</strong> Numbers worth having automatic: a 44-byte copy for <code>char name[40]; int power;</code>, about 4004 bytes for <code>int values[1000]</code>, 8 bytes for any pointer; <code>fib(25)</code> takes 242785 calls while <code>factorial(10)</code> is 3628800. When a question asks &quot;what does this print&quot;, trace the copies first: the answer is usually &quot;the caller&#x27;s value is unchanged&quot;.</p>
+</aside>
+<p>Two book exercises to use as a self-test. Exercise 8, <code>void swap(int a, int b)</code>, is the pass-by-value bug in its purest form: the fix is <code>int *a, int *b</code> with <code>*a</code> and <code>*b</code> in the body and <code>&amp;x, &amp;y</code> at the call. Exercise 9 asks for <code>void transform(int *arr, int n, int (*fn)(int))</code>, which combines an array parameter, a length and a callback in one signature. If you can write both from a blank page, this chapter is finished.</p>
+<nav class="prevnext"><a class="prev" href="ch06-guide.html"><small>Previous chapter</small>6. Pointers</a><a class="next" href="ch08-guide.html"><small>Next chapter</small>8. Allocating Memory</a></nav>
+</main>
+<aside class="toc" aria-label="On this page"><div class="toc-inner"><p class="toc-h">On this page</p><ul><li class="l2"><a href="#what-this-chapter-teaches-and-why-it-matters">What this chapter teaches, and why it matters</a></li><li class="l2"><a href="#1-prototypes-and-why-empty-parentheses-are-not-empty">1. Prototypes, and why empty parentheses are not empty</a></li><li class="l2"><a href="#2-no-overloading-and-no-default-arguments">2. No overloading and no default arguments</a></li><li class="l2"><a href="#3-pass-by-value-the-copy-is-the-whole-story">3. Pass by value: the copy is the whole story</a></li><li class="l2"><a href="#4-three-mechanical-changes-reference-to-pointer">4. Three mechanical changes: reference to pointer</a></li><li class="l2"><a href="#5-score-does-not-increment-the-value">5. *score++ does not increment the value</a></li><li class="l2"><a href="#6-output-parameters-and-returning-two-values">6. Output parameters, and returning two values</a></li><li class="l2"><a href="#7-const-parameters-a-promise-the-compiler-enforces">7. const parameters: a promise the compiler enforces</a></li><li class="l2"><a href="#8-passing-structs-by-value-for-small-by-pointer-for-large">8. Passing structs: by value for small, by pointer for large</a></li><li class="l2"><a href="#9-recursion-a-base-case-and-a-stack-that-can-run-out">9. Recursion: a base case, and a stack that can run out</a></li><li class="l2"><a href="#10-function-pointers-c-s-replacement-for-lambdas">10. Function pointers: C&#x27;s replacement for lambdas</a></li><li class="l2"><a href="#11-full-reference-program-the-chapter-starter">11. Full reference program: the chapter starter</a></li><li class="l2"><a href="#12-common-errors-in-this-chapter">12. Common errors in this chapter</a></li><li class="l2"><a href="#13-night-before-card">13. Night-before card</a></li></ul></div></aside>
+</div>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

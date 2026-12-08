@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Answer Key PS_C10 · C Course Library</title>
+<link rel="stylesheet" href="assets/style.css">
+
+</head>
+<body>
+<header class="topbar">
+  <button class="menu-btn" type="button" aria-controls="sidebar" aria-expanded="false" aria-label="Open course menu">&#9776;</button>
+  <a class="brand" href="index.html"><span class="logo">C</span> Course Library</a>
+  <div class="search"><input id="q" type="search" placeholder="Search the course…" autocomplete="off" aria-label="Search the course"><div id="results" class="results" hidden></div></div>
+</header>
+<div class="layout has-toc">
+<nav class="sidebar" id="sidebar" aria-label="Course"><ul><li><a href="index.html">Home</a></li><li><a href="profile.html">Course profile</a></li><li class="ch"><span class="chn">1</span><div><span class="cht">Introduction</span><span class="chlinks"><a href="ch01-guide.html">Guide</a><a href="ch01-practice.html">Practice</a><a href="ch01-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">2</span><div><span class="cht">Variables</span><span class="chlinks"><a href="ch02-guide.html">Guide</a><a href="ch02-practice.html">Practice</a><a href="ch02-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">3</span><div><span class="cht">Strings</span><span class="chlinks"><a href="ch03-guide.html">Guide</a><a href="ch03-practice.html">Practice</a><a href="ch03-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">4</span><div><span class="cht">Expressions</span><span class="chlinks"><a href="ch04-guide.html">Guide</a><a href="ch04-practice.html">Practice</a><a href="ch04-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">5</span><div><span class="cht">Control Flow</span><span class="chlinks"><a href="ch05-guide.html">Guide</a><a href="ch05-practice.html">Practice</a><a href="ch05-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">6</span><div><span class="cht">Pointers</span><span class="chlinks"><a href="ch06-guide.html">Guide</a><a href="ch06-practice.html">Practice</a><a href="ch06-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">7</span><div><span class="cht">Functions</span><span class="chlinks"><a href="ch07-guide.html">Guide</a><a href="ch07-practice.html">Practice</a><a href="ch07-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">8</span><div><span class="cht">Allocating Memory</span><span class="chlinks"><a href="ch08-guide.html">Guide</a><a href="ch08-practice.html">Practice</a><a href="ch08-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">9</span><div><span class="cht">Numbers and Casting</span><span class="chlinks"><a href="ch09-guide.html">Guide</a><a href="ch09-practice.html">Practice</a><a href="ch09-answers.html">Key</a></span></div></li><li class="ch open"><span class="chn">10</span><div><span class="cht">Standard I/O</span><span class="chlinks"><a href="ch10-guide.html">Guide</a><a href="ch10-practice.html">Practice</a><a href="ch10-answers.html" aria-current=page>Key</a></span></div></li><li class="ch"><span class="chn">11</span><div><span class="cht">Low-Level I/O</span><span class="chlinks"><a href="ch11-guide.html">Guide</a><a href="ch11-practice.html">Practice</a><a href="ch11-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">12</span><div><span class="cht">Odds and Ends</span><span class="chlinks"><a href="ch12-guide.html">Guide</a><a href="ch12-practice.html">Practice</a><a href="ch12-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">A</span><div><span class="cht">Macros (Appendix A)</span><span class="chlinks"><a href="ch13-guide.html">Guide</a><a href="ch13-practice.html">Practice</a><a href="ch13-answers.html">Key</a></span></div></li></ul></nav>
+<main id="main">
+<header class="doc-head"><p class="kicker">Chapter 10 · Answer key</p><h1>Answer Key PS_C10</h1><p class="subtitle">Standard I/O | Chapter 10 | answers, traces, reference program</p><div class="doc-actions"><nav class="tabs" aria-label="Chapter materials"><a href="ch10-guide.html">Guide</a><a href="ch10-practice.html">Practice set</a><a href="ch10-answers.html" aria-current=page>Answer key</a></nav><a class="pdf-link" href="pdf/PS_C10_Standard_IO_Key.pdf" download>Download PDF</a></div></header>
+<aside class="callout note"><p><strong>Remember: How to mark this set.</strong> One point per correct output line, two for a correct trace, and full marks on the last problem only for a program that compiles without warnings and reproduces the stated output exactly. The answer blocks below are pasted from real runs on this machine, not written by hand.</p>
+</aside>
+<h2 id="worked-answers"><a class="anchor" href="#worked-answers" aria-hidden="true">#</a>Worked answers</h2>
+<h4 id="problem-1"><a class="anchor" href="#problem-1" aria-hidden="true">#</a>Problem 1: What does this print? <span class="meta">Level 1 | 6 pts</span></h4>
+<h4 id="answer"><a class="anchor" href="#answer" aria-hidden="true">#</a>Answer</h4>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>[Midnigh] n=8 len=7</code></pre></div>
+<p><strong>Trace.</strong> sizeof(buf) is 8, so snprintf may store at most 7 characters plus the terminator: Midnigh. It returns the length the output would have had with enough room, which is 8, not the 7 characters it stored. strlen of the stored text is 7.</p>
+<p><strong>Why.</strong> snprintf truncates instead of running off the end, and its return value lets you detect the truncation and size a bigger buffer. gcc -Wall even reports it: &#x27;snprintf&#x27; output 9 bytes into a destination of size 8.</p>
+<aside class="callout trap"><p><strong>TRAP.</strong> Common wrong answer: Expecting n to be 7 (the number stored), or expecting the full word Midnight because the source is a literal.</p>
+</aside>
+<h4 id="problem-2"><a class="anchor" href="#problem-2" aria-hidden="true">#</a>Problem 2: What does this print? <span class="meta">Level 2 | 7 pts</span></h4>
+<h4 id="answer-2"><a class="anchor" href="#answer-2" aria-hidden="true">#</a>Answer</h4>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>got=3 year=1984 band=[Van Halen] rating=8.5</code></pre></div>
+<p><strong>Trace.</strong> %d reads 1984 and stops at the colon. The literal colon matches. %31[^:] reads everything up to the next colon, spaces included, giving Van Halen. The second colon matches, then %lf reads 8.5. Three conversions succeeded, so got is 3.</p>
+<p><strong>Why.</strong> A scan set is how scanf reads text that contains spaces. The width 31 caps the write at 31 characters plus the terminator, so band[32] cannot overflow. The return value counts successful conversions, not characters.</p>
+<aside class="callout trap"><p><strong>TRAP.</strong> Common wrong answer: Using %s for the band, which stops at the space, returns 2 and leaves Halen:8.5 unread, or expecting sscanf to return 0 on success.</p>
+</aside>
+<h4 id="problem-3"><a class="anchor" href="#problem-3" aria-hidden="true">#</a>Problem 3: Where is the bug? <span class="meta">Level 3 | 8 pts</span></h4>
+<h4 id="answer-3"><a class="anchor" href="#answer-3" aria-hidden="true">#</a>Answer</h4>
+<h4 id="what-the-program-printed-before-it-stopped"><a class="anchor" href="#what-the-program-printed-before-it-stopped" aria-hidden="true">#</a>What the program printed before it stopped</h4>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>bye</code></pre></div>
+<p>No compiler warning and no sanitizer complaint. The only evidence is the printed line above, which is the symptom.</p>
+<p><strong>Trace.</strong> fgets stores the newline that ended the line, so cmd holds q,u,i,t,newline,terminator. strcmp compares that against quit and fails at the newline. printf then prints the buffer, so the newline falls inside the brackets and the closing bracket starts a new line.</p>
+<p><strong>Why.</strong> fgets always keeps the terminator that ended the read (a newline, or nothing at end of file). Strip it before comparing: cmd[strcspn(cmd, &quot;\n&quot;)] = &#x27;\0&#x27;;. The return value of fgets should be checked too, because at end of input cmd is left untouched.</p>
+<aside class="callout trap"><p><strong>TRAP.</strong> Common wrong answer: Believing strcmp ignores trailing whitespace, or fixing it with strncmp(cmd, &quot;quit&quot;, 4) == 0, which also accepts quitter.</p>
+</aside>
+<h4 id="problem-4"><a class="anchor" href="#problem-4" aria-hidden="true">#</a>Problem 4: Where is the bug? <span class="meta">Level 4 | 9 pts</span></h4>
+<h4 id="answer-4"><a class="anchor" href="#answer-4" aria-hidden="true">#</a>Answer</h4>
+<h4 id="gcc-std-c11-wall-wextra-reports"><a class="anchor" href="#gcc-std-c11-wall-wextra-reports" aria-hidden="true">#</a>gcc -std=c11 -Wall -Wextra reports</h4>
+<div class="code code-bad"><button class="copy" type="button" aria-label="Copy buggy code">Copy</button><pre><code>ps.c:6:29: warning: ‘: ’ directive writing 2 bytes into a region of size 0 [-Wformat-overflow=]
+ps.c:6:5: note: ‘sprintf’ output 19 bytes into a destination of size 8</code></pre></div>
+<h4 id="under-fsanitize-address-undefined-the-run-reports"><a class="anchor" href="#under-fsanitize-address-undefined-the-run-reports" aria-hidden="true">#</a>Under -fsanitize=address,undefined the run reports</h4>
+<div class="code code-bad"><button class="copy" type="button" aria-label="Copy buggy code">Copy</button><pre><code>==pid==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7f8e627d8718 at pc
+0x2ade892229ed bp 0x7f8e627d85f0 sp 0x7f8e627d7da0
+WRITE of size 19 at 0x7f8e627d8718 thread T0
+[32, 40) &#x27;tag&#x27; (line 5) &lt;== Memory access at offset 40 overflows this variable
+SUMMARY: AddressSanitizer: stack-buffer-overflow
+../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1684 in
+__interceptor_vsprintf</code></pre></div>
+<p><strong>Trace.</strong> The formatted text is Track 03: La Bamba, 18 characters plus a terminator, so 19 bytes into an 8-byte array. gcc computes that at compile time and warns that the output is 19 bytes into a destination of size 8. Under the address sanitizer the run aborts with a stack-buffer-overflow, WRITE of size 19.</p>
+<p><strong>Why.</strong> sprintf has no size argument, so it cannot know where the array ends. snprintf(tag, sizeof(tag), ...) truncates safely and returns the length that would have been needed. The compiler warning is not an error: the binary is still produced.</p>
+<aside class="callout trap"><p><strong>TRAP.</strong> Common wrong answer: Counting the visible characters and forgetting the terminator, or assuming the warning prevented the program from being built.</p>
+</aside>
+<h4 id="problem-5"><a class="anchor" href="#problem-5" aria-hidden="true">#</a>Problem 5: Write the program <span class="meta">Level 5 | 10 pts</span></h4>
+<h4 id="answer-5"><a class="anchor" href="#answer-5" aria-hidden="true">#</a>Answer</h4>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>Kim       92 #########
+Rosa      58 #####
+Ahmed     75 #######
+count=3 avg=75.0</code></pre></div>
+<h4 id="on-standard-error"><a class="anchor" href="#on-standard-error" aria-hidden="true">#</a>On standard error</h4>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>warning: low score</code></pre></div>
+<p><strong>Trace.</strong> Each pass of the loop reads one name and one score. The score below 60 sends one line to stderr. The printf writes the name padded to 8 columns, then the score in 3 columns, then a space; the loop writes score / 10 hashes. At end of file scanf returns EOF, the loop ends, and the average is the integer total divided by the count as a double: 225 / 3 is 75.0.</p>
+<p><strong>Why.</strong> The return value of scanf is the loop condition, which is what makes the program stop cleanly at end of file. The width 31 protects name. Sending the warning to stderr keeps it out of the data stream that the report prints.</p>
+<aside class="callout trap"><p><strong>TRAP.</strong> Common wrong answer: Looping on scanf(...) != EOF, which also loops when a line is malformed, or printing the average with integer division so it shows 75 instead of 75.0.</p>
+</aside>
+<p><strong>Reference solution</strong> (compiled with gcc -std=c11 -Wall -Wextra, no warnings)</p>
+<div class="code code"><button class="copy" type="button" aria-label="Copy c source">Copy</button><pre><code>#include &lt;stdio.h&gt;
+
+int main(void) {
+    char name[32];
+    int score;
+    int count = 0;
+    int total = 0;
+
+    while (scanf(&quot;%31s %d&quot;, name, &amp;score) == 2) {
+        if (score &lt; 60)
+            fprintf(stderr, &quot;warning: low score\n&quot;);
+        printf(&quot;%-8s %3d &quot;, name, score);
+        for (int i = 0; i &lt; score / 10; i++)
+            putchar(&#x27;#&#x27;);
+        putchar(&#x27;\n&#x27;);
+        count++;
+        total += score;
+    }
+
+    printf(&quot;count=%d avg=%.1f\n&quot;, count, count ? (double)total / count : 0.0);
+    return 0;
+}</code></pre></div>
+<h4 id="verified-run"><a class="anchor" href="#verified-run" aria-hidden="true">#</a>Verified run</h4>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>Kim       92 #########
+Rosa      58 #####
+Ahmed     75 #######
+count=3 avg=75.0</code></pre></div>
+<h4 id="standard-error"><a class="anchor" href="#standard-error" aria-hidden="true">#</a>Standard error</h4>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>warning: low score</code></pre></div>
+<p>Command: Ana 100</p>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>Ana      100 ##########
+count=1 avg=100.0</code></pre></div>
+<aside class="callout tip"><p><strong>TIP.</strong> The reference solution also ran clean under -fsanitize=address,undefined.</p>
+</aside>
+<nav class="prevnext"><a class="prev" href="ch09-answers.html"><small>Previous chapter</small>9. Numbers and Casting</a><a class="next" href="ch11-answers.html"><small>Next chapter</small>11. Low-Level I/O</a></nav>
+</main>
+<aside class="toc" aria-label="On this page"><div class="toc-inner"><p class="toc-h">On this page</p><ul><li class="l2"><a href="#worked-answers">Worked answers</a></li><li class="l3"><a href="#problem-1">Problem 1: What does this print?</a></li><li class="l3"><a href="#problem-2">Problem 2: What does this print?</a></li><li class="l3"><a href="#problem-3">Problem 3: Where is the bug?</a></li><li class="l3"><a href="#problem-4">Problem 4: Where is the bug?</a></li><li class="l3"><a href="#problem-5">Problem 5: Write the program</a></li></ul></div></aside>
+</div>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

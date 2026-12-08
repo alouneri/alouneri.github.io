@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Answer Key C02: Variables · C Course Library</title>
+<link rel="stylesheet" href="assets/style.css">
+
+</head>
+<body>
+<header class="topbar">
+  <button class="menu-btn" type="button" aria-controls="sidebar" aria-expanded="false" aria-label="Open course menu">&#9776;</button>
+  <a class="brand" href="index.html"><span class="logo">C</span> Course Library</a>
+  <div class="search"><input id="q" type="search" placeholder="Search the course…" autocomplete="off" aria-label="Search the course"><div id="results" class="results" hidden></div></div>
+</header>
+<div class="layout has-toc">
+<nav class="sidebar" id="sidebar" aria-label="Course"><ul><li><a href="index.html">Home</a></li><li><a href="profile.html">Course profile</a></li><li class="ch"><span class="chn">1</span><div><span class="cht">Introduction</span><span class="chlinks"><a href="ch01-guide.html">Guide</a><a href="ch01-practice.html">Practice</a><a href="ch01-answers.html">Key</a></span></div></li><li class="ch open"><span class="chn">2</span><div><span class="cht">Variables</span><span class="chlinks"><a href="ch02-guide.html">Guide</a><a href="ch02-practice.html">Practice</a><a href="ch02-answers.html" aria-current=page>Key</a></span></div></li><li class="ch"><span class="chn">3</span><div><span class="cht">Strings</span><span class="chlinks"><a href="ch03-guide.html">Guide</a><a href="ch03-practice.html">Practice</a><a href="ch03-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">4</span><div><span class="cht">Expressions</span><span class="chlinks"><a href="ch04-guide.html">Guide</a><a href="ch04-practice.html">Practice</a><a href="ch04-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">5</span><div><span class="cht">Control Flow</span><span class="chlinks"><a href="ch05-guide.html">Guide</a><a href="ch05-practice.html">Practice</a><a href="ch05-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">6</span><div><span class="cht">Pointers</span><span class="chlinks"><a href="ch06-guide.html">Guide</a><a href="ch06-practice.html">Practice</a><a href="ch06-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">7</span><div><span class="cht">Functions</span><span class="chlinks"><a href="ch07-guide.html">Guide</a><a href="ch07-practice.html">Practice</a><a href="ch07-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">8</span><div><span class="cht">Allocating Memory</span><span class="chlinks"><a href="ch08-guide.html">Guide</a><a href="ch08-practice.html">Practice</a><a href="ch08-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">9</span><div><span class="cht">Numbers and Casting</span><span class="chlinks"><a href="ch09-guide.html">Guide</a><a href="ch09-practice.html">Practice</a><a href="ch09-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">10</span><div><span class="cht">Standard I/O</span><span class="chlinks"><a href="ch10-guide.html">Guide</a><a href="ch10-practice.html">Practice</a><a href="ch10-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">11</span><div><span class="cht">Low-Level I/O</span><span class="chlinks"><a href="ch11-guide.html">Guide</a><a href="ch11-practice.html">Practice</a><a href="ch11-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">12</span><div><span class="cht">Odds and Ends</span><span class="chlinks"><a href="ch12-guide.html">Guide</a><a href="ch12-practice.html">Practice</a><a href="ch12-answers.html">Key</a></span></div></li><li class="ch"><span class="chn">A</span><div><span class="cht">Macros (Appendix A)</span><span class="chlinks"><a href="ch13-guide.html">Guide</a><a href="ch13-practice.html">Practice</a><a href="ch13-answers.html">Key</a></span></div></li></ul></nav>
+<main id="main">
+<header class="doc-head"><p class="kicker">Chapter 2 · Answer key</p><h1>Answer Key C02: Variables</h1><p class="subtitle">Answer key for practice set C02 · Variables</p><div class="doc-actions"><nav class="tabs" aria-label="Chapter materials"><a href="ch02-guide.html">Guide</a><a href="ch02-practice.html">Practice set</a><a href="ch02-answers.html" aria-current=page>Answer key</a></nav><a class="pdf-link" href="pdf/PS_C02_Variables_Key.pdf" download>Download PDF</a></div></header>
+<p>Every printed answer below was produced by compiling the program with <code>gcc -std=c11 -Wall -</code> <code>Wextra</code> and running it. For the bug problems the key quotes the diagnostic or the wrong output that was actually observed. The reference solutions were compiled and run against the stated input.</p>
+<h2 id="answers"><a class="anchor" href="#answers" aria-hidden="true">#</a>Answers</h2>
+<h4 id="problem-1"><a class="anchor" href="#problem-1" aria-hidden="true">#</a>Problem 1: Designated initializers leave zeros <span class="meta">Level 1 · What does this print?</span></h4>
+<h4 id="answer"><a class="anchor" href="#answer" aria-hidden="true">#</a>Answer</h4>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>0 7 10</code></pre></div>
+<p>A designated initializer sets only the named elements. Every other element of an array with an initializer is zero, so the six elements are 0, 3, 0, 0, 7, 0.</p>
+<h4 id="trace"><a class="anchor" href="#trace" aria-hidden="true">#</a>Trace</h4>
+<div class="table-wrap"><table><thead><tr><th>Step</th><th>What happens</th><th>Value / effect</th></tr></thead><tbody><tr><td>1</td><td>declaration</td><td>six ints, all zero before the initializer is applied</td></tr><tr><td>2</td><td><code>[1] = 3</code></td><td>index 1 becomes 3</td></tr><tr><td>3</td><td><code>[4] = 7</code></td><td>index 4 becomes 7</td></tr><tr><td>4</td><td>array contents</td><td><code>{0, 3, 0, 0, 7, 0}</code></td></tr><tr><td>5</td><td>loop</td><td>0 + 3 + 0 + 0 + 7 + 0 = 10</td></tr><tr><td>6</td><td>printf</td><td><code>0 7 10</code></td></tr></tbody></table></div>
+<h4 id="why"><a class="anchor" href="#why" aria-hidden="true">#</a>Why</h4>
+<p><code>[1] = 3</code> is an index, not a count: it names element 1, the second element. The rule that fills the gaps is the same one that makes <code>int a[100] = {0};</code> zero the whole array: if an array has an initializer, elements not mentioned are initialized to zero. This is one of the few places where C initializes memory for you, and it is why designated initializers are safer than a bare declaration.</p>
+<h4 id="common-wrong-answer"><a class="anchor" href="#common-wrong-answer" aria-hidden="true">#</a>Common wrong answer</h4>
+<aside class="callout trap"><p><strong>TRAP.</strong> <code>3 7 10</code>, reading <code>[1]</code> as &quot;the first element&quot;. Also common: <code>0 7 3</code> when the sum is computed only over the named elements, or a claim that <code>flags[0]</code> is indeterminate garbage, which is true only for an array with no initializer at all.</p>
+</aside>
+<h4 id="problem-2"><a class="anchor" href="#problem-2" aria-hidden="true">#</a>Problem 2: How big is this struct <span class="meta">Level 2 · Calculation</span></h4>
+<h4 id="answer-2"><a class="anchor" href="#answer-2" aria-hidden="true">#</a>Answer</h4>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>12 7 3</code></pre></div>
+<p>sizeof(struct rec) is 12, the members add up to 7, and 12 / 4 is 3. Five bytes are padding: three after the char and two at the end.</p>
+<h4 id="trace-2"><a class="anchor" href="#trace-2" aria-hidden="true">#</a>Trace</h4>
+<div class="table-wrap"><table><thead><tr><th>Step</th><th>What happens</th><th>Value / effect</th></tr></thead><tbody><tr><td>1</td><td>offset 0</td><td><code>char tag</code> occupies 1 byte</td></tr><tr><td>2</td><td>alignment of int</td><td>an int must start at a multiple of 4, so 3 padding bytes follow tag</td></tr><tr><td>3</td><td>offset 4</td><td><code>int id</code> occupies bytes 4 to 7</td></tr><tr><td>4</td><td>offset 8</td><td><code>short n</code> occupies bytes 8 and 9</td></tr><tr><td>5</td><td>struct alignment</td><td>the struct is padded to a multiple of its strictest member (4), so 2 tail bytes</td></tr><tr><td>6</td><td>totals</td><td>12 bytes total, 7 used, 5 padding, 12 / 4 = 3</td></tr></tbody></table></div>
+<h4 id="why-2"><a class="anchor" href="#why-2" aria-hidden="true">#</a>Why</h4>
+<p>Each member must sit at an address that is a multiple of its own alignment, and the whole struct is padded to a multiple of the largest member alignment so that arrays of the struct keep every member aligned. Reordering the members as <code>int, short, char</code> would give 8 bytes with only one byte of padding, which is why member order is a real decision in C and not a cosmetic one.</p>
+<h4 id="common-wrong-answer-2"><a class="anchor" href="#common-wrong-answer-2" aria-hidden="true">#</a>Common wrong answer</h4>
+<aside class="callout trap"><p><strong>TRAP.</strong> <code>7</code>, adding the members and ignoring alignment. <code>8</code>, remembering padding but assuming the compiler packs as tightly as possible. <code>3</code> is the third number only; several people report the division result as the size.</p>
+</aside>
+<h4 id="problem-3"><a class="anchor" href="#problem-3" aria-hidden="true">#</a>Problem 3: The function that edits a copy <span class="meta">Level 3 · Where is the bug?</span></h4>
+<h4 id="answer-3"><a class="anchor" href="#answer-3" aria-hidden="true">#</a>Answer</h4>
+<p>The parameter is a struct by value, so <code>retitle</code> receives a complete copy of <code>t</code>. <code>strcpy</code> overwrites the copy&#x27;s title and the copy is discarded when the function returns. The program prints <code>Tainted Love (1981)</code>. Fix: take a pointer, <code>void retitle(struct song *s)</code>, write <code>strcpy(s-</code> <code>&gt;title, ...)</code>, and call <code>retitle(&amp;t)</code>.</p>
+<p><strong>Observed runtime symptom:</strong> no diagnostic at all, even with <code>-Wall -Wextra</code>; the program exits 0 and prints the wrong line shown below.</p>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>Tainted Love (1981)</code></pre></div>
+<h4 id="trace-3"><a class="anchor" href="#trace-3" aria-hidden="true">#</a>Trace</h4>
+<div class="table-wrap"><table><thead><tr><th>Step</th><th>What happens</th><th>Value / effect</th></tr></thead><tbody><tr><td>1</td><td>call <code>retitle(t)</code></td><td>the whole struct, 44 bytes, is copied onto the stack</td></tr><tr><td>2</td><td>inside the function</td><td><code>s</code> is a distinct object with its own title array</td></tr><tr><td>3</td><td><code>strcpy(s.title, ...)</code></td><td>the copy now reads Blue Monday</td></tr><tr><td>4</td><td>return</td><td>the copy is destroyed; <code>t</code> was never touched</td></tr><tr><td>5</td><td>printf in main</td><td><code>Tainted Love (1981)</code></td></tr></tbody></table></div>
+<h4 id="why-3"><a class="anchor" href="#why-3" aria-hidden="true">#</a>Why</h4>
+<p>C has no references. A struct parameter is a value, exactly like an int parameter, and struct assignment copies every byte of the object, including the embedded array. The compiler cannot warn about this because the code is perfectly legal; it just does not do what the name suggests. Passing a pointer removes the copy and lets the function reach the original object, which is the standard C workaround for pass by reference.</p>
+<h4 id="common-wrong-answer-3"><a class="anchor" href="#common-wrong-answer-3" aria-hidden="true">#</a>Common wrong answer</h4>
+<aside class="callout trap"><p><strong>TRAP.</strong> <code>Blue Monday (1981)</code>, assuming arrays inside structs are shared the way a <code>char *</code> member would be. That is the key distinction: a <code>char title[40]</code> member is copied with the struct, while a <code>char *</code> member would copy the pointer and both structs would then point at the same characters.</p>
+</aside>
+<h4 id="problem-4"><a class="anchor" href="#problem-4" aria-hidden="true">#</a>Problem 4: An array at home and abroad <span class="meta">Level 4 · What does this print?</span></h4>
+<h4 id="answer-4"><a class="anchor" href="#answer-4" aria-hidden="true">#</a>Answer</h4>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>out:  40
+count: 10
+in:   8</code></pre></div>
+<p>At home the array name gives the size of the whole array, 40 bytes, so the count is 10. In the function the parameter is a pointer, so sizeof gives 8.</p>
+<h4 id="trace-4"><a class="anchor" href="#trace-4" aria-hidden="true">#</a>Trace</h4>
+<div class="table-wrap"><table><thead><tr><th>Step</th><th>What happens</th><th>Value / effect</th></tr></thead><tbody><tr><td>1</td><td><code>sizeof(a)</code> in main</td><td>a is still an array of 10 ints: 10 * 4 = 40</td></tr><tr><td>2</td><td><code>sizeof(a) / sizeof(a[0])</code></td><td>40 / 4 = 10, the element count</td></tr><tr><td>3</td><td>call <code>report(a)</code></td><td>the array decays to a pointer to its first element</td></tr><tr><td>4</td><td>parameter type</td><td><code>int *a</code>, a pointer, 8 bytes on this machine</td></tr><tr><td>5</td><td><code>sizeof(a)</code> in report</td><td>8, the size of the pointer, not the array</td></tr></tbody></table></div>
+<h4 id="why-4"><a class="anchor" href="#why-4" aria-hidden="true">#</a>Why</h4>
+<p>An array is not passed to a function, a pointer to its first element is. The parameter declaration <code>int a[10]</code> would have meant exactly the same thing as <code>int *a</code>, and the 10 would have been ignored. This is why every function that takes an array also takes a length, and why the idiom <code>sizeof(a) / sizeof(a[0])</code> works only in the scope where the array was declared.</p>
+<h4 id="common-wrong-answer-4"><a class="anchor" href="#common-wrong-answer-4" aria-hidden="true">#</a>Common wrong answer</h4>
+<aside class="callout trap"><p><strong>TRAP.</strong> <code>in: 40</code>, believing the size travels with the array. Also common: <code>in: 4</code>, confusing <code>sizeof(a)</code> with <code>sizeof(a[0])</code>, or <code>in: 10</code>, confusing the element count with the byte count.</p>
+</aside>
+<h4 id="problem-5"><a class="anchor" href="#problem-5" aria-hidden="true">#</a>Problem 5: Track list with durations <span class="meta">Level 5 · Write the program</span></h4>
+<h4 id="answer-5"><a class="anchor" href="#answer-5" aria-hidden="true">#</a>Answer</h4>
+<p>The reference solution stores three structs in an array, converts each duration to seconds once, and reuses that value for the row and the running total. The total row is built from <code>total / 60</code> and <code>total % 60</code>.</p>
+<p><strong>Reference solution</strong> (compiles clean, run on the test input):</p>
+<div class="code code"><button class="copy" type="button" aria-label="Copy c source">Copy</button><pre><code>#include &lt;stdio.h&gt;
+
+struct track {
+    char title[30];
+    int min;
+    int sec;
+};
+
+int main(void) {
+    struct track t[3];
+    int total = 0;
+
+    for (int i = 0; i &lt; 3; i++) {
+        if (scanf(&quot;%29s %d %d&quot;, t[i].title, &amp;t[i].min, &amp;t[i].sec) != 3) {
+            printf(&quot;bad input\n&quot;);
+            return 1;
+        }
+    }
+    for (int i = 0; i &lt; 3; i++) {
+        int secs = t[i].min * 60 + t[i].sec;
+        total += secs;
+        printf(&quot;%-12s%2d:%02d%6ds\n&quot;, t[i].title, t[i].min, t[i].sec, secs);
+    }
+    printf(&quot;%-12s%9d:%02d\n&quot;, &quot;TOTAL&quot;, total / 60, total % 60);
+    return 0;
+}</code></pre></div>
+<p><strong>Program output</strong>:</p>
+<div class="code terminal"><button class="copy" type="button" aria-label="Copy output">Copy</button><pre><code>Hysteria     3:47   227s
+Africa       4:55   295s
+Innuendo     6:31   391s
+TOTAL              15:13</code></pre></div>
+<h4 id="trace-5"><a class="anchor" href="#trace-5" aria-hidden="true">#</a>Trace</h4>
+<div class="table-wrap"><table><thead><tr><th>Step</th><th>What happens</th><th>Value / effect</th></tr></thead><tbody><tr><td>1</td><td>Hysteria 3 47</td><td>3 * 60 + 47 = 227, total 227</td></tr><tr><td>2</td><td>Africa 4 55</td><td>4 * 60 + 55 = 295, total 522</td></tr><tr><td>3</td><td>Innuendo 6 31</td><td>6 * 60 + 31 = 391, total 913</td></tr><tr><td>4</td><td>total conversion</td><td>913 / 60 = 15 minutes, 913 % 60 = 13 seconds</td></tr><tr><td>5</td><td>row format</td><td><code>%-12s%2d:%02d%6ds</code> puts the seconds count in a 6 wide field</td></tr></tbody></table></div>
+<h4 id="why-5"><a class="anchor" href="#why-5" aria-hidden="true">#</a>Why</h4>
+<p>Storing minutes and seconds separately and converting on output keeps the data honest: a duration is a single quantity, and the minutes:seconds form is a display choice. The <code>%02d</code> in the row is what turns 5 seconds into <code>05</code>; without it the columns wobble. The total uses the same conversion in reverse, and integer division plus remainder is exactly the right tool because both are integers.</p>
+<h4 id="common-wrong-answer-5"><a class="anchor" href="#common-wrong-answer-5" aria-hidden="true">#</a>Common wrong answer</h4>
+<aside class="callout trap"><p><strong>TRAP.</strong> Adding minutes and seconds separately, which gives <code>13:133</code> instead of <code>15:13</code>. Printing the raw total of 913 seconds. Using <code>%d</code> for the seconds field so <code>3:5</code> appears instead of <code>3:05</code>. Declaring one struct instead of an array, then overwriting it in the read loop.</p>
+</aside>
+<h2 id="verification-log"><a class="anchor" href="#verification-log" aria-hidden="true">#</a>Verification log</h2>
+<p>Each row records what the compiler and the program actually did on this machine. &quot;clean&quot; means no diagnostic under <code>-Wall -Wextra</code>.</p>
+<div class="table-wrap"><table><thead><tr><th>#</th><th>Type</th><th>Compiler / runtime</th><th>First line of verified output</th></tr></thead><tbody><tr><td>1</td><td>What does this print?</td><td>clean</td><td><code>0 7 10</code></td></tr><tr><td>2</td><td>Calculation</td><td>clean</td><td><code>12 7 3</code></td></tr><tr><td>3</td><td>Where is the bug?</td><td>clean, wrong output</td><td><code>Tainted Love (1981)</code></td></tr><tr><td>4</td><td>What does this print?</td><td>clean</td><td><code>out: 40</code></td></tr><tr><td>5</td><td>Write the program</td><td>clean</td><td><code>Hysteria 3:47 227s</code></td></tr></tbody></table></div>
+<nav class="prevnext"><a class="prev" href="ch01-answers.html"><small>Previous chapter</small>1. Introduction</a><a class="next" href="ch03-answers.html"><small>Next chapter</small>3. Strings</a></nav>
+</main>
+<aside class="toc" aria-label="On this page"><div class="toc-inner"><p class="toc-h">On this page</p><ul><li class="l2"><a href="#answers">Answers</a></li><li class="l3"><a href="#problem-1">Problem 1: Designated initializers leave zeros</a></li><li class="l3"><a href="#problem-2">Problem 2: How big is this struct</a></li><li class="l3"><a href="#problem-3">Problem 3: The function that edits a copy</a></li><li class="l3"><a href="#problem-4">Problem 4: An array at home and abroad</a></li><li class="l3"><a href="#problem-5">Problem 5: Track list with durations</a></li><li class="l2"><a href="#verification-log">Verification log</a></li></ul></div></aside>
+</div>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>
